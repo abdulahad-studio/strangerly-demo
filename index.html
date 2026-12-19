@@ -400,6 +400,50 @@
   .protect-chip button{width:32px;height:32px;min-height:32px;border-radius:50%;color:var(--danger)}
   .progress-line{height:9px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden;margin:10px 0}
   .progress-line div{height:100%;background:linear-gradient(90deg,var(--accent),var(--mint));border-radius:999px;transition:width .5s}
+  /* --- declutter: one-screen home, messaging-app chat --- */
+  #demo-banner .wrap{padding-top:5px;padding-bottom:5px;font-size:.78rem;flex-wrap:nowrap}
+  #demo-banner .wrap>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .home{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-height:calc(100dvh - 31px);padding:18px 20px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .home .brand{font-size:2.05rem}
+  .home .tagline{font-size:.96rem;margin-top:4px}
+  .intent-label{margin-top:22px}
+  .mood-chips{margin:9px 0 0;gap:7px}
+  .mood-chip{padding:8px 13px;font-size:.88rem}
+  .match-prefs{width:100%;max-width:420px;margin-top:16px;padding:0 14px}
+  .match-prefs summary{display:flex;align-items:center;gap:6px;padding:12px 0;list-style:none}
+  .match-prefs summary::-webkit-details-marker{display:none}
+  .match-prefs summary::after{content:"\2304";color:var(--dim);font-size:1rem;line-height:1;transition:transform .2s ease}
+  .match-prefs[open] summary::after{transform:rotate(180deg)}
+  .match-prefs summary>span:first-child{white-space:nowrap;flex:none;font-size:.9rem}
+  .prefs-summary{margin-left:auto;color:var(--mint);font-weight:700;font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .prefs-body{padding:2px 0 12px}
+  .prefs-sec-label{margin:12px 0 0;font-size:.84rem;color:var(--dim);font-weight:700}
+  .prefs-sec-label span{font-weight:400;opacity:.75}
+  .match-prefs .mood-chips{justify-content:flex-start}
+  .prefs-note{line-height:1.6;margin:5px 0 8px}
+  .age-compact{margin:16px auto 10px;padding:8px 12px}
+  .start-big{padding:16px 24px;font-size:1.15rem}
+  .home-strip{margin:14px 0 0;font-size:.8rem;color:var(--dim);font-weight:600;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .home-strip .cd-time{color:var(--accent);font-weight:700}
+  .home-strip.live .cd-time{color:var(--mint)}
+  .home-footer{margin-top:4px;display:flex;align-items:center;gap:5px;font-size:.82rem;color:var(--dim)}
+  .home-footer button{color:var(--mint);font-weight:600;font-size:.82rem;padding:8px 4px;min-height:2.5rem;text-decoration:underline;text-underline-offset:3px}
+  .home-footer a{font-weight:700;text-decoration:none;padding:8px 2px}
+  #screen-chat{height:calc(100dvh - 31px)}
+  .chat-head .wrap{padding-top:7px;padding-bottom:7px}
+  .avatar{width:40px;height:40px}
+  .norm-line{margin-top:6px;padding-left:50px;text-align:left;font-size:.76rem;line-height:1.45}
+  .conn-status{font-weight:700;color:var(--mint)}
+  .conn-status.warn{color:var(--accent)}
+  .conn-status.bad{color:var(--danger)}
+  .match-note{color:var(--mint);font-weight:600}
+  .whisper{justify-content:flex-start;text-align:left;padding:7px 16px 0;font-size:.82rem;max-height:40px}
+  .whisper>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .whisper button{width:32px;height:32px;min-height:32px}
+  #messages{padding-top:10px}
+  .sys-msg{margin:10px auto}
+  .composer .wrap{padding-top:8px;padding-bottom:10px}
   @media (prefers-reduced-motion:reduce){
     .pulse-ring,.typing-dot,.msg-pop,.rise-in,.orb,.confetti-bit,.celebrate-pop,.live-dot,.meter-fill,.shake,.heart-burst,.reaction-badge.pop,.msg-menu{animation:none}
     button:active{transform:none}
@@ -422,27 +466,22 @@
     <h1 class="brand"><span class="text-gradient">Ochena Adda</span></h1>
     <p class="tagline">Adda with a stranger — no name, no identity</p>
 
-    <div class="countdown-banner" id="countdown-banner" role="status">
-      <span>9 PM Adda</span><span class="dim">· 9–10 PM Bangladesh time</span>
-      <span class="cd-time" id="countdown-text">Working it out…</span>
-    </div>
-
-    <p class="daily-q">Today's one question: <strong id="daily-q-text"></strong></p>
-
-    <div class="mood-chips" id="home-moods" role="group" aria-label="Choose your mood (optional)"></div>
-
     <p class="intent-label">What do you need right now? <span>(optional)</span></p>
     <div class="mood-chips intent-chips" id="home-intents" role="group" aria-label="Choose what you need right now (optional)"></div>
 
-    <p class="intent-label">Match by interest <span>(optional, pick up to 3)</span></p>
-    <div class="mood-chips" id="home-interests" role="group" aria-label="Choose interests to match by (optional)"></div>
-
     <details class="match-prefs" id="match-prefs">
-      <summary>Match preferences — same campus (optional)</summary>
-      <p class="small dim" style="line-height:1.6;margin:2px 0 8px">Type your university or campus only if you like. It stays on this phone, is never shown to your partner, and you will only ever see a quiet “Same campus” note if you match. Clear it anytime.</p>
-      <div class="inline-form">
-        <input id="campus-input" autocomplete="off" maxlength="60" placeholder="University / campus (optional)" aria-label="University or campus (optional)" />
-        <button type="button" id="campus-clear">Clear</button>
+      <summary><span>Match preferences <span class="dim" style="font-weight:400">(optional)</span></span><span class="prefs-summary" id="prefs-summary"></span></summary>
+      <div class="prefs-body">
+        <p class="prefs-sec-label">Mood</p>
+        <div class="mood-chips" id="home-moods" role="group" aria-label="Choose your mood (optional)"></div>
+        <p class="prefs-sec-label">Match by interest <span>(pick up to 3)</span></p>
+        <div class="mood-chips" id="home-interests" role="group" aria-label="Choose interests to match by (optional)"></div>
+        <p class="prefs-sec-label">Same campus</p>
+        <p class="small dim prefs-note">Type your university or campus only if you like. It stays on this phone, is never shown to your partner, and you will only ever see a quiet “Same campus” note if you match. Clear it anytime.</p>
+        <div class="inline-form">
+          <input id="campus-input" autocomplete="off" maxlength="60" placeholder="University / campus (optional)" aria-label="University or campus (optional)" />
+          <button type="button" id="campus-clear">Clear</button>
+        </div>
       </div>
     </details>
 
@@ -452,11 +491,11 @@
     </label>
     <button class="btn-primary start-big" id="gate-start">Start chatting</button>
 
-    <p class="tiny-note">This is a <strong style="color:var(--accent)">demo</strong> — the partner is a simulation, not a real person. No sign-up and nothing is uploaded — anything you choose to save stays only on this device, and you can delete it anytime. In an emergency, call <a href="tel:999">999</a></p>
-    <div class="home-links">
+    <p class="home-strip" id="countdown-banner" role="status"><span class="cd-time" id="countdown-text">9 PM Adda…</span><span> · Today's question in chat</span></p>
+    <div class="home-footer">
       <button type="button" id="home-safety">Safety &amp; transparency</button>
-      <button type="button" id="home-saved">Saved chats</button>
-      <button type="button" id="home-friends">Friends &amp; backup code</button>
+      <span aria-hidden="true">·</span>
+      <span>Emergency <a href="tel:999">999</a></span>
     </div>
   </div>
 </section>
@@ -514,8 +553,7 @@
           <button class="menu-btn" id="btn-menu" aria-label="More options" aria-haspopup="dialog">⋯</button>
         </div>
       </div>
-      <div class="norm-line" role="note">No names <span class="dot">·</span> No judgment <span class="dot">·</span> Leave anytime</div>
-      <div class="pill-row" id="chat-pills" aria-live="polite"></div>
+      <div class="norm-line" role="note">No names <span class="dot">·</span> No judgment <span class="dot">·</span> <span class="conn-status" id="conn-status" aria-live="polite">● Connected</span><span class="match-note" id="match-notes"></span></div>
     </div>
   </div>
 
@@ -547,7 +585,7 @@
     </div>
     <div class="wrap">
       <label for="composer-input" style="position:absolute;left:-9999px">Type a message</label>
-      <textarea id="composer-input" rows="1" placeholder="Type a message… (no numbers or addresses)"></textarea>
+      <textarea id="composer-input" rows="1" placeholder="Type a message…"></textarea>
       <button id="send-btn" aria-label="Send">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
       </button>
@@ -799,14 +837,23 @@ function updateCountdown(){
   if (nowSec >= start && nowSec < end){
     banner.classList.add("live");
     const leftMin = Math.ceil((end - nowSec) / 60);
-    el.textContent = "Live now · " + bn(leftMin) + " more minutes";
+    el.textContent = "9 PM Adda live · " + bn(leftMin) + "m left";
     return;
   }
   banner.classList.remove("live");
   let diff = start - nowSec;
   if (diff < 0) diff += 86400;
   const h = Math.floor(diff / 3600), m = Math.ceil((diff % 3600) / 60);
-  el.textContent = "Starts in " + (h > 0 ? bn(h) + "h " : "") + bn(m) + "m";
+  el.textContent = "9 PM Adda starts in " + (h > 0 ? bn(h) + "h " : "") + bn(m) + "m";
+}
+function updatePrefsSummary(){
+  const el = $("#prefs-summary"); if (!el) return;
+  const bits = [];
+  const moodLabels = { sad:"Feeling low", english:"English", probashi:"Expat", culture:"Music & film" };
+  if (moodLabels[S.mood]) bits.push(moodLabels[S.mood]);
+  if (S.interests && S.interests.length) bits.push(S.interests.join(", "));
+  if (S.campus) bits.push("Campus");
+  el.textContent = bits.join(" · ");
 }
 function renderHomeMoods(){
   const box = $("#home-moods"); box.innerHTML = "";
@@ -820,6 +867,7 @@ function renderHomeMoods(){
       S.mood = mood.id;
       [...box.children].forEach((c) => c.setAttribute("aria-pressed", "false"));
       b.setAttribute("aria-pressed", "true");
+      updatePrefsSummary();
     });
     box.appendChild(b);
   });
@@ -882,7 +930,7 @@ function renderHomeIntents(){
     box.appendChild(b);
   });
 }
-$("#daily-q-text").textContent = dailyQuestion();
+$("#countdown-banner").title = "Today's one question: " + dailyQuestion();
 renderHomeMoods();
 renderHomeIntents();
 updateCountdown();
@@ -1348,21 +1396,18 @@ function enterChat(){
   $("#messages-inner").innerHTML = "";
   const input = $("#composer-input");
   input.value = ""; input.style.height = "auto";
-  input.placeholder = "Type a message… (no numbers or addresses)";
+  input.placeholder = "Type a message…";
   const mood = DATA.MOODS.find((m) => m.id === S.mood);
   $("#partner-name").textContent = "Demo Partner " + bn(S.partnerNo);
   const av = $("#partner-avatar");
   av.textContent = persona.mark;
   av.style.background = persona.bg;
-  $("#partner-sub").textContent = persona.trait + " · Not a real person";
+  $("#partner-sub").textContent = persona.trait;
   S.meter = 4; bumpMeter(0);
   updateAutoUI();
   show("screen-chat");
   showWhisper();
-  if (S.partnerNo === 1){
-    sysMsg("Demo chat — the partner is a <strong>simulation</strong>, not a real person. Nothing is uploaded.");
-    sysMsg("Tip: <strong>long-press</strong> a message to react or reply · <strong>double-tap</strong> for ❤️ · <strong>swipe right</strong> to reply");
-  } else {
+  if (S.partnerNo > 1){
     sysMsg("New stranger — <strong>Demo Partner " + bn(S.partnerNo) + "</strong> (" + esc(persona.trait) + "), a simulation. The previous chat is gone.");
   }
   const openers = DATA.DEMO_OPENERS[S.mood] || DATA.DEMO_OPENERS.adda;
@@ -1377,6 +1422,7 @@ function enterChat(){
 function showWhisper(){
   const w = $("#whisper");
   $("#whisper-topic").textContent = dailyQuestion();
+  w.title = "Today's topic: " + dailyQuestion();
   w.classList.remove("gone");
 }
 function fadeWhisper(){ $("#whisper").classList.add("gone"); }
@@ -1472,7 +1518,7 @@ function trySend(){
 }
 function doSend(text, maskedNote){
   composer.value = ""; composer.style.height = "auto";
-  composer.placeholder = "Type a message… (no numbers or addresses)";
+  composer.placeholder = "Type a message…";
   S.spamStamps.push(Date.now());
   S.msgCount++; S.totalMsgs++;
   const quote = replyTarget ? { who: replyTarget.who, text: replyTarget.text } : null;
@@ -2175,30 +2221,33 @@ const INTEREST_OPENERS = {
       if (i >= 0){ S.interests.splice(i, 1); b.setAttribute("aria-pressed", "false"); }
       else if (S.interests.length >= 3){ toast("Up to 3 interests — tap one off to change your picks"); }
       else { S.interests.push(name); b.setAttribute("aria-pressed", "true"); }
+      updatePrefsSummary();
     });
     box.appendChild(b);
   });
   const campus = $("#campus-input");
-  campus.addEventListener("input", () => { S.campus = campus.value.trim(); });
+  campus.addEventListener("input", () => { S.campus = campus.value.trim(); updatePrefsSummary(); });
   $("#campus-clear").addEventListener("click", () => {
-    campus.value = ""; S.campus = ""; toast("Campus cleared — it was never shown to anyone");
+    campus.value = ""; S.campus = ""; updatePrefsSummary(); toast("Campus cleared — it was never shown to anyone");
   });
 })();
 
 /* ---------- connection status pill ---------- */
 function renderPills(){
-  const row = $("#chat-pills");
-  if (!row) return;
+  const connEl = $("#conn-status"), notesEl = $("#match-notes");
+  if (!connEl || !notesEl) return;
   const conn = {
-    connected: ["", "Connected"],
-    weak: ["warn", "Weak signal"],
-    reconnecting: ["bad", "Reconnecting…"],
-    offline: ["bad", "You are offline"],
-  }[S.connState] || ["", "Connected"];
-  let html = '<span class="status-pill ' + conn[0] + '"><span class="sdot"></span>' + conn[1] + "</span>";
-  if (S.sharedInterest) html += '<span class="status-pill match">Shared interest: ' + esc(S.sharedInterest) + "</span>";
-  if (S.sameCampus) html += '<span class="status-pill match">Same campus</span>';
-  row.innerHTML = html;
+    connected: ["", "● Connected"],
+    weak: ["warn", "● Weak signal"],
+    reconnecting: ["bad", "● Reconnecting…"],
+    offline: ["bad", "● You are offline"],
+  }[S.connState] || ["", "● Connected"];
+  connEl.className = "conn-status" + (conn[0] ? " " + conn[0] : "");
+  connEl.textContent = conn[1];
+  const notes = [];
+  if (S.sharedInterest) notes.push("Shared interest: " + S.sharedInterest);
+  if (S.sameCampus) notes.push("Same campus");
+  notesEl.textContent = notes.length ? " · " + notes.join(" · ") : "";
 }
 function setConn(state){ S.connState = state; renderPills(); }
 window.addEventListener("offline", () => { setConn("offline"); toast("You went offline — your partner may look silent while reconnecting"); });
@@ -2239,9 +2288,6 @@ enterChat = function(){
   renderPills();
   const session = chatSession;
   if (S.sharedInterest) partnerSay(INTEREST_OPENERS[S.sharedInterest], 1750);
-  if (S.sameCampus) later(() => {
-    if (session === chatSession && !S.ended) sysMsg("You matched on <strong>Same campus</strong> — that is all either of you sees. No names, no details.");
-  }, 2400);
   const hour = new Date().getHours();
   $("#late-tip").classList.toggle("hidden", !(hour >= 0 && hour < 5));
   simulateReconnect(session);
@@ -2503,7 +2549,7 @@ function startCooldown(seconds){
     if (left <= 0){
       clearInterval(S.cooldownTimer); S.cooldownTimer = null; S.cooldownUntil = 0;
       input.disabled = false; if (send) send.disabled = false;
-      input.placeholder = "Type a message… (no numbers or addresses)";
+      input.placeholder = "Type a message…";
       toast("Cooldown over — welcome back. Keep it nameless and kind");
       return;
     }
@@ -2895,6 +2941,12 @@ openSafety = function(){
 };
 
 /* ---------- ⋯ menu: everything secondary lives here ---------- */
+function openChatTips(){
+  openSheet("Chat tips",
+    '<p class="dim" style="margin:0;line-height:1.65"><strong style="color:var(--text)">Long-press</strong> a message to react or reply · <strong style="color:var(--text)">double-tap</strong> for ❤️ · <strong style="color:var(--text)">swipe right</strong> to reply.</p>' +
+    '<p class="dim" style="line-height:1.65">No names, no judgment, leave anytime. Numbers and addresses are blocked by the Safety Shield — a social handle can be shared only after 10+ exchanged messages and only if both agree, from this menu.</p>' +
+    '<p class="dim" style="line-height:1.65;margin-bottom:0">This is a <strong style="color:var(--accent)">demo</strong> — the partner is a simulation, not a real person, and nothing is uploaded.</p>');
+}
 openMenu = function(){
   const n = exchangedCount();
   const body = openSheet("More options",
@@ -2917,6 +2969,7 @@ openMenu = function(){
     '<button class="menu-item" id="menu-rude-preview"><span>Preview: rude-message blur<span class="sub">See how a rude demo message arrives, safely blurred</span></span></button>' +
     (S.cooldownUntil && Date.now() < S.cooldownUntil
       ? '<button class="menu-item" id="menu-appeal"><span>Appeal my cooldown<span class="sub">Think our check got it wrong? Tell us</span></span></button>' : "") +
+    '<button class="menu-item" id="menu-tips"><span>Chat tips<span class="sub">React, reply, and keep it safe</span></span></button>' +
     '<button class="menu-item" id="menu-safety"><span>Safety & transparency<span class="sub">Privacy, moderation, appeals, protect my details, feedback</span></span></button>' +
     '<button class="menu-item danger" id="menu-report"><span>Report / Block<span class="sub">Ends the chat — this partner never returns</span></span></button>' +
     '<button class="menu-item" id="menu-end"><span>End chat and give feedback</span></button>' +
@@ -2939,6 +2992,7 @@ openMenu = function(){
   });
   const appeal = body.querySelector("#menu-appeal");
   if (appeal) appeal.addEventListener("click", openAppeal);
+  body.querySelector("#menu-tips").addEventListener("click", openChatTips);
   body.querySelector("#menu-safety").addEventListener("click", openSafety);
   body.querySelector("#menu-report").addEventListener("click", openReport);
   body.querySelector("#menu-end").addEventListener("click", openEndConfirm);
@@ -2946,8 +3000,6 @@ openMenu = function(){
 
 /* home entry points */
 $("#home-safety").addEventListener("click", openSafety);
-$("#home-saved").addEventListener("click", openSaved);
-$("#home-friends").addEventListener("click", openFriends);
 refreshTalkAgainButtons();
 
 </script>
