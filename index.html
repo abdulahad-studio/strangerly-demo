@@ -299,6 +299,43 @@
   .avatar{width:42px;height:42px;font-size:.95rem}
   .bubble{max-width:84%}
   #demo-banner .wrap{padding-top:6px;padding-bottom:6px;font-size:.8rem;justify-content:center}
+
+  /* --- message reactions + quote reply (IG / Messenger style) --- */
+  .msg-row{position:relative}
+  .msg-row.has-reaction{margin-bottom:20px}
+  .bubble{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer;transition:transform .18s ease}
+  .bubble:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+  .bubble.swiping{transition:none}
+  .reaction-badge{display:inline-flex;gap:3px;align-items:center;min-height:22px;line-height:1.3;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:2}
+  .bubble.me .reaction-badge{right:auto;left:8px}
+  .reaction-badge.pop{animation:badge-pop .3s cubic-bezier(.2,.9,.3,1.3) both}
+  .quoted{display:block;background:rgba(0,0,0,.24);border-radius:12px;padding:7px 10px;margin:0 0 7px;font-size:.84rem;line-height:1.4;color:var(--dim);white-space:normal}
+  .bubble.me .quoted{background:rgba(0,0,0,.3);color:#cdeee2}
+  .quoted .quote-who{display:block;font-weight:700;font-size:.74rem;color:var(--accent);margin-bottom:1px}
+  .quoted .quote-text{font-size:.84rem;font-weight:400;line-height:1.4;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+  .swipe-icon{position:absolute;left:2px;top:50%;transform:translateY(-50%) scale(.7);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(62,207,154,.18);border:1px solid rgba(62,207,154,.55);opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease}
+  .swipe-icon svg{width:17px;height:17px;stroke:var(--mint)}
+  .msg-row.swipe-ready .swipe-icon{opacity:1;transform:translateY(-50%) scale(1)}
+  .heart-burst{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.6rem;pointer-events:none;animation:heart-burst .7s ease-out both;z-index:3;text-shadow:0 6px 18px rgba(0,0,0,.45)}
+  #reply-preview{padding-top:10px;padding-bottom:0;align-items:center}
+  .reply-box{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);border-radius:14px;padding:8px 12px}
+  .reply-box .r-label{font-size:.74rem;font-weight:700;color:var(--accent)}
+  .reply-box .r-text{color:var(--dim);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #reply-cancel{width:40px;height:40px;min-height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);font-size:.95rem;color:var(--dim)}
+  #msg-menu-back{position:fixed;inset:0;z-index:90;background:rgba(2,18,13,.45)}
+  .msg-menu{position:fixed;z-index:91;width:min(320px,calc(100vw - 24px));animation:menu-pop .18s ease-out both}
+  .reaction-bar{display:flex;justify-content:space-between;background:#0d3d2c;border:1px solid var(--glass-border);border-radius:999px;padding:6px;box-shadow:0 16px 36px rgba(0,0,0,.45)}
+  .reaction-bar button{width:40px;height:40px;min-height:40px;border-radius:50%;font-size:1.35rem;line-height:1;display:flex;align-items:center;justify-content:center;transition:transform .12s ease}
+  .reaction-bar button:hover,.reaction-bar button:focus-visible{transform:scale(1.28);background:rgba(255,255,255,.1)}
+  .reaction-bar button.on{background:rgba(246,183,60,.25);box-shadow:inset 0 0 0 2px var(--accent)}
+  .msg-actions{margin-top:8px;background:#0d3d2c;border:1px solid var(--glass-border);border-radius:18px;overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,.45)}
+  .msg-actions button{width:100%;text-align:left;padding:13px 16px;font-weight:600;display:flex;gap:11px;align-items:center;min-height:48px}
+  .msg-actions button+button{border-top:1px solid rgba(126,231,195,.12)}
+  .msg-actions button:active{background:rgba(255,255,255,.07)}
+  .msg-actions svg{width:18px;height:18px;stroke:var(--mint);flex:none}
+  @keyframes badge-pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+  @keyframes heart-burst{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1) translateY(-14px)}}
+  @keyframes menu-pop{0%{opacity:0;transform:translateY(6px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
   @keyframes pulse-ring{0%{transform:scale(.85);opacity:.7}100%{transform:scale(1.6);opacity:0}}
   @keyframes typing-dot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
   @keyframes msg-pop{0%{opacity:0;transform:translateY(8px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
@@ -310,7 +347,7 @@
   @keyframes meter-shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
   @media (prefers-reduced-motion:reduce){
-    .pulse-ring,.typing-dot,.msg-pop,.rise-in,.orb,.confetti-bit,.celebrate-pop,.live-dot,.meter-fill,.shake{animation:none}
+    .pulse-ring,.typing-dot,.msg-pop,.rise-in,.orb,.confetti-bit,.celebrate-pop,.live-dot,.meter-fill,.shake,.heart-burst,.reaction-badge.pop,.msg-menu{animation:none}
     button:active{transform:none}
   }
 </style>
@@ -413,6 +450,13 @@
   <div id="messages" aria-live="polite"><div class="wrap" id="messages-inner"></div></div>
 
   <div class="composer">
+    <div class="wrap hidden" id="reply-preview">
+      <div class="reply-box">
+        <div class="r-label" id="reply-label">Replying to</div>
+        <div class="r-text" id="reply-text"></div>
+      </div>
+      <button id="reply-cancel" aria-label="Cancel reply">✕</button>
+    </div>
     <div class="wrap">
       <label for="composer-input" style="position:absolute;left:-9999px">Type a message</label>
       <textarea id="composer-input" rows="1" placeholder="Type a message… (no numbers or addresses)"></textarea>
@@ -455,6 +499,7 @@
 </section>
 
 <div id="sheet-root"></div>
+<div id="msg-menu-root"></div>
 <div id="toast-root"></div>
 
 <script>
@@ -797,7 +842,7 @@ function disconnectFlow(reason, detail){
   S.explicitNext = (reason === "next");
   const wasInGame = !!$("#sheet-back");
   const leftNo = S.partnerNo;
-  clearTimers(); hideTyping(); closeSheet();
+  clearTimers(); hideTyping(); closeSheet(); closeMsgMenu(); clearReply(); chatSession++;
   show("screen-matching");
   const gameNote = wasInGame ? "<br/>The open game/panel was closed — you can start again with the new partner." : "";
   let title, sub;
@@ -875,21 +920,233 @@ function sysMsg(html){
   $("#messages-inner").appendChild(d); scrollMsgs();
   return d;
 }
+/* ---------- reactions + quote reply (IG / Messenger style) ---------- */
+const REACTIONS = ["❤️","😂","😮","😢","😡","👍","🔥"];
+const ICON_REPLY = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>';
+const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+let msgSeq = 0;
+const msgStore = new Map();
+let replyTarget = null;   /* {id, who, text} snapshot being quoted */
+let chatSession = 0;      /* bumped on every new partner / disconnect */
+function snippet(t, n){
+  const clean = String(t).replace(/\s+/g, " ").trim();
+  const max = n || 90;
+  return clean.length > max ? clean.slice(0, max - 1) + "…" : clean;
+}
+function whoLabel(who){ return who === "me" ? "You" : "Demo Partner " + bn(S.partnerNo); }
+function renderBadge(msg, pop){
+  const old = msg.bubble.querySelector(".reaction-badge");
+  if (old) old.remove();
+  const counts = new Map();
+  [msg.myReaction, msg.partnerReaction].forEach((e) => { if (e) counts.set(e, (counts.get(e) || 0) + 1); });
+  msg.row.classList.toggle("has-reaction", counts.size > 0);
+  if (counts.size){
+    const badge = document.createElement("span");
+    badge.className = "reaction-badge" + (pop ? " pop" : "");
+    badge.textContent = [...counts.entries()].map(([e, c]) => e + (c > 1 ? c : "")).join(" ");
+    badge.setAttribute("aria-hidden", "true");
+    msg.bubble.appendChild(badge);
+  }
+  const parts = [];
+  if (msg.myReaction) parts.push("you reacted " + msg.myReaction);
+  if (msg.partnerReaction) parts.push("partner reacted " + msg.partnerReaction);
+  msg.bubble.setAttribute("aria-label",
+    (msg.who === "me" ? "Your message" : "Partner message") + ": " + snippet(msg.text, 80) +
+    (parts.length ? ". " + parts.join(", ") : "") +
+    ". Long-press or press Enter for react and reply options");
+}
+function setReaction(msg, emoji, by){
+  if (!msg || !msg.bubble.isConnected) return;
+  const key = by === "partner" ? "partnerReaction" : "myReaction";
+  msg[key] = msg[key] === emoji ? null : emoji;   /* same again removes, another replaces */
+  renderBadge(msg, true);
+  if (by === "me" && msg[key]) maybePartnerReactBack(msg);
+}
+function maybePartnerReactBack(msg){
+  /* demo partner sometimes reacts back to a message you reacted to */
+  if (msg.who !== "partner" || Math.random() >= 0.45) return;
+  const session = chatSession;
+  later(() => {
+    if (session !== chatSession || S.ended || !msg.bubble.isConnected) return;
+    const pick = rand([msg.myReaction, "❤️", "👍", "😂"].filter(Boolean));
+    if (pick && msg.partnerReaction !== pick) setReaction(msg, pick, "partner");
+  }, 900 + Math.random() * 900);
+}
+function heartBurst(bubble){
+  const h = document.createElement("span");
+  h.className = "heart-burst"; h.textContent = "❤️"; h.setAttribute("aria-hidden", "true");
+  bubble.appendChild(h);
+  setTimeout(() => h.remove(), 750);
+}
+function updateReplyPreview(){
+  const bar = $("#reply-preview");
+  if (!bar) return;
+  if (!replyTarget){ bar.classList.add("hidden"); return; }
+  $("#reply-label").textContent = "Replying to " + whoLabel(replyTarget.who);
+  $("#reply-text").textContent = snippet(replyTarget.text, 120);
+  bar.classList.remove("hidden");
+}
+function startReply(msg){
+  replyTarget = { id: msg.id, who: msg.who, text: msg.text };
+  updateReplyPreview();
+  const input = $("#composer-input");
+  if (input) input.focus({ preventScroll: true });
+}
+function clearReply(){ replyTarget = null; updateReplyPreview(); }
+function closeMsgMenu(){ const r = $("#msg-menu-root"); if (r) r.innerHTML = ""; }
+function openMsgMenu(msg){
+  closeMsgMenu();
+  const root = $("#msg-menu-root");
+  const back = document.createElement("div");
+  back.id = "msg-menu-back";
+  const menu = document.createElement("div");
+  menu.className = "msg-menu";
+  menu.setAttribute("role", "dialog");
+  menu.setAttribute("aria-label", "Message options");
+  menu.innerHTML =
+    '<div class="reaction-bar" role="group" aria-label="React to this message">' +
+      REACTIONS.map((e) => '<button type="button" data-emoji="' + e + '"' +
+        (msg.myReaction === e ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') +
+        ' aria-label="React ' + e + '">' + e + "</button>").join("") +
+    "</div>" +
+    '<div class="msg-actions">' +
+      '<button type="button" id="mm-reply">' + ICON_REPLY + "<span>Reply</span></button>" +
+      '<button type="button" id="mm-copy">' + ICON_COPY + "<span>Copy text</span></button>" +
+    "</div>";
+  root.appendChild(back);
+  root.appendChild(menu);
+  const rect = msg.bubble.getBoundingClientRect();
+  const mw = menu.offsetWidth, mh = menu.offsetHeight;
+  let left = msg.who === "me" ? rect.right - mw : rect.left;
+  left = Math.max(12, Math.min(left, window.innerWidth - mw - 12));
+  let top = rect.top - mh - 10;
+  if (top < 52) top = rect.bottom + 10;
+  top = Math.max(52, Math.min(top, window.innerHeight - mh - 12));
+  menu.style.left = left + "px";
+  menu.style.top = top + "px";
+  back.addEventListener("click", closeMsgMenu);
+  menu.querySelectorAll("[data-emoji]").forEach((b) => b.addEventListener("click", () => {
+    setReaction(msg, b.getAttribute("data-emoji"), "me");
+    closeMsgMenu();
+  }));
+  menu.querySelector("#mm-reply").addEventListener("click", () => { closeMsgMenu(); startReply(msg); });
+  menu.querySelector("#mm-copy").addEventListener("click", () => { closeMsgMenu(); copyText(msg.text, "Message copied"); });
+}
+function attachMsgGestures(msg){
+  const bubble = msg.bubble, row = msg.row;
+  let startX = 0, startY = 0, startT = 0, longTimer = null, longFired = false, swiping = false, lastTap = 0;
+  const resetSwipe = () => {
+    bubble.classList.remove("swiping");
+    bubble.style.transform = "";
+    row.classList.remove("swipe-ready");
+  };
+  bubble.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    startX = e.clientX; startY = e.clientY; startT = Date.now();
+    longFired = false; swiping = false;
+    try { bubble.setPointerCapture(e.pointerId); } catch (err) {}
+    clearTimeout(longTimer);
+    longTimer = setTimeout(() => {
+      longFired = true;
+      if (navigator.vibrate) navigator.vibrate(15);
+      openMsgMenu(msg);
+    }, 450);
+  });
+  bubble.addEventListener("pointermove", (e) => {
+    if (!startT) return;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (dx > 8 && dx > Math.abs(dy) * 1.2){
+      swiping = true;
+      clearTimeout(longTimer);
+      bubble.classList.add("swiping");
+      bubble.style.transform = "translateX(" + Math.min(dx, 76) + "px)";
+      row.classList.toggle("swipe-ready", dx >= 56);
+    } else if (Math.abs(dx) > 10 || Math.abs(dy) > 10){
+      clearTimeout(longTimer);
+    }
+  });
+  bubble.addEventListener("pointerup", (e) => {
+    clearTimeout(longTimer);
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    const wasSwiping = swiping, wasLong = longFired, heldMs = Date.now() - startT;
+    startT = 0; swiping = false; longFired = false;
+    resetSwipe();
+    if (wasLong) return;
+    if (wasSwiping){
+      if (dx >= 56){
+        if (navigator.vibrate) navigator.vibrate(12);
+        startReply(msg);
+      }
+      return;
+    }
+    if (heldMs < 350 && Math.abs(dx) < 10 && Math.abs(dy) < 10){
+      const now = Date.now();
+      if (now - lastTap < 350){
+        lastTap = 0;
+        if (msg.myReaction !== "❤️") setReaction(msg, "❤️", "me");
+        heartBurst(bubble);
+      } else {
+        lastTap = now;
+      }
+    }
+  });
+  bubble.addEventListener("pointercancel", () => {
+    clearTimeout(longTimer);
+    startT = 0; swiping = false; longFired = false;
+    resetSwipe();
+  });
+  bubble.addEventListener("contextmenu", (e) => {
+    e.preventDefault();
+    clearTimeout(longTimer);
+    openMsgMenu(msg);
+  });
+  bubble.addEventListener("keydown", (e) => {
+    if (e.key === "Enter"){ e.preventDefault(); openMsgMenu(msg); }
+  });
+}
 function addMsg(who, text, opts){
   opts = opts || {};
   const row = document.createElement("div");
   row.className = "msg-row msg-pop" + (who === "me" ? " me" : "");
+  const swipeIcon = document.createElement("span");
+  swipeIcon.className = "swipe-icon";
+  swipeIcon.setAttribute("aria-hidden", "true");
+  swipeIcon.innerHTML = ICON_REPLY;
   const bubble = document.createElement("div");
   bubble.className = "bubble " + who;
-  bubble.textContent = text;
+  bubble.tabIndex = 0;
+  bubble.setAttribute("role", "button");
+  bubble.setAttribute("aria-haspopup", "dialog");
+  if (opts.quote){
+    const q = document.createElement("span");
+    q.className = "quoted";
+    const qw = document.createElement("span");
+    qw.className = "quote-who";
+    qw.textContent = whoLabel(opts.quote.who);
+    const qt = document.createElement("span");
+    qt.className = "quote-text";
+    qt.textContent = snippet(opts.quote.text, 140);
+    q.appendChild(qw); q.appendChild(qt);
+    bubble.appendChild(q);
+  }
+  const body = document.createElement("span");
+  body.className = "msg-text";
+  body.textContent = text;
+  bubble.appendChild(body);
   if (opts.maskedNote){
     const note = document.createElement("span");
     note.className = "masked-note";
     note.textContent = "Safety Shield: " + opts.maskedNote + " was masked";
     bubble.appendChild(note);
   }
+  row.appendChild(swipeIcon);
   row.appendChild(bubble);
   $("#messages-inner").appendChild(row);
+  const msg = { id: ++msgSeq, who, text, bubble, row, myReaction: null, partnerReaction: null };
+  bubble._msg = msg;
+  msgStore.set(msg.id, msg);
+  attachMsgGestures(msg);
+  renderBadge(msg, false);
   scrollMsgs();
   return bubble;
 }
@@ -902,7 +1159,7 @@ function showTyping(){
   $("#messages-inner").appendChild(row); typingEl = row; scrollMsgs();
 }
 function hideTyping(){ if (typingEl){ typingEl.remove(); typingEl = null; } }
-function partnerSay(text, delay){
+function partnerSay(text, delay, opts){
   if (S.ended) return;
   const wait = delay == null ? 1100 + Math.random() * 1300 : delay;
   later(() => {
@@ -910,7 +1167,7 @@ function partnerSay(text, delay){
     later(() => {
       hideTyping();
       if (S.ended) return;
-      addMsg("partner", text);
+      addMsg("partner", text, opts && opts.quote ? { quote: opts.quote } : {});
       S.partnerMsgCount++; S.totalPartnerMsgs++;
       bumpMeter(1.5);
     }, 750 + Math.min(1600, text.length * 16));
@@ -927,6 +1184,10 @@ function enterChat(){
   S.leaveScheduled = false;
   const r = Math.random();
   S.leaveAfter = r < 0.22 ? 3 + Math.floor(Math.random() * 3) : 8 + Math.floor(Math.random() * 7);
+  chatSession++;
+  msgStore.clear();
+  clearReply();
+  closeMsgMenu();
   $("#messages-inner").innerHTML = "";
   const input = $("#composer-input");
   input.value = ""; input.style.height = "auto";
@@ -943,6 +1204,7 @@ function enterChat(){
   showWhisper();
   if (S.partnerNo === 1){
     sysMsg("Demo chat — the partner is a <strong>simulation</strong>, not a real person. Nothing is stored.");
+    sysMsg("Tip: <strong>long-press</strong> a message to react or reply · <strong>double-tap</strong> for ❤️ · <strong>swipe right</strong> to reply");
   } else {
     sysMsg("New stranger — <strong>Demo Partner " + bn(S.partnerNo) + "</strong> (" + esc(persona.trait) + "), a simulation. The previous chat is gone.");
   }
@@ -1006,6 +1268,9 @@ composer.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); trySend(); }
 });
 $("#send-btn").addEventListener("click", trySend);
+$("#reply-cancel").addEventListener("click", () => { clearReply(); composer.focus({ preventScroll: true }); });
+$("#messages").addEventListener("scroll", closeMsgMenu, { passive: true });
+window.addEventListener("resize", closeMsgMenu);
 
 function trySend(){
   const text = composer.value.trim();
@@ -1025,13 +1290,33 @@ function doSend(text, maskedNote){
   composer.placeholder = "Type a message… (no numbers or addresses)";
   S.spamStamps.push(Date.now());
   S.msgCount++; S.totalMsgs++;
-  addMsg("me", text, maskedNote ? { maskedNote } : {});
+  const quote = replyTarget ? { who: replyTarget.who, text: replyTarget.text } : null;
+  clearReply();
+  const sendOpts = {};
+  if (maskedNote) sendOpts.maskedNote = maskedNote;
+  if (quote) sendOpts.quote = quote;
+  const myMsg = addMsg("me", text, sendOpts)._msg;
   bumpMeter(3);
   if (S.msgCount >= 2) fadeWhisper();
+  /* demo partner occasionally reacts to your message, Messenger-style */
+  const session = chatSession;
+  const reactChance = S.msgCount === 1 ? 0.85 : 0.32;
+  if (Math.random() < reactChance){
+    const lower = text.toLowerCase();
+    const emoji = /haha|lol|😂/.test(lower) ? "😂"
+      : /thank|love|nice|great|beautiful|ধন্যবাদ|সুন্দর|দারুণ/.test(lower) ? "❤️"
+      : rand(["❤️", "👍", "🔥", "😂"]);
+    later(() => {
+      if (session === chatSession && !S.ended) setReaction(myMsg, emoji, "partner");
+    }, 900 + Math.random() * 900);
+  }
   if (maskedNote){
     partnerSay("I see the Safety Shield at work! Your personal information was masked — it will be just like this in the real chat, so nobody falls into danger.", 700);
   } else {
-    partnerSay(partnerReply(text));
+    /* demo partner sometimes quote-replies to your message so the feature shows */
+    const quoteChance = quote ? 0.5 : S.msgCount === 2 ? 0.8 : S.msgCount > 2 ? 0.22 : 0;
+    const quoteBack = Math.random() < quoteChance ? { quote: { who: "me", text } } : null;
+    partnerSay(partnerReply(text), undefined, quoteBack);
   }
   /* demo partner may leave after some exchanges, like a real stranger */
   if (!S.leaveScheduled && S.msgCount >= S.leaveAfter){
@@ -1209,7 +1494,7 @@ function renderEndShare(){
 }
 function endChat(kind, reason){
   S.ended = true; S.connecting = false; S.awaitingManual = false;
-  clearTimers(); hideTyping(); closeSheet();
+  clearTimers(); hideTyping(); closeSheet(); closeMsgMenu(); clearReply(); chatSession++;
   $("#end-stats").textContent = bn(S.totalMsgs + S.totalPartnerMsgs) + " messages · " +
     bn(Math.max(1, S.partnerNo)) + " demo strangers · did something together " + bn(S.gamesPlayed) + " times";
   if (kind === "report"){
@@ -1624,7 +1909,7 @@ $("#btn-again").addEventListener("click", () => {
   updateCountdown();
   show("screen-gate");
 });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape"){ closeSheet(); closeMsgMenu(); } });
 </script>
 </body>
 </html>
