@@ -502,7 +502,7 @@
       <div class="prefs-body">
         <p class="prefs-sec-label">Mood</p>
         <div class="mood-chips" id="home-moods" role="group" aria-label="Choose your mood (optional)"></div>
-        <p class="prefs-sec-label">Match by interest <span>(pick up to 3)</span></p>
+        <p class="prefs-sec-label">Match by interest <span>(pick up to 6)</span></p>
         <div class="mood-chips" id="home-interests" role="group" aria-label="Choose interests to match by (optional)"></div>
         <p class="prefs-sec-label">Same district</p>
         <p class="small dim prefs-note">Type your district only if you like — for example Dhaka or Chattogram. It stays on this phone, is never shown to your partner, and you will only ever see a quiet “Same district” note if you match. Clear it anytime.</p>
@@ -2233,7 +2233,7 @@ const INTEREST_OPENERS = {
     b.addEventListener("click", () => {
       const i = S.interests.indexOf(name);
       if (i >= 0){ S.interests.splice(i, 1); b.setAttribute("aria-pressed", "false"); }
-      else if (S.interests.length >= 3){ toast("Up to 3 interests — tap one off to change your picks"); }
+      else if (S.interests.length >= 6){ toast("Up to 6 interests — tap one off to change your picks"); }
       else { S.interests.push(name); b.setAttribute("aria-pressed", "true"); }
       updatePrefsSummary();
     });
