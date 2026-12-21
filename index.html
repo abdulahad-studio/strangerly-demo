@@ -169,7 +169,7 @@
   .msg-row.me{justify-content:flex-end}
   .msg-status{text-align:right;font-size:.72rem;opacity:.65;margin:-3px 4px 7px;line-height:1}
   .msg-status.seen{color:#34d399;font-weight:700;opacity:1}
-  .bubble{max-width:80%;padding:11px 15px;border-radius:20px;line-height:1.55;position:relative;word-break:break-word;white-space:pre-wrap}
+  .bubble{max-width:80%;padding:9px 13px;border-radius:18px;line-height:1.5;font-size:.94rem;position:relative;word-break:break-word;white-space:pre-wrap}
   .bubble.partner{background:rgba(255,255,255,.07);border:1px solid var(--glass-border);border-bottom-left-radius:6px}
   .bubble.me{background:linear-gradient(135deg,#0d9488,#065f46);border-bottom-right-radius:6px}
   .bubble .masked-note{display:block;margin-top:6px;font-size:.78rem;color:var(--accent);font-weight:600}
@@ -186,10 +186,10 @@
 
   .composer{border-top:1px solid var(--glass-border);background:rgba(4,35,27,.65);backdrop-filter:blur(10px);
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-  .composer .wrap{display:flex;gap:9px;align-items:flex-end;padding-top:10px;padding-bottom:12px}
-  #composer-input{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);border-radius:18px;padding:13px 16px;resize:none;max-height:120px;line-height:1.45;outline:none}
+  .composer .wrap{display:flex;gap:8px;align-items:center;padding-top:10px;padding-bottom:12px}
+  #composer-input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);border-radius:16px;padding:12px 14px;resize:none;max-height:120px;line-height:1.4;outline:none;font-size:.95rem;min-height:48px}
   #composer-input:focus{border-color:var(--teal)}
-  #send-btn{width:52px;height:52px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f8c65c,#f59e0b);box-shadow:0 8px 20px rgba(245,158,11,.35)}
+  #send-btn{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f8c65c,#f59e0b);box-shadow:0 8px 20px rgba(245,158,11,.35)}
   #send-btn svg{width:22px;height:22px;stroke:var(--on-accent)}
 
   /* Sheets / modals */
@@ -299,7 +299,7 @@
   .whisper strong{color:var(--accent);font-weight:600}
   .whisper button{width:36px;height:36px;min-height:36px;border-radius:50%;color:var(--dim);font-size:.95rem;flex:none}
   .whisper.gone{opacity:0;max-height:0;padding-top:0;padding-bottom:0;pointer-events:none}
-  .next-btn{flex:none;padding:8px 13px;border-radius:999px;border:1px solid rgba(246,183,60,.55);color:var(--accent);font-weight:700;font-size:.9rem;background:rgba(246,183,60,.07)}
+  .next-btn{flex:none;height:48px;padding:0 14px;display:flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid rgba(246,183,60,.55);color:var(--accent);font-weight:700;font-size:.9rem;background:rgba(246,183,60,.07)}
   .menu-btn{width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:1.35rem;line-height:1;color:var(--dim)}
   .menu-list{display:flex;flex-direction:column;gap:9px;margin-top:8px}
   .menu-item{width:100%;text-align:left;padding:15px 16px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid var(--glass-border);font-weight:600;display:flex;align-items:center;gap:10px}
@@ -324,7 +324,7 @@
   .end-stats{text-align:center;color:var(--dim);font-size:.9rem;margin:14px 0 2px;line-height:1.6}
   #screen-chat{height:calc(100dvh - 35px)}
   .chat-head .wrap{padding-top:8px;padding-bottom:8px}
-  .avatar{width:42px;height:42px;font-size:.95rem}
+  .avatar{width:40px;height:40px;font-size:.9rem}
   .bubble{max-width:84%}
   #demo-banner .wrap{padding-top:6px;padding-bottom:6px;font-size:.8rem;justify-content:center}
 
@@ -578,7 +578,6 @@
           <div class="partner-sub" id="partner-sub">Not a real person</div>
         </div>
         <div class="head-actions">
-          <button class="next-btn" id="btn-next">Next</button>
           <button class="menu-btn" id="btn-menu" aria-label="More options" aria-haspopup="dialog">⋯</button>
         </div>
       </div>
@@ -608,6 +607,7 @@
     </div>
     <div class="wrap">
       <label for="composer-input" style="position:absolute;left:-9999px">Type a message</label>
+      <button class="next-btn" id="btn-next">Next</button>
       <textarea id="composer-input" rows="1" placeholder="Type a message…"></textarea>
       <button id="send-btn" aria-label="Send">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
