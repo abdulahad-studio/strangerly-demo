@@ -578,7 +578,7 @@
           <div class="partner-sub" id="partner-sub">Not a real person</div>
         </div>
         <div class="head-actions">
-          <button class="menu-btn" id="btn-menu" aria-label="More options" aria-haspopup="dialog">⋯</button>
+          <button class="menu-btn" id="btn-voice" aria-label="Voice chat demo">🎙️</button><button class="menu-btn" id="btn-menu" aria-label="More options" aria-haspopup="dialog">⋯</button>
         </div>
       </div>
       <div class="norm-line" role="note">No names <span class="dot">·</span> No judgment <span class="dot">·</span> <span class="conn-status" id="conn-status" aria-live="polite">● Connected</span><span class="match-note" id="match-notes"></span></div>
@@ -3082,5 +3082,6 @@ document.addEventListener("click",function(e){if(e.target&&e.target.id==="theme-
  };
 })();
 </script>
+<script>document.querySelector("#btn-voice")?.addEventListener("click",()=>{try{toast("🎙️ Voice chat (গলা বদলে) আসল site-এ আছে — demo-তে simulated partner, তাই আসল voice নেই। strangerly-bd.onrender.com",5000)}catch{alert("Voice chat আসল site-এ আছে: strangerly-bd.onrender.com")}});</script>
 </body>
 </html>
