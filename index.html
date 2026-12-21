@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>Strangerly</title>
-<meta name="description" content="Strangerly — anonymous chat with a stranger: today's one question, 9 PM Strangerly, Story Chain and the Safety Shield. In this copy the partner is simulated, not a real person. Made by Abdul Ahad." />
+<title>Strangerly BD — Demo</title>
+<meta name="description" content="A demo for safe adda with a stranger — today's one question, the 9 PM Bangladesh Adda, Story Chain and the Safety Shield. The partner is a simulation, not a real person." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -44,10 +44,10 @@
   .chip[aria-pressed="true"]{background:linear-gradient(135deg,#f8c65c,#f59e0b);color:var(--on-accent);border-color:transparent}
   .dim{color:var(--dim)} .small{font-size:.85rem} .hidden{display:none!important}
 
-  /* Simulation note banner */
-  #sim-banner{position:sticky;top:0;z-index:60;background:rgba(4,35,27,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--glass-border)}
-  #sim-banner .wrap{display:flex;align-items:center;gap:8px;padding-top:8px;padding-bottom:8px;font-size:.85rem;font-weight:600}
-  .sim-tag{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:2px 8px;font-size:.7rem;font-weight:700;white-space:nowrap}
+  /* Demo banner */
+  #demo-banner{position:sticky;top:0;z-index:60;background:rgba(4,35,27,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--glass-border)}
+  #demo-banner .wrap{display:flex;align-items:center;gap:8px;padding-top:8px;padding-bottom:8px;font-size:.85rem;font-weight:600}
+  .demo-tag{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:2px 8px;font-size:.7rem;font-weight:700;white-space:nowrap}
   .live-dot{width:9px;height:9px;border-radius:50%;background:var(--mint);flex:none;animation:live-dot 1.8s ease-out infinite}
 
   /* Gate */
@@ -312,7 +312,7 @@
   .chat-head .wrap{padding-top:8px;padding-bottom:8px}
   .avatar{width:42px;height:42px;font-size:.95rem}
   .bubble{max-width:84%}
-  #sim-banner .wrap{padding-top:6px;padding-bottom:6px;font-size:.8rem;justify-content:center}
+  #demo-banner .wrap{padding-top:6px;padding-bottom:6px;font-size:.8rem;justify-content:center}
 
   /* --- message reactions + quote reply (IG / Messenger style) --- */
   .msg-row{position:relative}
@@ -401,8 +401,8 @@
   .progress-line{height:9px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden;margin:10px 0}
   .progress-line div{height:100%;background:linear-gradient(90deg,var(--accent),var(--mint));border-radius:999px;transition:width .5s}
   /* --- declutter: one-screen home, messaging-app chat --- */
-  #sim-banner .wrap{padding-top:5px;padding-bottom:5px;font-size:.78rem;flex-wrap:nowrap}
-  #sim-banner .wrap>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #demo-banner .wrap{padding-top:5px;padding-bottom:5px;font-size:.78rem;flex-wrap:nowrap}
+  #demo-banner .wrap>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .home{display:flex;flex-direction:column;align-items:center;justify-content:center;
     min-height:calc(100dvh - 31px);padding:18px 20px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .home .brand{font-size:2.05rem}
@@ -424,13 +424,12 @@
   .prefs-note{line-height:1.6;margin:5px 0 8px}
   .age-compact{margin:16px auto 10px;padding:8px 12px}
   .start-big{padding:16px 24px;font-size:1.15rem}
-  .home-strip{margin:14px 0 0;font-size:.8rem;color:var(--dim);font-weight:600;max-width:100%;text-align:center;line-height:1.55}
+  .home-strip{margin:14px 0 0;font-size:.8rem;color:var(--dim);font-weight:600;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
   .home-strip .cd-time{color:var(--accent);font-weight:700}
   .home-strip.live .cd-time{color:var(--mint)}
   .home-footer{margin-top:4px;display:flex;align-items:center;gap:5px;font-size:.82rem;color:var(--dim)}
   .home-footer button{color:var(--mint);font-weight:600;font-size:.82rem;padding:8px 4px;min-height:2.5rem;text-decoration:underline;text-underline-offset:3px}
   .home-footer a{font-weight:700;text-decoration:none;padding:8px 2px}
-  .home-credit{margin:0;font-size:.8rem;color:var(--dim)}
   #screen-chat{height:calc(100dvh - 31px)}
   .chat-head .wrap{padding-top:7px;padding-bottom:7px}
   .avatar{width:40px;height:40px}
@@ -453,18 +452,19 @@
 </head>
 <body>
 
-<div id="sim-banner">
+<div id="demo-banner">
   <div class="wrap">
     <span class="live-dot" aria-hidden="true"></span>
-    <span>Partner is simulated — not a real person</span>
+    <span class="demo-tag">Demo</span>
+    <span>Partner is a simulation, not a real person</span>
   </div>
 </div>
 
 <!-- ============ GATE / HOME ============ -->
 <section id="screen-gate" class="screen">
   <div class="home rise-in">
-    <h1 class="brand"><span class="text-gradient">Strangerly</span></h1>
-    <p class="tagline">Chat with a stranger — no name, no identity</p>
+    <h1 class="brand"><span class="text-gradient">Strangerly BD</span></h1>
+    <p class="tagline">Adda with a stranger — no name, no identity</p>
 
     <p class="intent-label">What do you need right now? <span>(optional)</span></p>
     <div class="mood-chips intent-chips" id="home-intents" role="group" aria-label="Choose what you need right now (optional)"></div>
@@ -476,10 +476,10 @@
         <div class="mood-chips" id="home-moods" role="group" aria-label="Choose your mood (optional)"></div>
         <p class="prefs-sec-label">Match by interest <span>(pick up to 3)</span></p>
         <div class="mood-chips" id="home-interests" role="group" aria-label="Choose interests to match by (optional)"></div>
-        <p class="prefs-sec-label">Same campus</p>
-        <p class="small dim prefs-note">Type your university or campus only if you like. It stays on this phone, is never shown to your partner, and you will only ever see a quiet “Same campus” note if you match. Clear it anytime.</p>
+        <p class="prefs-sec-label">Same district</p>
+        <p class="small dim prefs-note">Type your district only if you like — for example Dhaka or Chattogram. It stays on this phone, is never shown to your partner, and you will only ever see a quiet “Same district” note if you match. Clear it anytime.</p>
         <div class="inline-form">
-          <input id="campus-input" autocomplete="off" maxlength="60" placeholder="University / campus (optional)" aria-label="University or campus (optional)" />
+          <input id="campus-input" autocomplete="off" maxlength="60" placeholder="Your district (optional)" aria-label="Your district (optional)" />
           <button type="button" id="campus-clear">Clear</button>
         </div>
       </div>
@@ -491,13 +491,12 @@
     </label>
     <button class="btn-primary start-big" id="gate-start">Start chatting</button>
 
-    <p class="home-strip" id="countdown-banner" role="status"><span class="cd-time" id="countdown-text">9 PM Strangerly…</span><span> · Today's question in chat</span></p>
+    <p class="home-strip" id="countdown-banner" role="status"><span class="cd-time" id="countdown-text">9 PM Bangladesh Adda…</span><span> · Today's question in chat</span></p>
     <div class="home-footer">
       <button type="button" id="home-safety">Safety &amp; transparency</button>
       <span aria-hidden="true">·</span>
       <span>Emergency <a href="tel:999">999</a></span>
     </div>
-    <p class="home-credit">Made by Abdul Ahad</p>
   </div>
 </section>
 
@@ -544,9 +543,9 @@
   <div class="chat-head">
     <div class="wrap">
       <div class="partner-row">
-        <div class="avatar" id="partner-avatar" aria-hidden="true">S</div>
+        <div class="avatar" id="partner-avatar" aria-hidden="true">D</div>
         <div style="min-width:0">
-          <div class="partner-name"><span id="partner-name">Stranger</span> <span class="sim-tag">Simulation</span></div>
+          <div class="partner-name"><span id="partner-name">Demo Partner</span> <span class="demo-tag">Simulation</span></div>
           <div class="partner-sub" id="partner-sub">Not a real person</div>
         </div>
         <div class="head-actions">
@@ -612,7 +611,7 @@
       <div class="faces" id="faces" role="group" aria-label="Rating"></div>
       <p class="small" id="face-label" style="text-align:center;color:var(--accent);font-weight:700;min-height:1.3em;margin:2px 0 10px"></p>
       <label for="feedback-text" class="small dim" style="font-weight:600">What did you like, and what should change?</label>
-      <textarea id="feedback-text" placeholder="For example: Story Chain is brilliant! I want real people at 9 PM on Strangerly…"></textarea>
+      <textarea id="feedback-text" placeholder="For example: Story Chain is brilliant! I want real people in the 9 PM Bangladesh Adda…"></textarea>
       <div style="height:12px"></div>
       <button class="btn-primary" id="btn-copy-feedback">Copy feedback</button>
       <p class="small dim" style="text-align:center;margin:12px 0 0;line-height:1.6">Nothing written here is sent or stored anywhere — it only goes if you copy and send it yourself.</p>
@@ -620,8 +619,8 @@
 
     <button class="btn-ghost" id="btn-again" style="width:100%;padding:15px">Start chatting again</button>
     <p class="small dim" style="text-align:center;line-height:1.65;margin-top:16px">
-      In this copy the partner was simulated, not a real person.
-      Strangerly will match you with real people when it launches, inshaAllah.
+      Remember: this is a <strong style="color:var(--accent)">demo</strong> — the partner was a simulation, not a real person.
+      The real version will match you with real people; that is coming later, inshaAllah.
     </p>
   </div>
 </section>
@@ -632,7 +631,7 @@
 
 <script>
 "use strict";
-const DATA = {"QUIZ_QUESTIONS":[{"id":0,"category":"riddle","difficulty":1,"question":"আমি যত কাটি, তত বড় হই। আমি কে?","options":["গাছ","গর্ত","কাপড়","দড়ি"],"answer":1,"explanation":"মাটি যত কাটা হয়, গর্ত তত বড় হয়।"},{"id":1,"category":"riddle","difficulty":1,"question":"আমার শহর আছে বাড়ি নেই, বন আছে গাছ নেই, নদী আছে পানি নেই। আমি কে?","options":["স্বপ্ন","ছবি","মানচিত্র","গল্পের বই"],"answer":2,"explanation":"মানচিত্রে সবই থাকে, কিন্তু আসল কিছুই থাকে না।"},{"id":2,"category":"riddle","difficulty":1,"question":"আমাকে ভাঙলেই কেবল ব্যবহার করা যায়। আমি কে?","options":["ডিম","কাচ","তালা","ঘড়ি"],"answer":0,"explanation":"ডিম না ভাঙলে রান্না বা খাওয়া যায় না।"},{"id":3,"category":"riddle","difficulty":1,"question":"আমার মাথা আছে, লেজ আছে, কিন্তু শরীর নেই। আমি কে?","options":["সাপ","মাছ","ঘুড়ি","মুদ্রা"],"answer":3,"explanation":"মুদ্রার এক পিঠ মাথা (head), অন্য পিঠ লেজ (tail)।"},{"id":4,"category":"riddle","difficulty":1,"question":"আমি সবসময় আসছি, কিন্তু কখনোই পৌঁছাই না। আমি কে?","options":["ট্রেন","আগামীকাল","বৃষ্টি","অতিথি"],"answer":1,"explanation":"আগামীকাল এলেই তা হয়ে যায় আজ।"},{"id":5,"category":"riddle","difficulty":1,"question":"যত শুকাই, ততই ভেজা হই। আমি কে?","options":["স্পঞ্জ","মাটি","তোয়ালে","কাগজ"],"answer":2,"explanation":"শরীর শুকাতে গিয়ে তোয়ালে নিজেই ভিজে যায়।"},{"id":6,"category":"riddle","difficulty":1,"question":"আমার গলা আছে, কিন্তু মাথা নেই। আমি কে?","options":["বোতল","জিরাফ","গিটার","কলসি"],"answer":0,"explanation":"বোতলের গলা থাকে, মাথা থাকে না।"},{"id":7,"category":"riddle","difficulty":1,"question":"মুখ আছে কথা নেই, বিছানা আছে ঘুম নেই। আমি কে?","options":["পুতুল","নদী","পাহাড়","আয়না"],"answer":1,"explanation":"নদীর মুখ ও তলদেশ (বিছানা) থাকে।"},{"id":8,"category":"riddle","difficulty":1,"question":"পায়ে হাঁটি না, তবু সারাদিন ঘুরতেই থাকি। আমি কে?","options":["পাখা","চাকা","ঘড়ির কাঁটা","নৌকা"],"answer":2,"explanation":"ঘড়ির কাঁটা থামে না, ঘুরতেই থাকে।"},{"id":9,"category":"riddle","difficulty":1,"question":"কোন ঘরে দরজা-জানালা কিছুই নেই?","options":["গুদামঘর","মাশরুম (ব্যাঙের ছাতা)","কারাগার","ভূগর্ভস্থ ঘর"],"answer":1,"explanation":"ইংরেজিতে mushroom-এর শেষে room থাকলেও দরজা নেই।"},{"id":10,"category":"riddle","difficulty":2,"question":"সার্জন বললেন, “রোগী আমার ছেলে।” কিন্তু রোগী বলল, “সার্জন আমার বাবা নন।” সার্জন কে?","options":["চাচা","দাদা","মা","বড় ভাই"],"answer":2,"explanation":"সার্জন রোগীর মা — মা-ও সার্জন হতে পারেন।"},{"id":11,"category":"riddle","difficulty":2,"question":"অভিধানে কোন শব্দটা সবসময় ভুল লেখা থাকে?","options":["কঠিন","“ভুল” শব্দটা","বিদেশি","পুরনো"],"answer":1,"explanation":"“ভুল” শব্দটাই অভিধানে ওই বানানেই থাকে।"},{"id":12,"category":"riddle","difficulty":2,"question":"তিন বন্ধু হোটেলে ৩০০ টাকা দিল, মালিক ৫০ ফেরত দিল, বেয়ারা ২০ রেখে ১০ করে ফেরত দিল। সবাই দিল ৯০ করে = ২৭০, বেয়ারার ২০, মোট ২৯০ — বাকি ১০ কই?","options":["বেয়ারা লুকিয়েছে","মালিকের কাছে","হিসাবটাই ভুল — ২৭০-এর ভেতরেই বেয়ারার ২০ আছে","টাকাটা হারিয়ে গেছে"],"answer":2,"explanation":"২৭০ = হোটেলের ২৫০ + বেয়ারার ২০। আলাদা করে যোগ করাই ভুল।"},{"id":13,"category":"riddle","difficulty":2,"question":"বাবার বয়স ৪০, ছেলের ২০। কত বছর পর বাবার বয়স ছেলের ঠিক দ্বিগুণ হবে?","options":["১০ বছর পর","২০ বছর পর","এখনই দ্বিগুণ, আর কখনো হবে না","৫ বছর পর"],"answer":2,"explanation":"বয়সের ব্যবধান সবসময় ২০ থাকবে, অনুপাত কমতেই থাকবে।"},{"id":14,"category":"riddle","difficulty":2,"question":"কোন মাসে ২৮ দিন থাকে?","options":["শুধু ফেব্রুয়ারি","সব মাসেই","কোনো মাসেই না","শুধু অধিবর্ষে"],"answer":1,"explanation":"প্রতিটি মাসেই অন্তত ২৮ দিন থাকে।"},{"id":15,"category":"riddle","difficulty":2,"question":"বৈদ্যুতিক ট্রেন দক্ষিণ দিকে যাচ্ছে। ধোঁয়া কোন দিকে যাবে?","options":["উত্তরে","দক্ষিণে","পূর্বে","ধোঁয়াই হয় না"],"answer":3,"explanation":"বৈদ্যুতিক ট্রেনে ধোঁয়া বের হয় না।"},{"id":16,"category":"riddle","difficulty":2,"question":"অন্ধকার ঘরে ঢুকলেন — সামনে ম্যাচ, মোমবাতি আর হারিকেন। প্রথমে কী জ্বালাবেন?","options":["মোমবাতি","হারিকেন","ম্যাচ","যেকোনো একটা"],"answer":2,"explanation":"ম্যাচ না জ্বালালে বাকিগুলো জ্বালানোই যাবে না।"},{"id":17,"category":"riddle","difficulty":2,"question":"কৃষকের ১৭টা ভেড়া ছিল, ৯টা ছাড়া সব মারা গেল। কয়টা বাকি রইল?","options":["৮টা","৯টা","১৭টা","একটাও না"],"answer":1,"explanation":"“৯টা ছাড়া সব” মানে ৯টাই বেঁচে আছে।"},{"id":18,"category":"riddle","difficulty":2,"question":"কোন জিনিসটা আপনার নিজের, অথচ অন্যরা আপনার চেয়ে বেশি ব্যবহার করে?","options":["ফোন","আপনার নাম","ছাতা","কলম"],"answer":1,"explanation":"নিজের নাম নিজে কমই বলেন, অন্যরাই ডাকে।"},{"id":19,"category":"riddle","difficulty":2,"question":"আমি পালকের চেয়েও হালকা, তবু সবচেয়ে শক্তিশালী মানুষও আমাকে বেশিক্ষণ ধরে রাখতে পারে না। আমি কে?","options":["ধোঁয়া","নিঃশ্বাস","আলো","শব্দ"],"answer":1,"explanation":"নিঃশ্বাস আটকে রাখা যায় মাত্র কিছুক্ষণ।"},{"id":20,"category":"riddle","difficulty":3,"question":"৯টা মুদ্রার একটা অন্যগুলোর চেয়ে হালকা। দাঁড়িপাল্লায় কমপক্ষে কতবার ওজন করে সেটা বের করা যায়?","options":["২ বার","৩ বার","৪ বার","৮ বার"],"answer":0,"explanation":"৩-৩-৩ ভাগ করে দুইবার ওজনেই হালকাটা ধরা যায়।"},{"id":21,"category":"riddle","difficulty":3,"question":"৫টা মেশিন ৫ মিনিটে ৫টা যন্ত্র বানায়। ১০০টা মেশিন ১০০টা যন্ত্র বানাতে কত মিনিট নেবে?","options":["১০০ মিনিট","২০ মিনিট","৫ মিনিট","৫০ মিনিট"],"answer":2,"explanation":"প্রতিটি মেশিনের ১টা যন্ত্র বানাতে ৫ মিনিটই লাগে।"},{"id":22,"category":"riddle","difficulty":3,"question":"ব্যাট আর বলের দাম মোট ১১০ টাকা। ব্যাটের দাম বলের চেয়ে ১০০ টাকা বেশি। বলের দাম কত?","options":["১০ টাকা","৫ টাকা","১৫ টাকা","১ টাকা"],"answer":1,"explanation":"বল ৫ হলে ব্যাট ১০৫, মোট ১১০ — ব্যবধান ঠিক ১০০।"},{"id":23,"category":"riddle","difficulty":3,"question":"পুকুরের শাপলা প্রতিদিন দ্বিগুণ বাড়ে। ৪৮ দিনে পুরো পুকুর ভরে যায়। অর্ধেক ভরেছিল কবে?","options":["২৪তম দিনে","৪০তম দিনে","৪৭তম দিনে","৩৬তম দিনে"],"answer":2,"explanation":"৪৭তম দিনে অর্ধেক, পরদিন দ্বিগুণ হয়ে পুরো।"},{"id":24,"category":"riddle","difficulty":3,"question":"ঘড়িতে ৩টা বাজতে (৩ বার ঢং) ৩ সেকেন্ড লাগলে ১২টা বাজতে কত সেকেন্ড লাগবে?","options":["১২ সেকেন্ড","১৬.৫ সেকেন্ড","১৮ সেকেন্ড","৯ সেকেন্ড"],"answer":1,"explanation":"৩ ঢংয়ের মাঝে ২টা ব্যবধান = ৩ সেকেন্ড, প্রতি ব্যবধান ১.৫। ১২ ঢংয়ে ১১ ব্যবধান = ১৬.৫।"},{"id":25,"category":"riddle","difficulty":3,"question":"দুজন একই মায়ের সন্তান, একই দিনে জন্ম, অথচ যমজ নয়। কীভাবে সম্ভব?","options":["একজন দত্তক","তারা ত্রয়ী (triplet)-এর দুজন","আলাদা বছরে জন্ম","সম্ভব নয়"],"answer":1,"explanation":"একসঙ্গে তিনজন জন্মালে যেকোনো দুজন যমজ নয়, ত্রয়ী।"},{"id":26,"category":"riddle","difficulty":3,"question":"নৌকায় একবারে একজনকে নেওয়া যায় — নেকড়ে, ছাগল আর বাঁধাকপি পার করতে হবে। প্রথমে কাকে নেবেন?","options":["নেকড়ে","বাঁধাকপি","ছাগল","যেকোনো একজন"],"answer":2,"explanation":"ছাগলকে আগে নিলে নেকড়ে বাঁধাকপি খাবে না।"},{"id":27,"category":"riddle","difficulty":3,"question":"“আমি এখন মিথ্যা বলছি” — এই বাক্যটা সত্য হলে কী দাঁড়ায়?","options":["বাক্যটা সত্য","বাক্যটা মিথ্যা","দুটোই একসঙ্গে — এটা একটা প্যারাডক্স","কিছুই দাঁড়ায় না"],"answer":2,"explanation":"সত্য হলে মিথ্যা, মিথ্যা হলে সত্য — বিখ্যাত মিথ্যাবাদী প্যারাডক্স।"},{"id":28,"category":"riddle","difficulty":3,"question":"তিনটি সুইচের একটা ঘরের বাল্বের। একবারই ঘরে ঢুকতে পারবেন। কোন সুইচ, বুঝবেন কীভাবে?","options":["তিনটাই জ্বালিয়ে ঢুকব","একটা জ্বালিয়ে কিছুক্ষণ রেখে বন্ধ করব, আরেকটা জ্বালিয়ে ঢুকে বাল্ব গরম কিনা দেখব","অনুমান করব","বোঝা সম্ভব নয়"],"answer":1,"explanation":"জ্বলন্ত বাল্ব = দ্বিতীয় সুইচ, গরম কিন্তু নেভা = প্রথম, ঠান্ডা নেভা = তৃতীয়।"},{"id":29,"category":"riddle","difficulty":3,"question":"দুটি দড়ির প্রতিটি পুড়তে ১ ঘণ্টা লাগে, কিন্তু অনিয়মিতভাবে পোড়ে। ঠিক ৪৫ মিনিট মাপবেন কীভাবে?","options":["দুটোই এক মাথায় জ্বালিয়ে","একটা দুই মাথায়, অন্যটা এক মাথায় একসঙ্গে জ্বালিয়ে; প্রথমটা শেষ হলে অন্যটার অন্য মাথাও জ্বালিয়ে","আধা কেটে জ্বালিয়ে","সম্ভব নয়"],"answer":1,"explanation":"দুই মাথায় জ্বালালে ৩০ মিনিটে শেষ; তখন অন্যটার বাকি ৩০ মিনিট দুই মাথায় জ্বালালে ১৫ — মোট ৪৫।"},{"id":30,"category":"science","difficulty":1,"question":"মানবদেহের সবচেয়ে বড় অঙ্গ কোনটি?","options":["যকৃৎ","ত্বক","ফুসফুস","হৃৎপিণ্ড"],"answer":1,"explanation":"ত্বক প্রায় ২ বর্গমিটার জুড়ে থাকে — দেহের সবচেয়ে বড় অঙ্গ।"},{"id":31,"category":"science","difficulty":1,"question":"শূন্য মাধ্যমে আলোর বেগ প্রায় কত?","options":["৩০ হাজার কিমি/সেকেন্ড","৩ লক্ষ কিমি/সেকেন্ড","৩০ লক্ষ কিমি/সেকেন্ড","১ লক্ষ কিমি/সেকেন্ড"],"answer":1,"explanation":"আলোর বেগ প্রায় ৩×১০⁸ মিটার/সেকেন্ড।"},{"id":32,"category":"science","difficulty":1,"question":"DNA-এর পূর্ণরূপ কোনটি?","options":["ডিঅক্সিরাইবোনিউক্লিক অ্যাসিড","ডাইরাইবোনিউক্লিক অ্যাসিড","ডিঅক্সিরাইবোজ নিউট্রাল অ্যাসিড","ডাইনামিক নিউক্লিক অ্যাসিড"],"answer":0,"explanation":"DNA = Deoxyribonucleic Acid, বংশগতির বাহক।"},{"id":33,"category":"science","difficulty":1,"question":"কোন গ্রহকে ‘লাল গ্রহ’ বলা হয়?","options":["শুক্র","বৃহস্পতি","মঙ্গল","বুধ"],"answer":2,"explanation":"মঙ্গলের মাটিতে লোহার অক্সাইড থাকায় লালচে দেখায়।"},{"id":34,"category":"science","difficulty":1,"question":"ইনসুলিন হরমোন কোন গ্রন্থি থেকে নিঃসৃত হয়?","options":["যকৃৎ","অগ্ন্যাশয়","থাইরয়েড","পিটুইটারি"],"answer":1,"explanation":"অগ্ন্যাশয়ের বিটা কোষ থেকে ইনসুলিন বের হয়।"},{"id":35,"category":"science","difficulty":1,"question":"কোনো দ্রবণের pH ৭-এর কম হলে সেটি—","options":["ক্ষারীয়","নিরপেক্ষ","অম্লীয়","লবণাক্ত"],"answer":2,"explanation":"pH < ৭ অম্লীয়, = ৭ নিরপেক্ষ, > ৭ ক্ষারীয়।"},{"id":36,"category":"science","difficulty":1,"question":"শব্দ কোন মাধ্যমে চলাচল করতে পারে না?","options":["পানি","ইস্পাত","বাতাস","শূন্য (নির্বাত)"],"answer":3,"explanation":"শব্দের জন্য মাধ্যম লাগে; শূন্যে শব্দ চলে না, আলো চলে।"},{"id":37,"category":"science","difficulty":1,"question":"সবচেয়ে হালকা মৌল কোনটি?","options":["হিলিয়াম","হাইড্রোজেন","লিথিয়াম","অক্সিজেন"],"answer":1,"explanation":"হাইড্রোজেনের পারমাণবিক সংখ্যা ১ — সবচেয়ে হালকা।"},{"id":38,"category":"science","difficulty":1,"question":"সালোকসংশ্লেষণে উদ্ভিদ কোন গ্যাস ছাড়ে?","options":["কার্বন ডাই-অক্সাইড","নাইট্রোজেন","অক্সিজেন","হাইড্রোজেন"],"answer":2,"explanation":"পানির বিয়োজনে অক্সিজেন মুক্ত হয়।"},{"id":39,"category":"science","difficulty":1,"question":"মানুষের স্বাভাবিক দেহতাপ প্রায় কত?","options":["৩৫°C","৩৭°C","৩৯°C","৪০°C"],"answer":1,"explanation":"স্বাভাবিক দেহতাপ প্রায় ৩৬.৫–৩৭.৫°C।"},{"id":40,"category":"science","difficulty":2,"question":"মাইটোকন্ড্রিয়াকে কোষের ‘পাওয়ার হাউস’ বলা হয় কেন?","options":["এটি প্রোটিন বানায়","এটি ATP আকারে শক্তি তৈরি করে","এটি বংশগতি বহন করে","এটি কোষ ভাগ করে"],"answer":1,"explanation":"শ্বসনের মাধ্যমে এখানেই বেশিরভাগ ATP তৈরি হয়।"},{"id":41,"category":"science","difficulty":2,"question":"সূর্যালোকের সাহায্যে ত্বকে কোন ভিটামিন তৈরি হয়?","options":["ভিটামিন A","ভিটামিন C","ভিটামিন D","ভিটামিন K"],"answer":2,"explanation":"রোদে ত্বক ভিটামিন D সংশ্লেষণ করে।"},{"id":42,"category":"science","difficulty":2,"question":"লোহায় মরিচা পড়া কোন ধরনের প্রক্রিয়া?","options":["বিজারণ","জারণ","বাষ্পীভবন","ঘনীভবন"],"answer":1,"explanation":"অক্সিজেন ও পানির সঙ্গে লোহার জারণে মরিচা পড়ে।"},{"id":43,"category":"science","difficulty":2,"question":"পৃথিবীর বায়ুমণ্ডলে সবচেয়ে বেশি পরিমাণে আছে কোন গ্যাস?","options":["অক্সিজেন","কার্বন ডাই-অক্সাইড","নাইট্রোজেন","আর্গন"],"answer":2,"explanation":"বাতাসের প্রায় ৭৮% নাইট্রোজেন, ২১% অক্সিজেন।"},{"id":44,"category":"science","difficulty":2,"question":"রক্তের ‘সর্বজনীন দাতা’ গ্রুপ কোনটি?","options":["AB পজিটিভ","O নেগেটিভ","A পজিটিভ","B নেগেটিভ"],"answer":1,"explanation":"O নেগেটিভ রক্ত প্রায় সবাইকে দেওয়া যায়।"},{"id":45,"category":"science","difficulty":2,"question":"নিউটনের তৃতীয় সূত্র অনুযায়ী—","options":["বস্তু স্থির থাকতে চায়","বল = ভর × ত্বরণ","প্রত্যেক ক্রিয়ার সমান ও বিপরীত প্রতিক্রিয়া আছে","শক্তির সংরক্ষণ হয়"],"answer":2,"explanation":"ক্রিয়া-প্রতিক্রিয়া জোড়া সবসময় সমান ও বিপরীতমুখী।"},{"id":46,"category":"science","difficulty":2,"question":"কক্ষ তাপমাত্রায় তরল থাকে কোন ধাতু?","options":["সীসা","টিন","পারদ","অ্যালুমিনিয়াম"],"answer":2,"explanation":"পারদের গলনাঙ্ক −৩৯°C, তাই সাধারণ তাপে তরল।"},{"id":47,"category":"science","difficulty":2,"question":"চাঁদের অভিকর্ষ পৃথিবীর তুলনায় প্রায়—","options":["অর্ধেক","এক-ষষ্ঠাংশ","এক-দশমাংশ","সমান"],"answer":1,"explanation":"চাঁদে ওজন পৃথিবীর প্রায় ছয় ভাগের এক ভাগ।"},{"id":48,"category":"science","difficulty":2,"question":"পেনিসিলিন আবিষ্কার করেন কে?","options":["লুই পাস্তুর","আলেকজান্ডার ফ্লেমিং","রবার্ট কখ","জোনাস সল্ক"],"answer":1,"explanation":"১৯২৮ সালে ফ্লেমিং ছত্রাক থেকে পেনিসিলিন আবিষ্কার করেন।"},{"id":49,"category":"science","difficulty":2,"question":"কোন তড়িৎচুম্বকীয় তরঙ্গের তরঙ্গদৈর্ঘ্য সবচেয়ে ছোট?","options":["অতিবেগুনি","এক্স-রে","গামা রশ্মি","মাইক্রোওয়েভ"],"answer":2,"explanation":"গামা রশ্মির শক্তি সবচেয়ে বেশি, তরঙ্গদৈর্ঘ্য সবচেয়ে ছোট।"},{"id":50,"category":"science","difficulty":3,"question":"E = mc² সমীকরণে c দিয়ে কী বোঝানো হয়?","options":["শব্দের বেগ","আলোর বেগ","আধান","তাপমাত্রা"],"answer":1,"explanation":"c হলো শূন্যে আলোর বেগ — ভর ও শক্তির সম্পর্কের ধ্রুবক।"},{"id":51,"category":"science","difficulty":3,"question":"হাইজেনবার্গের অনিশ্চয়তা নীতি অনুযায়ী একসঙ্গে নিখুঁতভাবে জানা যায় না—","options":["ভর ও আধান","অবস্থান ও ভরবেগ","শক্তি ও ভর","তাপ ও চাপ"],"answer":1,"explanation":"কণার অবস্থান যত নিখুঁত, ভরবেগ তত অনিশ্চিত।"},{"id":52,"category":"science","difficulty":3,"question":"মানুষের দেহকোষে ক্রোমোজোমের সংখ্যা কত?","options":["২৩টি","৪৬টি","৪৮টি","৯২টি"],"answer":1,"explanation":"২৩ জোড়া = ৪৬টি ক্রোমোজোম।"},{"id":53,"category":"science","difficulty":3,"question":"‘ঈশ্বর কণা’ নামে পরিচিত কণা কোনটি?","options":["নিউট্রিনো","হিগস বোসন","ফোটন","গ্লুয়ন"],"answer":1,"explanation":"২০১২ সালে CERN-এ হিগস বোসন শনাক্ত হয়।"},{"id":54,"category":"science","difficulty":3,"question":"দ্রবণের pH ৩ থেকে ২ হলে অম্লত্ব কত গুণ বাড়ে?","options":["২ গুণ","৫ গুণ","১০ গুণ","১০০ গুণ"],"answer":2,"explanation":"pH স্কেল লগারিদমিক — প্রতি ধাপে ১০ গুণ।"},{"id":55,"category":"science","difficulty":3,"question":"মোহস স্কেলে সবচেয়ে শক্ত প্রাকৃতিক পদার্থ কোনটি?","options":["কোয়ার্টজ","হীরা","টাইটানিয়াম","নীলকান্তমণি"],"answer":1,"explanation":"হীরার কাঠিন্য মোহস স্কেলে ১০ — সর্বোচ্চ।"},{"id":56,"category":"science","difficulty":3,"question":"ব্ল্যাক হোলের যে সীমানা পেরোলে আলোও ফিরতে পারে না, তাকে বলে—","options":["সিঙ্গুলারিটি","ইভেন্ট হরাইজন","অ্যাক্রিশন ডিস্ক","শোয়ার্জশিল্ড ব্যাসার্ধ"],"answer":1,"explanation":"ইভেন্ট হরাইজনের ভেতর থেকে কিছুই বেরোতে পারে না।"},{"id":57,"category":"science","difficulty":3,"question":"কোন গ্রন্থিকে ‘মাস্টার গ্ল্যান্ড’ বলা হয়?","options":["থাইরয়েড","অ্যাড্রেনাল","পিটুইটারি","থাইমাস"],"answer":2,"explanation":"পিটুইটারি অন্য অনেক গ্রন্থিকে নিয়ন্ত্রণ করে।"},{"id":58,"category":"science","difficulty":3,"question":"সোডিয়াম ক্লোরাইড (খাবার লবণ)-এ কোন ধরনের রাসায়নিক বন্ধন থাকে?","options":["সমযোজী","আয়নিক","ধাতব","হাইড্রোজেন বন্ধন"],"answer":1,"explanation":"Na⁺ ও Cl⁻ আয়নের আকর্ষণেই লবণের কেলাস গঠিত।"},{"id":59,"category":"science","difficulty":3,"question":"ভরের হিসাবে পুরো পৃথিবীতে সবচেয়ে বেশি মৌল কোনটি?","options":["অক্সিজেন","সিলিকন","লোহা","অ্যালুমিনিয়াম"],"answer":2,"explanation":"ভূত্বকে অক্সিজেন বেশি, কিন্তু কেন্দ্রসহ পুরো পৃথিবীতে লোহাই বেশি।"},{"id":60,"category":"math","difficulty":1,"question":"২৪০-এর ১৭.৫% কত?","options":["৩৬","৪২","৪৮","৫২"],"answer":1,"explanation":"২৪০ × ০.১৭৫ = ৪২।"},{"id":61,"category":"math","difficulty":1,"question":"x² − ৫x + ৬ = ০ সমীকরণের সমাধান কোনটি?","options":["x = ১, ৬","x = ২, ৩","x = −২, −৩","x = ৫, ৬"],"answer":1,"explanation":"(x−২)(x−৩) = ০, তাই x = ২ অথবা ৩।"},{"id":62,"category":"math","difficulty":1,"question":"ত্রিভুজের দুটি কোণ ৫০° ও ৬০° হলে তৃতীয় কোণ কত?","options":["৬০°","৭০°","৮০°","৯০°"],"answer":1,"explanation":"ত্রিভুজের কোণসমষ্টি ১৮০°, তাই ১৮০−১১০ = ৭০°।"},{"id":63,"category":"math","difficulty":1,"question":"ধারাটির পরের সংখ্যা কত? ৩, ৬, ১২, ২৪, ?","options":["৩৬","৪০","৪৮","৫২"],"answer":2,"explanation":"প্রতিবার দ্বিগুণ হচ্ছে — ২৪×২ = ৪৮।"},{"id":64,"category":"math","difficulty":1,"question":"একটি সংখ্যার ৪০% হলো ৮০। সংখ্যাটি কত?","options":["১৬০","২০০","২৪০","৩২০"],"answer":1,"explanation":"৮০ ÷ ০.৪০ = ২০০।"},{"id":65,"category":"math","difficulty":1,"question":"২¹⁰-এর মান কত?","options":["৫১২","১০০০","১০২৪","২০৪৮"],"answer":2,"explanation":"২¹⁰ = ১০২৪ — কম্পিউটিংয়ে বিখ্যাত সংখ্যা।"},{"id":66,"category":"math","difficulty":1,"question":"৫টি সংখ্যার গড় ১২। চারটির যোগফল ৪০ হলে পঞ্চম সংখ্যাটি কত?","options":["১২","১৬","২০","২৪"],"answer":2,"explanation":"মোট যোগফল ৬০, তাই পঞ্চম = ৬০−৪০ = ২০।"},{"id":67,"category":"math","difficulty":1,"question":"ব্যাসার্ধ ৭ সেমি হলে বৃত্তের পরিধি কত? (π = ২২/৭)","options":["২২ সেমি","৪৪ সেমি","১৫৪ সেমি","৮৮ সেমি"],"answer":1,"explanation":"পরিধি = ২πr = ২×(২২/৭)×৭ = ৪৪ সেমি।"},{"id":68,"category":"math","difficulty":1,"question":"৯৯²-এর মান কত?","options":["৯৮০১","৯৯০১","৯৭০১","৯৯৯৯"],"answer":0,"explanation":"(১০০−১)² = ১০০০০−২০০+১ = ৯৮০১।"},{"id":69,"category":"math","difficulty":1,"question":"দুটি মুদ্রা একসঙ্গে ছুড়লে দুটিতেই হেড পড়ার সম্ভাবনা কত?","options":["১/২","১/৩","১/৪","৩/৪"],"answer":2,"explanation":"সম্ভাব্য ফল ৪টি, অনুকূল ১টি — সম্ভাবনা ১/৪।"},{"id":70,"category":"math","difficulty":2,"question":"log₂ ৩২-এর মান কত?","options":["৪","৫","৬","৮"],"answer":1,"explanation":"২⁵ = ৩২, তাই log₂ ৩২ = ৫।"},{"id":71,"category":"math","difficulty":2,"question":"১ + ২ + ৩ + … + ১০০-এর যোগফল কত?","options":["৫০০০","৫০৫০","৫১০০","৪৯৫০"],"answer":1,"explanation":"১০০×১০১÷২ = ৫০৫০ — গাউসের বিখ্যাত হিসাব।"},{"id":72,"category":"math","difficulty":2,"question":"সমকোণী ত্রিভুজের অতিভুজ ১৩, এক বাহু ৫ হলে অন্য বাহু কত?","options":["৮","১০","১২","১১"],"answer":2,"explanation":"১৩²−৫² = ১৪৪, বর্গমূল ১২ (৫-১২-১৩ ত্রয়ী)।"},{"id":73,"category":"math","difficulty":2,"question":"দাম প্রথমে ২০% বাড়ল, পরে ২০% কমল। নিট পরিবর্তন কী?","options":["একই থাকল","৪% কমল","৪% বাড়ল","২% কমল"],"answer":1,"explanation":"১০০ → ১২০ → ৯৬, অর্থাৎ ৪% কম।"},{"id":74,"category":"math","difficulty":2,"question":"৭! ÷ ৫!-এর মান কত?","options":["৩৫","৪২","৪৯","১২"],"answer":1,"explanation":"৭!÷৫! = ৭×৬ = ৪২।"},{"id":75,"category":"math","difficulty":2,"question":"ধারাটির পরের সংখ্যা কত? ২, ৩, ৫, ৮, ১৩, ?","options":["১৮","২০","২১","২৬"],"answer":2,"explanation":"প্রতিটি সংখ্যা আগের দুটির যোগফল (ফিবোনাচ্চি ধারা)।"},{"id":76,"category":"math","difficulty":2,"question":"x + y = ১০ এবং xy = ২১ হলে x² + y² কত?","options":["৫০","৫৮","৬৪","৭৯"],"answer":1,"explanation":"(x+y)² − ২xy = ১০০ − ৪২ = ৫৮।"},{"id":77,"category":"math","difficulty":2,"question":"০.৯৯৯… (অসীম পর্যন্ত) এর মান আসলে কত?","options":["১-এর চেয়ে সামান্য কম","ঠিক ১","০.৯","নির্ণয় করা যায় না"],"answer":1,"explanation":"০.৯৯৯… আর ১-এর মধ্যে কোনো সংখ্যা নেই — ওরা সমান।"},{"id":78,"category":"math","difficulty":2,"question":"৫ জন থেকে ২ জনের কমিটি কতভাবে গঠন করা যায়?","options":["১০ভাবে","২০ভাবে","২৫ভাবে","৫ভাবে"],"answer":0,"explanation":"C(৫,২) = ৫×৪÷২ = ১০।"},{"id":79,"category":"math","difficulty":2,"question":"sin²θ + cos²θ-এর মান সবসময় কত?","options":["০","১","২","θ-এর ওপর নির্ভর করে"],"answer":1,"explanation":"এটি ত্রিকোণমিতির মৌলিক অভেদ — সবসময় ১।"},{"id":80,"category":"math","difficulty":3,"question":"২¹⁰⁰-এর একক স্থানীয় অঙ্ক কোনটি?","options":["২","৪","৬","৮"],"answer":2,"explanation":"একক অঙ্কের চক্র ২,৪,৮,৬ — ১০০÷৪ ভাগশেষ ০, তাই ৬।"},{"id":81,"category":"math","difficulty":3,"question":"নিচের কোনটি মৌলিক সংখ্যা?","options":["৯১","৯৩","৮৯","৯৫"],"answer":2,"explanation":"৯১=৭×১৩, ৯৩=৩×৩১, ৯৫=৫×১৯; ৮৯ মৌলিক।"},{"id":82,"category":"math","difficulty":3,"question":"x³-এর অন্তরজ (derivative) কোনটি?","options":["x²","৩x²","৩x","x⁴/৪"],"answer":1,"explanation":"d/dx (xⁿ) = n·xⁿ⁻¹, তাই ৩x²।"},{"id":83,"category":"math","difficulty":3,"question":"i¹⁰⁰-এর মান কত? (i = √−১)","options":["i","−i","১","−১"],"answer":2,"explanation":"i⁴ = ১, আর ১০০ চারের গুণিতক — তাই ১।"},{"id":84,"category":"math","difficulty":3,"question":"১/৩ + ১/৯ + ১/২৭ + … অসীম ধারার যোগফল কত?","options":["১","১/২","২/৩","১/৩"],"answer":1,"explanation":"গুণোত্তর ধারা: a/(১−r) = (১/৩)/(২/৩) = ১/২।"},{"id":85,"category":"math","difficulty":3,"question":"বর্গক্ষেত্রের কর্ণ ১০√২ হলে ক্ষেত্রফল কত?","options":["৫০","১০০","২০০","১৪১"],"answer":1,"explanation":"বাহু ১০, ক্ষেত্রফল ১০×১০ = ১০০।"},{"id":86,"category":"math","difficulty":3,"question":"P(A)=০.৬, P(B)=০.৫ এবং ঘটনা দুটি স্বাধীন হলে দুটিই ঘটার সম্ভাবনা কত?","options":["১.১","০.৫৫","০.৩","০.১"],"answer":2,"explanation":"স্বাধীন হলে গুণ: ০.৬×০.৫ = ০.৩।"},{"id":87,"category":"math","difficulty":3,"question":"১০০! (১০০ ফ্যাক্টরিয়াল)-এর শেষে কয়টি শূন্য আছে?","options":["২০টি","২৪টি","২৫টি","১০টি"],"answer":1,"explanation":"৫-এর গুণিতক গুনলে ২০+৪ = ২৪টি শূন্য।"},{"id":88,"category":"math","difficulty":3,"question":"log₂ ৮ + log₃ ৯-এর মান কত?","options":["৪","৫","৬","১৭"],"answer":1,"explanation":"log₂৮ = ৩, log₃৯ = ২, যোগফল ৫।"},{"id":89,"category":"math","difficulty":3,"question":"৪৮ ও ১৮০-এর ল.সা.গু. কত?","options":["৩৬০","৭২০","১৪৪০","২৪০"],"answer":1,"explanation":"৪৮=২⁴×৩, ১৮০=২²×৩²×৫, লসাগু = ২⁴×৩²×৫ = ৭২০।"},{"id":90,"category":"islam","difficulty":1,"question":"ইসলামের পাঁচ স্তম্ভের প্রথমটি কোনটি?","options":["নামাজ","শাহাদা (কালিমা)","রোজা","হজ"],"answer":1,"explanation":"শাহাদা — আল্লাহ ছাড়া কোনো ইলাহ নেই, মুহাম্মদ (সা.) তাঁর রাসূল।"},{"id":91,"category":"islam","difficulty":1,"question":"কুরআন নাজিল শুরু হয় কোন মাসে?","options":["মহররম","রমজান","শাওয়াল","জিলহজ"],"answer":1,"explanation":"রমজান মাসে লাইলাতুল কদরে প্রথম ওহি নাজিল হয়।"},{"id":92,"category":"islam","difficulty":1,"question":"প্রথম ওহি নাজিল হয়েছিল কোন গুহায়?","options":["সাওর গুহা","হেরা গুহা","কাহফ গুহা","তুর পাহাড়ে"],"answer":1,"explanation":"মক্কার জাবালে নূরের হেরা গুহায় প্রথম ওহি আসে।"},{"id":93,"category":"islam","difficulty":1,"question":"হজরত মুহাম্মদ (সা.)-এর জন্মস্থান কোনটি?","options":["মদিনা","তায়েফ","মক্কা","জেরুজালেম"],"answer":2,"explanation":"তিনি মক্কায় কুরাইশ বংশে জন্মগ্রহণ করেন।"},{"id":94,"category":"islam","difficulty":1,"question":"কুরআনের সবচেয়ে বড় সূরা কোনটি?","options":["আলে ইমরান","আল-বাকারা","আন-নিসা","ইয়াসিন"],"answer":1,"explanation":"সূরা আল-বাকারায় ২৮৬টি আয়াত আছে।"},{"id":95,"category":"islam","difficulty":1,"question":"প্রতিদিন কয় ওয়াক্ত নামাজ ফরজ?","options":["৩ ওয়াক্ত","৪ ওয়াক্ত","৫ ওয়াক্ত","৭ ওয়াক্ত"],"answer":2,"explanation":"ফজর, যোহর, আসর, মাগরিব, এশা — মোট পাঁচ ওয়াক্ত।"},{"id":96,"category":"islam","difficulty":1,"question":"মুসলমানরা নামাজে কোন দিকে মুখ করে দাঁড়ান?","options":["জেরুজালেমের দিকে","মক্কার কাবার দিকে","মদিনার দিকে","পূর্ব দিকে"],"answer":1,"explanation":"কিবলা হলো মক্কার মসজিদুল হারামের কাবা।"},{"id":97,"category":"islam","difficulty":1,"question":"ইসলামের প্রথম খলিফা কে ছিলেন?","options":["উমর (রা.)","আবু বকর (রা.)","উসমান (রা.)","আলী (রা.)"],"answer":1,"explanation":"রাসূল (সা.)-এর ইন্তেকালের পর আবু বকর (রা.) প্রথম খলিফা হন।"},{"id":98,"category":"islam","difficulty":1,"question":"পবিত্র কুরআনে মোট সূরা কয়টি?","options":["১০০টি","১১৪টি","১২০টি","৮৬টি"],"answer":1,"explanation":"কুরআনে ১১৪টি সূরা ও ৩০টি পারা আছে।"},{"id":99,"category":"islam","difficulty":1,"question":"ঈদুল ফিতর পালিত হয় কোন মাসের ১ তারিখে?","options":["রমজান","শাওয়াল","জিলকদ","মহররম"],"answer":1,"explanation":"রমজানের রোজা শেষে শাওয়ালের ১ তারিখ ঈদুল ফিতর।"},{"id":100,"category":"islam","difficulty":2,"question":"হিজরি সন গণনা শুরু হয় কোন ঘটনা থেকে?","options":["রাসূল (সা.)-এর জন্ম","মক্কা থেকে মদিনায় হিজরত","বদর যুদ্ধ","মক্কা বিজয়"],"answer":1,"explanation":"৬২২ খ্রিষ্টাব্দে হিজরত থেকেই হিজরি সনের শুরু।"},{"id":101,"category":"islam","difficulty":2,"question":"বদর যুদ্ধ সংঘটিত হয় কত হিজরিতে?","options":["১ম হিজরি","২য় হিজরি","৫ম হিজরি","৮ম হিজরি"],"answer":1,"explanation":"২য় হিজরির ১৭ রমজান বদর যুদ্ধ হয়।"},{"id":102,"category":"islam","difficulty":2,"question":"কোন সূরাকে ‘কুরআনের হৃদয়’ বলা হয়?","options":["আল-মুলক","ইয়াসিন","আর-রহমান","আল-কাহফ"],"answer":1,"explanation":"হাদিসে সূরা ইয়াসিনকে কুরআনের হৃদয় বলা হয়েছে।"},{"id":103,"category":"islam","difficulty":2,"question":"সহীহ বুখারীর সংকলক ইমাম বুখারীর পুরো নাম কোনটি?","options":["মুহাম্মদ ইবনে ইসমাইল আল-বুখারী","মুসলিম ইবনে হাজ্জাজ","আহমদ ইবনে হাম্বল","মালিক ইবনে আনাস"],"answer":0,"explanation":"ইমাম বুখারীর নাম মুহাম্মদ ইবনে ইসমাইল।"},{"id":104,"category":"islam","difficulty":2,"question":"পাঁচ ওয়াক্ত নামাজ ফরজ হয় কোন ঘটনার মাধ্যমে?","options":["হিজরত","মিরাজ","বিদায় হজ","হুদায়বিয়ার সন্ধি"],"answer":1,"explanation":"মিরাজের রাতে পাঁচ ওয়াক্ত নামাজ ফরজ হয়।"},{"id":105,"category":"islam","difficulty":2,"question":"কাবা ঘর নির্মাণে হজরত ইব্রাহিম (আ.)-এর সঙ্গে ছিলেন তাঁর কোন পুত্র?","options":["ইসহাক (আ.)","ইসমাইল (আ.)","ইউসুফ (আ.)","ইয়াকুব (আ.)"],"answer":1,"explanation":"ইব্রাহিম (আ.) ও ইসমাইল (আ.) মিলে কাবার ভিত্তি তোলেন।"},{"id":106,"category":"islam","difficulty":2,"question":"‘সাইফুল্লাহ’ (আল্লাহর তরবারি) উপাধি কার?","options":["হামজা (রা.)","খালিদ ইবনে ওয়ালিদ (রা.)","সাদ ইবনে আবি ওয়াক্কাস (রা.)","জায়েদ ইবনে হারিসা (রা.)"],"answer":1,"explanation":"মুতার যুদ্ধের পর রাসূল (সা.) খালিদ (রা.)-কে এ উপাধি দেন।"},{"id":107,"category":"islam","difficulty":2,"question":"ইসলামের ইতিহাসে নির্মিত প্রথম মসজিদ কোনটি?","options":["মসজিদে নববী","মসজিদুল হারাম","কুবা মসজিদ","মসজিদুল আকসা"],"answer":2,"explanation":"হিজরতের পথে মদিনার উপকণ্ঠে কুবা মসজিদ নির্মিত হয়।"},{"id":108,"category":"islam","difficulty":2,"question":"হুদায়বিয়ার সন্ধি হয় কত হিজরিতে?","options":["৪র্থ হিজরি","৬ষ্ঠ হিজরি","৮ম হিজরি","১০ম হিজরি"],"answer":1,"explanation":"৬ষ্ঠ হিজরিতে কুরাইশদের সঙ্গে হুদায়বিয়ার সন্ধি হয়।"},{"id":109,"category":"islam","difficulty":2,"question":"কুরআনে কোন নবীর নাম সবচেয়ে বেশিবার এসেছে?","options":["ইব্রাহিম (আ.)","মুসা (আ.)","ঈসা (আ.)","নূহ (আ.)"],"answer":1,"explanation":"মুসা (আ.)-এর নাম কুরআনে ১৩৬ বার এসেছে।"},{"id":110,"category":"islam","difficulty":3,"question":"কুরআনের সবচেয়ে ছোট সূরা কোনটি?","options":["আল-ইখলাস","আল-কাওসার","আন-নাসর","আল-আসর"],"answer":1,"explanation":"সূরা আল-কাওসারে মাত্র ৩টি আয়াত।"},{"id":111,"category":"islam","difficulty":3,"question":"কোন সূরার শুরুতে ‘বিসমিল্লাহ’ নেই?","options":["আল-আনফাল","আত-তাওবা","আল-হুজুরাত","আল-মুমিনুন"],"answer":1,"explanation":"সূরা আত-তাওবার শুরুতে বিসমিল্লাহ নেই।"},{"id":112,"category":"islam","difficulty":3,"question":"কোন সূরায় ‘বিসমিল্লাহ’ দুইবার এসেছে?","options":["আন-নামল","হুদ","ইউসুফ","মারইয়াম"],"answer":0,"explanation":"সূরা আন-নামলের শুরুতে ও ৩০ নম্বর আয়াতে বিসমিল্লাহ আছে।"},{"id":113,"category":"islam","difficulty":3,"question":"‘যুন-নূরাইন’ (দুই নূরের অধিকারী) উপাধি কার?","options":["আলী (রা.)","উসমান (রা.)","তালহা (রা.)","যুবায়ের (রা.)"],"answer":1,"explanation":"রাসূল (সা.)-এর দুই কন্যাকে বিয়ে করায় উসমান (রা.) এ উপাধি পান।"},{"id":114,"category":"islam","difficulty":3,"question":"ইসলামের প্রথম মুয়াজ্জিন কে ছিলেন?","options":["সালমান ফারসি (রা.)","বিলাল ইবনে রাবাহ (রা.)","আবদুল্লাহ ইবনে মাসউদ (রা.)","আম্মার ইবনে ইয়াসির (রা.)"],"answer":1,"explanation":"বিলাল (রা.) মসজিদে নববীর প্রথম মুয়াজ্জিন ছিলেন।"},{"id":115,"category":"islam","difficulty":3,"question":"ইমাম আবু হানিফা (রহ.)-এর জন্মস্থান কোনটি?","options":["বাগদাদ","কুফা","মদিনা","দামেস্ক"],"answer":1,"explanation":"তিনি ইরাকের কুফা নগরীতে জন্মগ্রহণ করেন।"},{"id":116,"category":"islam","difficulty":3,"question":"বিখ্যাত চিকিৎসা গ্রন্থ ‘আল-কানুন ফিত-তিব্ব’-এর লেখক কে?","options":["আল-খোয়ারিজমি","ইবনে সিনা","ইবনে খালদুন","আল-বিরুনি"],"answer":1,"explanation":"ইবনে সিনার এই গ্রন্থ শতাব্দীর পর শতাব্দী ইউরোপে পাঠ্য ছিল।"},{"id":117,"category":"islam","difficulty":3,"question":"বাগদাদের ‘বাইতুল হিকমা’ কোন খলিফার আমলে সবচেয়ে সমৃদ্ধ হয়?","options":["হারুনুর রশিদ","আল-মামুন","উমর ইবনে আবদুল আজিজ","মুয়াবিয়া (রা.)"],"answer":1,"explanation":"আল-মামুনের আমলে বাইতুল হিকমা জ্ঞানচর্চার কেন্দ্রে পরিণত হয়।"},{"id":118,"category":"islam","difficulty":3,"question":"কুরআনের মানসম্মত মুসহাফ প্রস্তুত করে বিভিন্ন অঞ্চলে পাঠান কোন খলিফা?","options":["আবু বকর (রা.)","উমর (রা.)","উসমান (রা.)","আলী (রা.)"],"answer":2,"explanation":"উসমান (রা.)-এর উদ্যোগে একই পাঠের মুসহাফ সর্বত্র পাঠানো হয়।"},{"id":119,"category":"islam","difficulty":3,"question":"হাদিসের ‘সিহাহ সিত্তাহ’ বলতে কয়টি গ্রন্থ বোঝায়?","options":["৪টি","৬টি","৮টি","১০টি"],"answer":1,"explanation":"বুখারী, মুসলিম, আবু দাউদ, তিরমিজি, নাসায়ি ও ইবনে মাজাহ — মোট ছয়টি।"},{"id":120,"category":"bdworld","difficulty":1,"question":"বাংলাদেশের জাতীয় কবি কে?","options":["রবীন্দ্রনাথ ঠাকুর","কাজী নজরুল ইসলাম","জসীমউদ্দীন","সুকান্ত ভট্টাচার্য"],"answer":1,"explanation":"কাজী নজরুল ইসলাম বাংলাদেশের জাতীয় কবি।"},{"id":121,"category":"bdworld","difficulty":1,"question":"বাংলাদেশের বিজয় দিবস কোন তারিখে?","options":["২৬ মার্চ","১৬ ডিসেম্বর","২১ ফেব্রুয়ারি","১৪ ডিসেম্বর"],"answer":1,"explanation":"১৯৭১ সালের ১৬ ডিসেম্বর বাংলাদেশ বিজয় অর্জন করে।"},{"id":122,"category":"bdworld","difficulty":1,"question":"সাধারণত বিশ্বের দীর্ঘতম নদী হিসেবে কোনটিকে ধরা হয়?","options":["আমাজন","নীলনদ","ইয়াংসি","মিসিসিপি"],"answer":1,"explanation":"নীলনদকে সাধারণত দীর্ঘতম নদী ধরা হয়; আমাজন পানির প্রবাহে সবচেয়ে বড়।"},{"id":123,"category":"bdworld","difficulty":1,"question":"বাংলাদেশের সংবিধান কার্যকর হয় কবে?","options":["২৬ মার্চ ১৯৭১","১৬ ডিসেম্বর ১৯৭২","১০ জানুয়ারি ১৯৭২","৪ নভেম্বর ১৯৭২"],"answer":1,"explanation":"১৯৭২ সালের ১৬ ডিসেম্বর সংবিধান কার্যকর হয়।"},{"id":124,"category":"bdworld","difficulty":1,"question":"‘সোনার তরী’ কাব্যগ্রন্থের রচয়িতা কে?","options":["কাজী নজরুল ইসলাম","রবীন্দ্রনাথ ঠাকুর","জীবনানন্দ দাশ","আহসান হাবীব"],"answer":1,"explanation":"‘সোনার তরী’ রবীন্দ্রনাথের বিখ্যাত কাব্যগ্রন্থ।"},{"id":125,"category":"bdworld","difficulty":1,"question":"বিশ্বের সবচেয়ে বড় মহাদেশ কোনটি?","options":["আফ্রিকা","উত্তর আমেরিকা","এশিয়া","ইউরোপ"],"answer":2,"explanation":"আয়তন ও জনসংখ্যা দুটোতেই এশিয়া সবচেয়ে বড়।"},{"id":126,"category":"bdworld","difficulty":1,"question":"ঢাকা বিশ্ববিদ্যালয় প্রতিষ্ঠিত হয় কোন সালে?","options":["১৯০৫","১৯২১","১৯৪৭","১৯৫২"],"answer":1,"explanation":"১৯২১ সালে ঢাকা বিশ্ববিদ্যালয় প্রতিষ্ঠিত হয়।"},{"id":127,"category":"bdworld","difficulty":1,"question":"জাতিসংঘের সদর দপ্তর কোথায়?","options":["জেনেভা","লন্ডন","নিউইয়র্ক","প্যারিস"],"answer":2,"explanation":"জাতিসংঘের সদর দপ্তর যুক্তরাষ্ট্রের নিউইয়র্কে।"},{"id":128,"category":"bdworld","difficulty":1,"question":"বাংলাদেশের জাতীয় সংসদ ভবনের স্থপতি কে?","options":["মাজহারুল ইসলাম","লুই কান","ফজলুর রহমান খান","নভেরা আহমেদ"],"answer":1,"explanation":"মার্কিন স্থপতি লুই কান সংসদ ভবনের নকশা করেন।"},{"id":129,"category":"bdworld","difficulty":1,"question":"বর্তমানে বিশ্বের সবচেয়ে জনবহুল দেশ কোনটি?","options":["চীন","ভারত","যুক্তরাষ্ট্র","ইন্দোনেশিয়া"],"answer":1,"explanation":"২০২৩ সাল থেকে ভারত জনসংখ্যায় চীনকে ছাড়িয়ে গেছে।"},{"id":130,"category":"bdworld","difficulty":2,"question":"২১ ফেব্রুয়ারিকে আন্তর্জাতিক মাতৃভাষা দিবস হিসেবে ইউনেস্কো স্বীকৃতি দেয় কোন সালে?","options":["১৯৫২","১৯৭১","১৯৯৯","২০০০"],"answer":2,"explanation":"১৯৯৯ সালে ইউনেস্কো স্বীকৃতি দেয়, ২০০০ সাল থেকে পালিত হচ্ছে।"},{"id":131,"category":"bdworld","difficulty":2,"question":"ঐতিহাসিক ছয় দফা ঘোষণা করা হয় কোন সালে?","options":["১৯৫৪","১৯৬৬","১৯৬৯","১৯৭০"],"answer":1,"explanation":"১৯৬৬ সালে শেখ মুজিবুর রহমান ছয় দফা ঘোষণা করেন।"},{"id":132,"category":"bdworld","difficulty":2,"question":"‘আমার সোনার বাংলা’ গানটি রবীন্দ্রনাথ রচনা করেন কোন প্রেক্ষাপটে?","options":["মুক্তিযুদ্ধ","বঙ্গভঙ্গ আন্দোলন (১৯০৫)","ভাষা আন্দোলন","সিপাহি বিদ্রোহ"],"answer":1,"explanation":"১৯০৫ সালের বঙ্গভঙ্গের প্রতিবাদে গানটি রচিত হয়।"},{"id":133,"category":"bdworld","difficulty":2,"question":"সুন্দরবন ইউনেস্কো বিশ্ব ঐতিহ্যের তালিকায় অন্তর্ভুক্ত হয় কোন সালে?","options":["১৯৮৭","১৯৯৭","২০০৭","১৯৭১"],"answer":1,"explanation":"১৯৯৭ সালে সুন্দরবন বিশ্ব ঐতিহ্য হিসেবে স্বীকৃতি পায়।"},{"id":134,"category":"bdworld","difficulty":2,"question":"স্বাধীন বাংলাদেশের প্রথম রাষ্ট্রপতি কে ছিলেন?","options":["সৈয়দ নজরুল ইসলাম","শেখ মুজিবুর রহমান","তাজউদ্দীন আহমদ","আবু সাঈদ চৌধুরী"],"answer":1,"explanation":"শেখ মুজিবুর রহমান প্রথম রাষ্ট্রপতি; মুক্তিযুদ্ধকালে সৈয়দ নজরুল ভারপ্রাপ্ত ছিলেন।"},{"id":135,"category":"bdworld","difficulty":2,"question":"‘মোনালিসা’ ছবির শিল্পী কে?","options":["মাইকেলেঞ্জেলো","লিওনার্দো দা ভিঞ্চি","পাবলো পিকাসো","ভিনসেন্ট ভ্যান গগ"],"answer":1,"explanation":"ইতালীয় শিল্পী লিওনার্দো দা ভিঞ্চির আঁকা মোনালিসা।"},{"id":136,"category":"bdworld","difficulty":2,"question":"দ্বিতীয় বিশ্বযুদ্ধ শেষ হয় কোন সালে?","options":["১৯৪৩","১৯৪৫","১৯৪৭","১৯৩৯"],"answer":1,"explanation":"১৯৪৫ সালে দ্বিতীয় বিশ্বযুদ্ধের সমাপ্তি ঘটে।"},{"id":137,"category":"bdworld","difficulty":2,"question":"চাঁদে প্রথম পা রাখা মানুষ কে এবং কোন সালে?","options":["ইউরি গাগারিন, ১৯৬১","নীল আর্মস্ট্রং, ১৯৬৯","বাজ অলড্রিন, ১৯৭১","মাইকেল কলিন্স, ১৯৬৯"],"answer":1,"explanation":"১৯৬৯ সালের ২০ জুলাই নীল আর্মস্ট্রং চাঁদে নামেন।"},{"id":138,"category":"bdworld","difficulty":2,"question":"আয়তনে বাংলাদেশের সবচেয়ে বড় জেলা কোনটি?","options":["চট্টগ্রাম","রাঙ্গামাটি","খুলনা","সিলেট"],"answer":1,"explanation":"রাঙ্গামাটি আয়তনে দেশের সবচেয়ে বড় জেলা।"},{"id":139,"category":"bdworld","difficulty":2,"question":"পদ্মা সেতু উদ্বোধন করা হয় কোন সালে?","options":["২০২০","২০২১","২০২২","২০২৩"],"answer":2,"explanation":"২০২২ সালের ২৫ জুন পদ্মা সেতু উদ্বোধন হয়।"},{"id":140,"category":"bdworld","difficulty":3,"question":"বঙ্গভঙ্গ রদ করা হয় কোন সালে?","options":["১৯০৫","১৯১১","১৯১৯","১৯৪৭"],"answer":1,"explanation":"১৯১১ সালে ব্রিটিশ সরকার বঙ্গভঙ্গ রদ করে।"},{"id":141,"category":"bdworld","difficulty":3,"question":"ঢাকা প্রথম বাংলার রাজধানী হয় কোন আমলে?","options":["সুলতানি আমলে","মুঘল আমলে (১৬১০)","ব্রিটিশ আমলে","পাল আমলে"],"answer":1,"explanation":"১৬১০ সালে মুঘল সুবাদার ইসলাম খান ঢাকাকে রাজধানী করেন।"},{"id":142,"category":"bdworld","difficulty":3,"question":"‘হাজার বছর ধরে’ উপন্যাসের লেখক কে?","options":["শওকত ওসমান","জহির রায়হান","মানিক বন্দ্যোপাধ্যায়","সৈয়দ ওয়ালীউল্লাহ"],"answer":1,"explanation":"জহির রায়হানের কালজয়ী উপন্যাস ‘হাজার বছর ধরে’।"},{"id":143,"category":"bdworld","difficulty":3,"question":"সাহিত্যে নোবেল পাওয়া প্রথম বাঙালি কে, কোন সালে?","options":["রবীন্দ্রনাথ ঠাকুর, ১৯১৩","কাজী নজরুল ইসলাম, ১৯৪৫","অমর্ত্য সেন, ১৯৯৮","মুহাম্মদ ইউনূস, ২০০৬"],"answer":0,"explanation":"১৯১৩ সালে রবীন্দ্রনাথ সাহিত্যে নোবেল পান।"},{"id":144,"category":"bdworld","difficulty":3,"question":"বাংলাদেশ ব্যাংক প্রতিষ্ঠিত হয় কোন সালে?","options":["১৯৭০","১৯৭১","১৯৭২","১৯৭৫"],"answer":1,"explanation":"১৯৭১ সালের ১৬ ডিসেম্বর বাংলাদেশ ব্যাংক প্রতিষ্ঠিত হয়।"},{"id":145,"category":"bdworld","difficulty":3,"question":"বিশ্বের গভীরতম হ্রদ কোনটি?","options":["কাস্পিয়ান সাগর","বৈকাল হ্রদ","ভিক্টোরিয়া হ্রদ","সুপিরিয়র হ্রদ"],"answer":1,"explanation":"রাশিয়ার বৈকাল হ্রদ বিশ্বের গভীরতম ও প্রাচীনতম হ্রদ।"},{"id":146,"category":"bdworld","difficulty":3,"question":"বিশ্বের সবচেয়ে বড় উষ্ণ মরুভূমি কোনটি?","options":["গোবি","সাহারা","আরব মরুভূমি","কালাহারি"],"answer":1,"explanation":"আফ্রিকার সাহারা সবচেয়ে বড় উষ্ণ মরুভূমি।"},{"id":147,"category":"bdworld","difficulty":3,"question":"রবীন্দ্রনাথের ‘গীতাঞ্জলি’-র ইংরেজি অনুবাদের নাম কী?","options":["Song Offerings","Gitanjali Songs","The Golden Boat","Fruit Gathering"],"answer":0,"explanation":"ইংরেজি অনুবাদের নাম Song Offerings।"},{"id":148,"category":"bdworld","difficulty":3,"question":"মুক্তিযুদ্ধে ‘বীরশ্রেষ্ঠ’ খেতাব পেয়েছেন কয়জন?","options":["৫ জন","৭ জন","৯ জন","১১ জন"],"answer":1,"explanation":"সাতজন বীরশ্রেষ্ঠ বাংলাদেশের সর্বোচ্চ সামরিক খেতাব পেয়েছেন।"},{"id":149,"category":"bdworld","difficulty":3,"question":"প্রাচীন বাংলার পাল সাম্রাজ্যের প্রতিষ্ঠাতা কে?","options":["ধর্মপাল","দেবপাল","গোপাল","মহীপাল"],"answer":2,"explanation":"গোপাল পাল সাম্রাজ্যের প্রতিষ্ঠাতা ছিলেন।"},{"id":150,"category":"iq","difficulty":1,"question":"ধারাটির পরের সংখ্যা কত? ২, ৬, ১২, ২০, ৩০, ?","options":["৩৬","৪০","৪২","৪৪"],"answer":2,"explanation":"ব্যবধান বাড়ছে ৪,৬,৮,১০ — পরের ব্যবধান ১২, তাই ৪২।"},{"id":151,"category":"iq","difficulty":1,"question":"বই : পড়া :: কলম : ?","options":["কালি","লেখা","কাগজ","হাত"],"answer":1,"explanation":"বই দিয়ে পড়া হয়, কলম দিয়ে লেখা হয়।"},{"id":152,"category":"iq","difficulty":1,"question":"ঘড়িতে ঠিক ৩টা বাজলে ঘণ্টা ও মিনিটের কাঁটার মধ্যবর্তী কোণ কত?","options":["৬০°","৯০°","১২০°","১৮০°"],"answer":1,"explanation":"৩টায় কাঁটা দুটি পরস্পরের ওপর লম্ব — ৯০°।"},{"id":153,"category":"iq","difficulty":1,"question":"A=১, B=২, C=৩ হলে CAT শব্দের অক্ষরগুলোর যোগফল কত?","options":["২০","২৪","২৬","২২"],"answer":1,"explanation":"C=৩, A=১, T=২০ — যোগফল ২৪।"},{"id":154,"category":"iq","difficulty":1,"question":"ধারাটির পরের সংখ্যা কত? ১, ৪, ৯, ১৬, ২৫, ?","options":["৩০","৩৬","৪৯","৩২"],"answer":1,"explanation":"এগুলো বর্গসংখ্যা: ১²,২²,৩²,৪²,৫² — পরের ৬² = ৩৬।"},{"id":155,"category":"iq","difficulty":1,"question":"কোন সংখ্যাটি বাকিদের থেকে আলাদা? ১২১, ১৪৪, ১৬৯, ২০০","options":["১২১","১৪৪","১৬৯","২০০"],"answer":3,"explanation":"বাকি তিনটি পূর্ণবর্গ (১১², ১২², ১৩²), ২০০ নয়।"},{"id":156,"category":"iq","difficulty":1,"question":"রহিম করিমের চেয়ে বড়, করিম সেলিমের চেয়ে বড়। সবচেয়ে ছোট কে?","options":["রহিম","করিম","সেলিম","বলা যায় না"],"answer":2,"explanation":"ক্রম: রহিম > করিম > সেলিম — সবচেয়ে ছোট সেলিম।"},{"id":157,"category":"iq","difficulty":1,"question":"অক্ষর ধারার পরের অক্ষর কোনটি? A, C, F, J, O, ?","options":["S","T","U","V"],"answer":2,"explanation":"ব্যবধান বাড়ছে ২,৩,৪,৫ — পরের ব্যবধান ৬, O+৬ = U।"},{"id":158,"category":"iq","difficulty":1,"question":"মৌলিক সংখ্যার ধারায় পরেরটি কত? ৩, ৫, ৭, ১১, ১৩, ?","options":["১৫","১৭","১৯","২১"],"answer":1,"explanation":"১৩-এর পরের মৌলিক সংখ্যা ১৭।"},{"id":159,"category":"iq","difficulty":1,"question":"সব গোলাপ ফুল, কিছু ফুল লাল। তাহলে নিশ্চিতভাবে বলা যায়—","options":["কিছু গোলাপ লাল","সব গোলাপ লাল","কোনো গোলাপ লাল নয়","কোনোটিই নিশ্চিত নয়"],"answer":3,"explanation":"লাল ফুলগুলো গোলাপ নাও হতে পারে — নিশ্চিত সিদ্ধান্ত নেই।"},{"id":160,"category":"iq","difficulty":2,"question":"ধারাটির পরের সংখ্যা কত? ১, ২, ৪, ৭, ১১, ১৬, ?","options":["২০","২১","২২","২৪"],"answer":2,"explanation":"ব্যবধান ১,২,৩,৪,৫ — পরের ব্যবধান ৬, তাই ২২।"},{"id":161,"category":"iq","difficulty":2,"question":"CAT-এর কোড DBU হলে DOG-এর কোড কী হবে?","options":["EPH","EQH","CPH","EOH"],"answer":0,"explanation":"প্রতিটি অক্ষর এক ধাপ এগিয়ে: D→E, O→P, G→H।"},{"id":162,"category":"iq","difficulty":2,"question":"ঘড়িতে ৪:৩০ বাজলে কাঁটা দুটির মধ্যবর্তী কোণ কত?","options":["৩০°","৪৫°","৬০°","৯০°"],"answer":1,"explanation":"৪:৩০-এ ঘণ্টার কাঁটা ৪ ও ৫-এর মাঝে — কোণ ৪৫°।"},{"id":163,"category":"iq","difficulty":2,"question":"সব A হয় B, সব B হয় C। তাহলে—","options":["সব C হয় A","সব A হয় C","কিছু A হয় C নাও হতে পারে","কোনো A-ই C নয়"],"answer":1,"explanation":"A পুরোপুরি B-এর ভেতরে, B পুরোপুরি C-এর ভেতরে — তাই সব A-ই C।"},{"id":164,"category":"iq","difficulty":2,"question":"ধারাটির পরের সংখ্যা কত? ২, ৩, ৫, ৯, ১৭, ?","options":["২৫","৩১","৩৩","৩৪"],"answer":2,"explanation":"প্রতিবার দ্বিগুণ করে ১ বিয়োগ: ১৭×২−১ = ৩৩।"},{"id":165,"category":"iq","difficulty":2,"question":"কোন সংখ্যাটি বাকিদের থেকে আলাদা? ৮, ২৭, ৬৪, ১০০","options":["৮","২৭","৬৪","১০০"],"answer":3,"explanation":"বাকি তিনটি ঘনসংখ্যা (২³, ৩³, ৪³), ১০০ নয়।"},{"id":166,"category":"iq","difficulty":2,"question":"A হলো B-এর বোন, B হলো C-এর মা। A, C-এর কে হন?","options":["ফুফু","খালা","দাদি","বোন"],"answer":1,"explanation":"মায়ের বোন হলেন খালা।"},{"id":167,"category":"iq","difficulty":2,"question":"একটি কাজ ৬ জনে ১২ দিনে শেষ করে। ৪ জনে কত দিন লাগবে?","options":["৮ দিন","১৬ দিন","১৮ দিন","২৪ দিন"],"answer":2,"explanation":"মোট কাজ ৭২ জন-দিন, ৪ জনে ৭২÷৪ = ১৮ দিন।"},{"id":168,"category":"iq","difficulty":2,"question":"আগামীকালের পরের দিন শনিবার হলে আজ কী বার?","options":["বুধবার","বৃহস্পতিবার","শুক্রবার","রবিবার"],"answer":1,"explanation":"আজ + ২ দিন = শনিবার, তাই আজ বৃহস্পতিবার।"},{"id":169,"category":"iq","difficulty":2,"question":"ধারাটির পরের সংখ্যা কত? ১, ১, ২, ৩, ৫, ৮, ১৩, ?","options":["১৮","২০","২১","২৬"],"answer":2,"explanation":"ফিবোনাচ্চি ধারা — ৮+১৩ = ২১।"},{"id":170,"category":"iq","difficulty":3,"question":"ধারাটির পরের সংখ্যা কত? ৩, ৭, ১৬, ৩৫, ৭৪, ?","options":["১৪৮","১৫৩","১৪৯","১৫৫"],"answer":1,"explanation":"নিয়ম: ×২+১, ×২+২, ×২+৩… তাই ৭৪×২+৫ = ১৫৩।"},{"id":171,"category":"iq","difficulty":3,"question":"একটি দুই অঙ্কের সংখ্যা তার অঙ্কদ্বয়ের যোগফলের ৪ গুণ। সংখ্যাটি কোনটি?","options":["২৪","৩৬","৪৮","৩২"],"answer":1,"explanation":"৩+৬=৯, ৯×৪=৩৬।"},{"id":172,"category":"iq","difficulty":3,"question":"তিনটি বাক্সে লেখা ‘আপেল’, ‘কমলা’, ‘মিশ্র’ — সব লেবেলই ভুল। একটা ফল তুলে নিশ্চিত হতে কোন বাক্স থেকে তুলবেন?","options":["আপেল লেখা বাক্স","কমলা লেখা বাক্স","মিশ্র লেখা বাক্স","যেকোনো বাক্স"],"answer":2,"explanation":"‘মিশ্র’ লেখা বাক্সটা মিশ্র নয়, এক ধরনের ফলই আছে — একটা তুললেই সব জানা যায়।"},{"id":173,"category":"iq","difficulty":3,"question":"কোনটি বড়: ২³ নাকি ৩²?","options":["২³","৩²","সমান","বলা যায় না"],"answer":1,"explanation":"২³=৮, ৩²=৯ — ৩² বড়।"},{"id":174,"category":"iq","difficulty":3,"question":"একটি ঘনকের সব পৃষ্ঠ রং করে ২৭টি সমান ছোট ঘনকে কাটা হলো। কয়টি ছোট ঘনকের ঠিক ২টি পৃষ্ঠ রঙিন?","options":["৮টি","১২টি","৬টি","১৮টি"],"answer":1,"explanation":"প্রতিটি ধারের মাঝের ঘনক — ১২টি ধারে ১২টি।"},{"id":175,"category":"iq","difficulty":3,"question":"দুজনের একজন সবসময় সত্য বলে, অন্যজন সবসময় মিথ্যা। সঠিক পথ জানতে একটিমাত্র প্রশ্নে কী জিজ্ঞেস করবেন?","options":["“তুমি কি সত্যবাদী?”","“অন্যজনকে জিজ্ঞেস করলে সে কোন পথ দেখাবে?” — তার উল্টোটা নেব","“সঠিক পথ কোনটা?”","সম্ভব নয়"],"answer":1,"explanation":"দুজনের উত্তরই ভুল পথ দেখাবে, তাই উল্টো পথটাই সঠিক।"},{"id":176,"category":"iq","difficulty":3,"question":"১ থেকে ১০০ পর্যন্ত সংখ্যাগুলো লিখলে ‘৭’ অঙ্কটি মোট কতবার আসে?","options":["১০ বার","১৯ বার","২০ বার","২১ বার"],"answer":2,"explanation":"এককের ঘরে ১০ বার, দশকের ঘরে (৭০–৭৯) ১০ বার — মোট ২০।"},{"id":177,"category":"iq","difficulty":3,"question":"ধারাটির পরের সংখ্যা কত? ১, ৩, ৬, ১০, ১৫, ?","options":["১৮","২০","২১","২৫"],"answer":2,"explanation":"ত্রিভুজ সংখ্যা — ব্যবধান ২,৩,৪,৫, পরের ব্যবধান ৬, তাই ২১।"},{"id":178,"category":"iq","difficulty":3,"question":"x-এর ২০% = y-এর ৩০% হলে x : y কত?","options":["২ : ৩","৩ : ২","১ : ১","৫ : ৩"],"answer":1,"explanation":"০.২x = ০.৩y, তাই x/y = ৩/২।"},{"id":179,"category":"iq","difficulty":3,"question":"কোন সংখ্যাটি বাকিদের থেকে আলাদা? ১২, ১৮, ২৪, ৩৫","options":["১২","১৮","২৪","৩৫"],"answer":3,"explanation":"বাকি তিনটি ৬-এর গুণিতক, ৩৫ নয়।"}],"QUIZ_CATEGORIES":[{"id":"mixed","label":"Mixed","tagline":"Random questions from every topic"},{"id":"riddle","label":"Riddles","tagline":"Brain teasers with a twist"},{"id":"science","label":"General Science","tagline":"Physics, chemistry, biology, space"},{"id":"math","label":"Mathematics","tagline":"Algebra, geometry, probability"},{"id":"islam","label":"Islamic Knowledge","tagline":"Quran, Hadith, Seerah, history"},{"id":"bdworld","label":"Bangladesh & the World","tagline":"History, geography, literature"},{"id":"iq","label":"IQ & Logic","tagline":"Patterns and reasoning games"}],"QUIZ_DIFFICULTIES":[{"id":"medium","label":"Medium","tagline":"Class 10-12 level"},{"id":"hard","label":"Hard","tagline":"College level"},{"id":"expert","label":"Expert","tagline":"Degree level, a real brain-burner"}],"THIS_OR_THAT_PAIRS":[["Your own business","Job security"],["A flat in Dhaka","Your own house in the village"],["Trekking in the hills","A holiday by the sea"],["Working early in the morning","Working late at night"],["Reading books","Listening to podcasts"],["Cooking at home","Eating out"],["Saving money","Spending on travel"],["Android","iPhone"],["A long train journey","Reaching fast by plane"],["Living on your own","Living with family"]],"WORD_CHAIN_SEEDS":["literature","economy","journey","memory","future","dream","experience","culture"],"GAME_META":[{"id":"quiz","label":"Brain Battle","tagline":"Riddles, science, maths, Islamic knowledge — same question for both, 20 seconds to answer"},{"id":"thisOrThat","label":"This or That","tagline":"Both of you choose, revealed together — a point when you match"},{"id":"wordChain","label":"Word Chain","tagline":"A new word from the last letter, turn by turn"},{"id":"numberGuess","label":"Number Guess","tagline":"Guess the secret number between 1 and 100"},{"id":"twoTruths","label":"Two Truths, One Lie","tagline":"Three statements, one is false — can you spot it?"}],"HUMAN_PUZZLES":[{"question":"Which one is the odd one out?","options":["Dhaka","Chattogram","Khulna","Padma"],"answer":"Padma"},{"question":"Which one is not a metal?","options":["Gold","Silver","Copper","Wood"],"answer":"Wood"},{"question":"Which one does not belong with the others?","options":["January","March","June","Monday"],"answer":"Monday"},{"question":"Which one is not a planet?","options":["Jupiter","Saturn","Mars","Moon"],"answer":"Moon"},{"question":"Which of these words is a palindrome?","options":["Level","Window","Garden","School"],"answer":"Level"},{"question":"What comes next: 2, 6, 12, 20, ?","options":["28","30","32","36"],"answer":"30"},{"question":"A is taller than B. B is taller than C. Who is the shortest?","options":["A","B","C","Cannot say"],"answer":"C"},{"question":"Which months have 28 days?","options":["Only February","All of them","None of them","Only in leap years"],"answer":"All of them"},{"question":"Which instrument does not belong?","options":["Guitar","Violin","Cello","Drum"],"answer":"Drum"},{"question":"Which word means the opposite of 'scarce'?","options":["Rare","Plentiful","Empty","Narrow"],"answer":"Plentiful"},{"question":"What is 15% of 200?","options":["20","25","30","35"],"answer":"30"},{"question":"Which is heavier?","options":["1 kg of iron","1 kg of cotton","1 kg of rice","They weigh the same"],"answer":"They weigh the same"},{"question":"Which one is not a fruit?","options":["Apple","Mango","Banana","Potato"],"answer":"Potato"},{"question":"If yesterday was Friday, what day is tomorrow?","options":["Saturday","Sunday","Monday","Thursday"],"answer":"Sunday"},{"question":"Which letter comes next: A, C, F, J, O, ?","options":["S","T","U","V"],"answer":"U"},{"question":"A clock shows 3:15. The minute hand points at…","options":["3","12","6","9"],"answer":"3"},{"question":"Which sentence is correct?","options":["Their going home","They're going home","There going home","Theyre going home"],"answer":"They're going home"},{"question":"Which one does not belong?","options":["River","Lake","Sea","Mountain"],"answer":"Mountain"},{"question":"Half of a quarter is…","options":["One eighth","One half","One sixth","Two quarters"],"answer":"One eighth"},{"question":"Which word does not belong?","options":["Happy","Joyful","Cheerful","Gloomy"],"answer":"Gloomy"},{"question":"A train travels 60 km in 1 hour. How far does it go in 2.5 hours?","options":["120 km","140 km","150 km","180 km"],"answer":"150 km"},{"question":"Which of these is a prime number?","options":["21","29","33","39"],"answer":"29"},{"question":"Which one is not a profession?","options":["Doctor","Nurse","Teacher","Hospital"],"answer":"Hospital"},{"question":"What comes next: Monday, Wednesday, Friday, ?","options":["Saturday","Sunday","Tuesday","Thursday"],"answer":"Sunday"},{"question":"Which word can follow 'rain' to make a compound word?","options":["bow","chair","table","book"],"answer":"bow"},{"question":"If you have 3 dozen eggs, how many eggs is that?","options":["30","36","40","48"],"answer":"36"},{"question":"Which shape has no corners?","options":["Square","Circle","Triangle","Rectangle"],"answer":"Circle"},{"question":"Which spelling is correct?","options":["Occured","Occurred","Ocured","Occurrd"],"answer":"Occurred"},{"question":"A father has 4 daughters, and each daughter has one brother. How many children does he have?","options":["5","8","9","4"],"answer":"5"},{"question":"What number is missing: 5, 10, 20, 40, ?","options":["60","70","80","90"],"answer":"80"}],"MOODS":[{"id":"sad","label":"Feeling Low","tagline":"Someone to listen, no judgement"},{"id":"chat","label":"Just Chat","tagline":"Light talk, laughs and stories"},{"id":"english","label":"English Practice","tagline":"Mistakes are fine, keep speaking"},{"id":"probashi","label":"Expat Chat","tagline":"Far from home, close at heart"},{"id":"culture","label":"Music / Film","tagline":"Favourite songs and movies"}],"CARDS":{"sad":[{"main":"Is there a decision in your life you still think about — how would things be if it had gone the other way?"},{"main":"In hard times, whose face comes to mind first? Why?"},{"main":"As you grow older, what feels more valuable than it used to?"},{"main":"Was there a failure that later turned out to be a blessing?"},{"main":"When you feel low, do you go quiet or look for someone to talk to?"},{"main":"When did you last take a real day off just for yourself?"},{"main":"What could someone say today that would make your heart feel lighter?"},{"main":"Which chapter of your life would you live again, and which one never?"},{"main":"What is the difference, for you, between being alone and being lonely?"},{"main":"Was there one small good moment in your day today?"}],"chat":[{"main":"If money were no obstacle, how would you spend the next five years?"},{"main":"What does a successful life really mean to you — money, peace, or freedom?"},{"main":"A book or film that completely changed how you think?"},{"main":"Which place in Bangladesh have you not seen yet, but really want to?"},{"main":"Job versus business — in your experience, which is harder?"},{"main":"Has social media brought people closer, or pushed them apart? What do you think?"},{"main":"If you suddenly got a month off, where would you go and what would you do?"},{"main":"A food from your area that you would insist an outsider must try?"},{"main":"What matters most for keeping a friendship alive?"},{"main":"If you could give one piece of advice to yourself ten years ago, what would it be?"}],"english":[{"main":"What do you do for a living? Do you enjoy it?"},{"main":"What is one goal you want to achieve this year?"},{"main":"Tell me about a place you want to visit one day."},{"main":"What kind of work would you do if money was not a problem?"},{"main":"Describe a good friend. What makes them special?"},{"main":"What is the hardest part of adult life, in your opinion?"},{"main":"Do you prefer living in a city or in a village? Why?"},{"main":"What is one skill you want to learn in the next five years?"},{"main":"Tell me about a book or movie that changed your thinking."},{"main":"What does a perfect weekend look like for you?"}],"probashi":[{"main":"What is the biggest lesson about life that living abroad has taught you?"},{"main":"Do you plan to return home for good one day, or stay abroad?"},{"main":"After sending money home, can you keep anything for yourself?"},{"main":"In which moments abroad do you miss home the most?"},{"main":"What wrong idea do people back home have about expat life?"},{"main":"How hard is it to make friends abroad? What has your experience been?"},{"main":"How different is Eid abroad from Eid back home?"},{"main":"What is the first thing you want to do when you go home?"},{"main":"Do you get a chance to look after your body and mind in expat life?"},{"main":"One honest piece of advice for someone about to move abroad?"}],"culture":[{"main":"A song that takes you straight back to a specific time in your life — which one, and why?"},{"main":"Are Bangla films getting better or worse than before? What is your view?"},{"main":"Kumar Sanu or Udit Narayan — whose voice pulls you more in nineties songs?"},{"main":"A film that left you silent for a long time after it ended?"},{"main":"Do you read books? What was the last one you finished?"},{"main":"What is the biggest difference between today's songs and songs of the past?"},{"main":"An artist you would love to sit and chat with over a cup of tea?"},{"main":"Which songs would you play on a long drive on a rainy night?"},{"main":"In your view, what is the greatest Bangla film of all time? Why?"},{"main":"Do you read poetry? Who is your favourite poet?"}]},"REVEAL_LEVELS":["District","Profession","Hobby"],"REPORT_REASONS":["Bad language / abuse","Harassment / indecent talk","Asking for personal information","Seems to be under 18","Scam / asking for money","Other"],"SAFETY_TIPS":["Never share your real name, phone number, address, or school/workplace name.","Do not go to meet a stranger, and do not send your location.","If someone asks for money or gives a bKash/Nagad number, report and leave at once.","Do not send photos or videos — once sent, they never come back.","If you feel uncomfortable, end the chat. You owe no explanation.","If someone seems to be under 18, report them."],"EMERGENCY":[{"label":"National Emergency Service","number":"999","display":"999"},{"label":"Kaan Pete Roi (mental-health support)","number":"+8809612119911","display":"+880 9612-119911"}],"SIM_OPENERS":{"sad":["Assalamu alaikum. I am your simulated partner — not a real person, here for practice.","Talking can make a heavy heart feel lighter. How did your day go today?"],"chat":["Hello! I am your simulated partner — not a real person, just for practice.","So, let the chat begin. How has your day been so far?"],"english":["Hello! I am your simulated partner — not a real person, just for practice.","Let's speak simple English. How was your day today? No real names needed."],"probashi":["Assalamu alaikum, bhai. I am your simulated partner — not a real person, here for practice.","Living far from home makes you want to talk about home. What do you miss most about home?"],"culture":["Hello! I am your simulated partner — not a real person, here for practice.","Let's talk music and film. Which song have you been playing on repeat lately?"]},"SIM_REPLIES":{"sad":["I understand. Days like this come to everyone. Tell me a little more, I am listening.","You are not alone. Have a glass of water, then take your time and tell me.","I am glad you said it out loud. Does your heart feel a little lighter now?","I am a simulated partner, so I do not understand everything like a real person — but the practice is real!"],"chat":["Haha, brilliant! Then what happened?","I have had an experience like that too — well, as a simulation, anyway!","That is fun. Tell me another story.","The chat is warming up nicely. Have you seen today's topic at the top? We can talk about that too."],"english":["Good! Your English is clear. Please tell me more.","Nice sentence. One small tip: say it slowly, word by word. You are doing well!","Great practice! Now try to answer today's topic at the top, in English.","Very good. Remember: mistakes are okay. Speaking is the main thing."],"probashi":["I understand, bhai, expat life is like that. Who is waiting for you back home?","When you remember home food, your heart aches a little, doesn't it?","Trust in Allah. Your hard work will pay off one day, inshaAllah.","Even though I am a simulated partner, this chat is real practice!"],"culture":["That song is a favourite of mine too — speaking as a simulation!","Good taste. Which other artists do you listen to?","Tell me a bit more about that film, I want to hear.","There is today's topic at the top — we can chat about that too, if you like."]},"SIM_HINTS":["Feni (simulated)","Simulated partner","Listening to music (simulated)"]};
+const DATA = {"QUIZ_QUESTIONS":[{"id":0,"category":"riddle","difficulty":1,"question":"আমি যত কাটি, তত বড় হই। আমি কে?","options":["গাছ","গর্ত","কাপড়","দড়ি"],"answer":1,"explanation":"মাটি যত কাটা হয়, গর্ত তত বড় হয়।"},{"id":1,"category":"riddle","difficulty":1,"question":"আমার শহর আছে বাড়ি নেই, বন আছে গাছ নেই, নদী আছে পানি নেই। আমি কে?","options":["স্বপ্ন","ছবি","মানচিত্র","গল্পের বই"],"answer":2,"explanation":"মানচিত্রে সবই থাকে, কিন্তু আসল কিছুই থাকে না।"},{"id":2,"category":"riddle","difficulty":1,"question":"আমাকে ভাঙলেই কেবল ব্যবহার করা যায়। আমি কে?","options":["ডিম","কাচ","তালা","ঘড়ি"],"answer":0,"explanation":"ডিম না ভাঙলে রান্না বা খাওয়া যায় না।"},{"id":3,"category":"riddle","difficulty":1,"question":"আমার মাথা আছে, লেজ আছে, কিন্তু শরীর নেই। আমি কে?","options":["সাপ","মাছ","ঘুড়ি","মুদ্রা"],"answer":3,"explanation":"মুদ্রার এক পিঠ মাথা (head), অন্য পিঠ লেজ (tail)।"},{"id":4,"category":"riddle","difficulty":1,"question":"আমি সবসময় আসছি, কিন্তু কখনোই পৌঁছাই না। আমি কে?","options":["ট্রেন","আগামীকাল","বৃষ্টি","অতিথি"],"answer":1,"explanation":"আগামীকাল এলেই তা হয়ে যায় আজ।"},{"id":5,"category":"riddle","difficulty":1,"question":"যত শুকাই, ততই ভেজা হই। আমি কে?","options":["স্পঞ্জ","মাটি","তোয়ালে","কাগজ"],"answer":2,"explanation":"শরীর শুকাতে গিয়ে তোয়ালে নিজেই ভিজে যায়।"},{"id":6,"category":"riddle","difficulty":1,"question":"আমার গলা আছে, কিন্তু মাথা নেই। আমি কে?","options":["বোতল","জিরাফ","গিটার","কলসি"],"answer":0,"explanation":"বোতলের গলা থাকে, মাথা থাকে না।"},{"id":7,"category":"riddle","difficulty":1,"question":"মুখ আছে কথা নেই, বিছানা আছে ঘুম নেই। আমি কে?","options":["পুতুল","নদী","পাহাড়","আয়না"],"answer":1,"explanation":"নদীর মুখ ও তলদেশ (বিছানা) থাকে।"},{"id":8,"category":"riddle","difficulty":1,"question":"পায়ে হাঁটি না, তবু সারাদিন ঘুরতেই থাকি। আমি কে?","options":["পাখা","চাকা","ঘড়ির কাঁটা","নৌকা"],"answer":2,"explanation":"ঘড়ির কাঁটা থামে না, ঘুরতেই থাকে।"},{"id":9,"category":"riddle","difficulty":1,"question":"কোন ঘরে দরজা-জানালা কিছুই নেই?","options":["গুদামঘর","মাশরুম (ব্যাঙের ছাতা)","কারাগার","ভূগর্ভস্থ ঘর"],"answer":1,"explanation":"ইংরেজিতে mushroom-এর শেষে room থাকলেও দরজা নেই।"},{"id":10,"category":"riddle","difficulty":2,"question":"সার্জন বললেন, “রোগী আমার ছেলে।” কিন্তু রোগী বলল, “সার্জন আমার বাবা নন।” সার্জন কে?","options":["চাচা","দাদা","মা","বড় ভাই"],"answer":2,"explanation":"সার্জন রোগীর মা — মা-ও সার্জন হতে পারেন।"},{"id":11,"category":"riddle","difficulty":2,"question":"অভিধানে কোন শব্দটা সবসময় ভুল লেখা থাকে?","options":["কঠিন","“ভুল” শব্দটা","বিদেশি","পুরনো"],"answer":1,"explanation":"“ভুল” শব্দটাই অভিধানে ওই বানানেই থাকে।"},{"id":12,"category":"riddle","difficulty":2,"question":"তিন বন্ধু হোটেলে ৩০০ টাকা দিল, মালিক ৫০ ফেরত দিল, বেয়ারা ২০ রেখে ১০ করে ফেরত দিল। সবাই দিল ৯০ করে = ২৭০, বেয়ারার ২০, মোট ২৯০ — বাকি ১০ কই?","options":["বেয়ারা লুকিয়েছে","মালিকের কাছে","হিসাবটাই ভুল — ২৭০-এর ভেতরেই বেয়ারার ২০ আছে","টাকাটা হারিয়ে গেছে"],"answer":2,"explanation":"২৭০ = হোটেলের ২৫০ + বেয়ারার ২০। আলাদা করে যোগ করাই ভুল।"},{"id":13,"category":"riddle","difficulty":2,"question":"বাবার বয়স ৪০, ছেলের ২০। কত বছর পর বাবার বয়স ছেলের ঠিক দ্বিগুণ হবে?","options":["১০ বছর পর","২০ বছর পর","এখনই দ্বিগুণ, আর কখনো হবে না","৫ বছর পর"],"answer":2,"explanation":"বয়সের ব্যবধান সবসময় ২০ থাকবে, অনুপাত কমতেই থাকবে।"},{"id":14,"category":"riddle","difficulty":2,"question":"কোন মাসে ২৮ দিন থাকে?","options":["শুধু ফেব্রুয়ারি","সব মাসেই","কোনো মাসেই না","শুধু অধিবর্ষে"],"answer":1,"explanation":"প্রতিটি মাসেই অন্তত ২৮ দিন থাকে।"},{"id":15,"category":"riddle","difficulty":2,"question":"বৈদ্যুতিক ট্রেন দক্ষিণ দিকে যাচ্ছে। ধোঁয়া কোন দিকে যাবে?","options":["উত্তরে","দক্ষিণে","পূর্বে","ধোঁয়াই হয় না"],"answer":3,"explanation":"বৈদ্যুতিক ট্রেনে ধোঁয়া বের হয় না।"},{"id":16,"category":"riddle","difficulty":2,"question":"অন্ধকার ঘরে ঢুকলেন — সামনে ম্যাচ, মোমবাতি আর হারিকেন। প্রথমে কী জ্বালাবেন?","options":["মোমবাতি","হারিকেন","ম্যাচ","যেকোনো একটা"],"answer":2,"explanation":"ম্যাচ না জ্বালালে বাকিগুলো জ্বালানোই যাবে না।"},{"id":17,"category":"riddle","difficulty":2,"question":"কৃষকের ১৭টা ভেড়া ছিল, ৯টা ছাড়া সব মারা গেল। কয়টা বাকি রইল?","options":["৮টা","৯টা","১৭টা","একটাও না"],"answer":1,"explanation":"“৯টা ছাড়া সব” মানে ৯টাই বেঁচে আছে।"},{"id":18,"category":"riddle","difficulty":2,"question":"কোন জিনিসটা আপনার নিজের, অথচ অন্যরা আপনার চেয়ে বেশি ব্যবহার করে?","options":["ফোন","আপনার নাম","ছাতা","কলম"],"answer":1,"explanation":"নিজের নাম নিজে কমই বলেন, অন্যরাই ডাকে।"},{"id":19,"category":"riddle","difficulty":2,"question":"আমি পালকের চেয়েও হালকা, তবু সবচেয়ে শক্তিশালী মানুষও আমাকে বেশিক্ষণ ধরে রাখতে পারে না। আমি কে?","options":["ধোঁয়া","নিঃশ্বাস","আলো","শব্দ"],"answer":1,"explanation":"নিঃশ্বাস আটকে রাখা যায় মাত্র কিছুক্ষণ।"},{"id":20,"category":"riddle","difficulty":3,"question":"৯টা মুদ্রার একটা অন্যগুলোর চেয়ে হালকা। দাঁড়িপাল্লায় কমপক্ষে কতবার ওজন করে সেটা বের করা যায়?","options":["২ বার","৩ বার","৪ বার","৮ বার"],"answer":0,"explanation":"৩-৩-৩ ভাগ করে দুইবার ওজনেই হালকাটা ধরা যায়।"},{"id":21,"category":"riddle","difficulty":3,"question":"৫টা মেশিন ৫ মিনিটে ৫টা যন্ত্র বানায়। ১০০টা মেশিন ১০০টা যন্ত্র বানাতে কত মিনিট নেবে?","options":["১০০ মিনিট","২০ মিনিট","৫ মিনিট","৫০ মিনিট"],"answer":2,"explanation":"প্রতিটি মেশিনের ১টা যন্ত্র বানাতে ৫ মিনিটই লাগে।"},{"id":22,"category":"riddle","difficulty":3,"question":"ব্যাট আর বলের দাম মোট ১১০ টাকা। ব্যাটের দাম বলের চেয়ে ১০০ টাকা বেশি। বলের দাম কত?","options":["১০ টাকা","৫ টাকা","১৫ টাকা","১ টাকা"],"answer":1,"explanation":"বল ৫ হলে ব্যাট ১০৫, মোট ১১০ — ব্যবধান ঠিক ১০০।"},{"id":23,"category":"riddle","difficulty":3,"question":"পুকুরের শাপলা প্রতিদিন দ্বিগুণ বাড়ে। ৪৮ দিনে পুরো পুকুর ভরে যায়। অর্ধেক ভরেছিল কবে?","options":["২৪তম দিনে","৪০তম দিনে","৪৭তম দিনে","৩৬তম দিনে"],"answer":2,"explanation":"৪৭তম দিনে অর্ধেক, পরদিন দ্বিগুণ হয়ে পুরো।"},{"id":24,"category":"riddle","difficulty":3,"question":"ঘড়িতে ৩টা বাজতে (৩ বার ঢং) ৩ সেকেন্ড লাগলে ১২টা বাজতে কত সেকেন্ড লাগবে?","options":["১২ সেকেন্ড","১৬.৫ সেকেন্ড","১৮ সেকেন্ড","৯ সেকেন্ড"],"answer":1,"explanation":"৩ ঢংয়ের মাঝে ২টা ব্যবধান = ৩ সেকেন্ড, প্রতি ব্যবধান ১.৫। ১২ ঢংয়ে ১১ ব্যবধান = ১৬.৫।"},{"id":25,"category":"riddle","difficulty":3,"question":"দুজন একই মায়ের সন্তান, একই দিনে জন্ম, অথচ যমজ নয়। কীভাবে সম্ভব?","options":["একজন দত্তক","তারা ত্রয়ী (triplet)-এর দুজন","আলাদা বছরে জন্ম","সম্ভব নয়"],"answer":1,"explanation":"একসঙ্গে তিনজন জন্মালে যেকোনো দুজন যমজ নয়, ত্রয়ী।"},{"id":26,"category":"riddle","difficulty":3,"question":"নৌকায় একবারে একজনকে নেওয়া যায় — নেকড়ে, ছাগল আর বাঁধাকপি পার করতে হবে। প্রথমে কাকে নেবেন?","options":["নেকড়ে","বাঁধাকপি","ছাগল","যেকোনো একজন"],"answer":2,"explanation":"ছাগলকে আগে নিলে নেকড়ে বাঁধাকপি খাবে না।"},{"id":27,"category":"riddle","difficulty":3,"question":"“আমি এখন মিথ্যা বলছি” — এই বাক্যটা সত্য হলে কী দাঁড়ায়?","options":["বাক্যটা সত্য","বাক্যটা মিথ্যা","দুটোই একসঙ্গে — এটা একটা প্যারাডক্স","কিছুই দাঁড়ায় না"],"answer":2,"explanation":"সত্য হলে মিথ্যা, মিথ্যা হলে সত্য — বিখ্যাত মিথ্যাবাদী প্যারাডক্স।"},{"id":28,"category":"riddle","difficulty":3,"question":"তিনটি সুইচের একটা ঘরের বাল্বের। একবারই ঘরে ঢুকতে পারবেন। কোন সুইচ, বুঝবেন কীভাবে?","options":["তিনটাই জ্বালিয়ে ঢুকব","একটা জ্বালিয়ে কিছুক্ষণ রেখে বন্ধ করব, আরেকটা জ্বালিয়ে ঢুকে বাল্ব গরম কিনা দেখব","অনুমান করব","বোঝা সম্ভব নয়"],"answer":1,"explanation":"জ্বলন্ত বাল্ব = দ্বিতীয় সুইচ, গরম কিন্তু নেভা = প্রথম, ঠান্ডা নেভা = তৃতীয়।"},{"id":29,"category":"riddle","difficulty":3,"question":"দুটি দড়ির প্রতিটি পুড়তে ১ ঘণ্টা লাগে, কিন্তু অনিয়মিতভাবে পোড়ে। ঠিক ৪৫ মিনিট মাপবেন কীভাবে?","options":["দুটোই এক মাথায় জ্বালিয়ে","একটা দুই মাথায়, অন্যটা এক মাথায় একসঙ্গে জ্বালিয়ে; প্রথমটা শেষ হলে অন্যটার অন্য মাথাও জ্বালিয়ে","আধা কেটে জ্বালিয়ে","সম্ভব নয়"],"answer":1,"explanation":"দুই মাথায় জ্বালালে ৩০ মিনিটে শেষ; তখন অন্যটার বাকি ৩০ মিনিট দুই মাথায় জ্বালালে ১৫ — মোট ৪৫।"},{"id":30,"category":"science","difficulty":1,"question":"মানবদেহের সবচেয়ে বড় অঙ্গ কোনটি?","options":["যকৃৎ","ত্বক","ফুসফুস","হৃৎপিণ্ড"],"answer":1,"explanation":"ত্বক প্রায় ২ বর্গমিটার জুড়ে থাকে — দেহের সবচেয়ে বড় অঙ্গ।"},{"id":31,"category":"science","difficulty":1,"question":"শূন্য মাধ্যমে আলোর বেগ প্রায় কত?","options":["৩০ হাজার কিমি/সেকেন্ড","৩ লক্ষ কিমি/সেকেন্ড","৩০ লক্ষ কিমি/সেকেন্ড","১ লক্ষ কিমি/সেকেন্ড"],"answer":1,"explanation":"আলোর বেগ প্রায় ৩×১০⁸ মিটার/সেকেন্ড।"},{"id":32,"category":"science","difficulty":1,"question":"DNA-এর পূর্ণরূপ কোনটি?","options":["ডিঅক্সিরাইবোনিউক্লিক অ্যাসিড","ডাইরাইবোনিউক্লিক অ্যাসিড","ডিঅক্সিরাইবোজ নিউট্রাল অ্যাসিড","ডাইনামিক নিউক্লিক অ্যাসিড"],"answer":0,"explanation":"DNA = Deoxyribonucleic Acid, বংশগতির বাহক।"},{"id":33,"category":"science","difficulty":1,"question":"কোন গ্রহকে ‘লাল গ্রহ’ বলা হয়?","options":["শুক্র","বৃহস্পতি","মঙ্গল","বুধ"],"answer":2,"explanation":"মঙ্গলের মাটিতে লোহার অক্সাইড থাকায় লালচে দেখায়।"},{"id":34,"category":"science","difficulty":1,"question":"ইনসুলিন হরমোন কোন গ্রন্থি থেকে নিঃসৃত হয়?","options":["যকৃৎ","অগ্ন্যাশয়","থাইরয়েড","পিটুইটারি"],"answer":1,"explanation":"অগ্ন্যাশয়ের বিটা কোষ থেকে ইনসুলিন বের হয়।"},{"id":35,"category":"science","difficulty":1,"question":"কোনো দ্রবণের pH ৭-এর কম হলে সেটি—","options":["ক্ষারীয়","নিরপেক্ষ","অম্লীয়","লবণাক্ত"],"answer":2,"explanation":"pH < ৭ অম্লীয়, = ৭ নিরপেক্ষ, > ৭ ক্ষারীয়।"},{"id":36,"category":"science","difficulty":1,"question":"শব্দ কোন মাধ্যমে চলাচল করতে পারে না?","options":["পানি","ইস্পাত","বাতাস","শূন্য (নির্বাত)"],"answer":3,"explanation":"শব্দের জন্য মাধ্যম লাগে; শূন্যে শব্দ চলে না, আলো চলে।"},{"id":37,"category":"science","difficulty":1,"question":"সবচেয়ে হালকা মৌল কোনটি?","options":["হিলিয়াম","হাইড্রোজেন","লিথিয়াম","অক্সিজেন"],"answer":1,"explanation":"হাইড্রোজেনের পারমাণবিক সংখ্যা ১ — সবচেয়ে হালকা।"},{"id":38,"category":"science","difficulty":1,"question":"সালোকসংশ্লেষণে উদ্ভিদ কোন গ্যাস ছাড়ে?","options":["কার্বন ডাই-অক্সাইড","নাইট্রোজেন","অক্সিজেন","হাইড্রোজেন"],"answer":2,"explanation":"পানির বিয়োজনে অক্সিজেন মুক্ত হয়।"},{"id":39,"category":"science","difficulty":1,"question":"মানুষের স্বাভাবিক দেহতাপ প্রায় কত?","options":["৩৫°C","৩৭°C","৩৯°C","৪০°C"],"answer":1,"explanation":"স্বাভাবিক দেহতাপ প্রায় ৩৬.৫–৩৭.৫°C।"},{"id":40,"category":"science","difficulty":2,"question":"মাইটোকন্ড্রিয়াকে কোষের ‘পাওয়ার হাউস’ বলা হয় কেন?","options":["এটি প্রোটিন বানায়","এটি ATP আকারে শক্তি তৈরি করে","এটি বংশগতি বহন করে","এটি কোষ ভাগ করে"],"answer":1,"explanation":"শ্বসনের মাধ্যমে এখানেই বেশিরভাগ ATP তৈরি হয়।"},{"id":41,"category":"science","difficulty":2,"question":"সূর্যালোকের সাহায্যে ত্বকে কোন ভিটামিন তৈরি হয়?","options":["ভিটামিন A","ভিটামিন C","ভিটামিন D","ভিটামিন K"],"answer":2,"explanation":"রোদে ত্বক ভিটামিন D সংশ্লেষণ করে।"},{"id":42,"category":"science","difficulty":2,"question":"লোহায় মরিচা পড়া কোন ধরনের প্রক্রিয়া?","options":["বিজারণ","জারণ","বাষ্পীভবন","ঘনীভবন"],"answer":1,"explanation":"অক্সিজেন ও পানির সঙ্গে লোহার জারণে মরিচা পড়ে।"},{"id":43,"category":"science","difficulty":2,"question":"পৃথিবীর বায়ুমণ্ডলে সবচেয়ে বেশি পরিমাণে আছে কোন গ্যাস?","options":["অক্সিজেন","কার্বন ডাই-অক্সাইড","নাইট্রোজেন","আর্গন"],"answer":2,"explanation":"বাতাসের প্রায় ৭৮% নাইট্রোজেন, ২১% অক্সিজেন।"},{"id":44,"category":"science","difficulty":2,"question":"রক্তের ‘সর্বজনীন দাতা’ গ্রুপ কোনটি?","options":["AB পজিটিভ","O নেগেটিভ","A পজিটিভ","B নেগেটিভ"],"answer":1,"explanation":"O নেগেটিভ রক্ত প্রায় সবাইকে দেওয়া যায়।"},{"id":45,"category":"science","difficulty":2,"question":"নিউটনের তৃতীয় সূত্র অনুযায়ী—","options":["বস্তু স্থির থাকতে চায়","বল = ভর × ত্বরণ","প্রত্যেক ক্রিয়ার সমান ও বিপরীত প্রতিক্রিয়া আছে","শক্তির সংরক্ষণ হয়"],"answer":2,"explanation":"ক্রিয়া-প্রতিক্রিয়া জোড়া সবসময় সমান ও বিপরীতমুখী।"},{"id":46,"category":"science","difficulty":2,"question":"কক্ষ তাপমাত্রায় তরল থাকে কোন ধাতু?","options":["সীসা","টিন","পারদ","অ্যালুমিনিয়াম"],"answer":2,"explanation":"পারদের গলনাঙ্ক −৩৯°C, তাই সাধারণ তাপে তরল।"},{"id":47,"category":"science","difficulty":2,"question":"চাঁদের অভিকর্ষ পৃথিবীর তুলনায় প্রায়—","options":["অর্ধেক","এক-ষষ্ঠাংশ","এক-দশমাংশ","সমান"],"answer":1,"explanation":"চাঁদে ওজন পৃথিবীর প্রায় ছয় ভাগের এক ভাগ।"},{"id":48,"category":"science","difficulty":2,"question":"পেনিসিলিন আবিষ্কার করেন কে?","options":["লুই পাস্তুর","আলেকজান্ডার ফ্লেমিং","রবার্ট কখ","জোনাস সল্ক"],"answer":1,"explanation":"১৯২৮ সালে ফ্লেমিং ছত্রাক থেকে পেনিসিলিন আবিষ্কার করেন।"},{"id":49,"category":"science","difficulty":2,"question":"কোন তড়িৎচুম্বকীয় তরঙ্গের তরঙ্গদৈর্ঘ্য সবচেয়ে ছোট?","options":["অতিবেগুনি","এক্স-রে","গামা রশ্মি","মাইক্রোওয়েভ"],"answer":2,"explanation":"গামা রশ্মির শক্তি সবচেয়ে বেশি, তরঙ্গদৈর্ঘ্য সবচেয়ে ছোট।"},{"id":50,"category":"science","difficulty":3,"question":"E = mc² সমীকরণে c দিয়ে কী বোঝানো হয়?","options":["শব্দের বেগ","আলোর বেগ","আধান","তাপমাত্রা"],"answer":1,"explanation":"c হলো শূন্যে আলোর বেগ — ভর ও শক্তির সম্পর্কের ধ্রুবক।"},{"id":51,"category":"science","difficulty":3,"question":"হাইজেনবার্গের অনিশ্চয়তা নীতি অনুযায়ী একসঙ্গে নিখুঁতভাবে জানা যায় না—","options":["ভর ও আধান","অবস্থান ও ভরবেগ","শক্তি ও ভর","তাপ ও চাপ"],"answer":1,"explanation":"কণার অবস্থান যত নিখুঁত, ভরবেগ তত অনিশ্চিত।"},{"id":52,"category":"science","difficulty":3,"question":"মানুষের দেহকোষে ক্রোমোজোমের সংখ্যা কত?","options":["২৩টি","৪৬টি","৪৮টি","৯২টি"],"answer":1,"explanation":"২৩ জোড়া = ৪৬টি ক্রোমোজোম।"},{"id":53,"category":"science","difficulty":3,"question":"‘ঈশ্বর কণা’ নামে পরিচিত কণা কোনটি?","options":["নিউট্রিনো","হিগস বোসন","ফোটন","গ্লুয়ন"],"answer":1,"explanation":"২০১২ সালে CERN-এ হিগস বোসন শনাক্ত হয়।"},{"id":54,"category":"science","difficulty":3,"question":"দ্রবণের pH ৩ থেকে ২ হলে অম্লত্ব কত গুণ বাড়ে?","options":["২ গুণ","৫ গুণ","১০ গুণ","১০০ গুণ"],"answer":2,"explanation":"pH স্কেল লগারিদমিক — প্রতি ধাপে ১০ গুণ।"},{"id":55,"category":"science","difficulty":3,"question":"মোহস স্কেলে সবচেয়ে শক্ত প্রাকৃতিক পদার্থ কোনটি?","options":["কোয়ার্টজ","হীরা","টাইটানিয়াম","নীলকান্তমণি"],"answer":1,"explanation":"হীরার কাঠিন্য মোহস স্কেলে ১০ — সর্বোচ্চ।"},{"id":56,"category":"science","difficulty":3,"question":"ব্ল্যাক হোলের যে সীমানা পেরোলে আলোও ফিরতে পারে না, তাকে বলে—","options":["সিঙ্গুলারিটি","ইভেন্ট হরাইজন","অ্যাক্রিশন ডিস্ক","শোয়ার্জশিল্ড ব্যাসার্ধ"],"answer":1,"explanation":"ইভেন্ট হরাইজনের ভেতর থেকে কিছুই বেরোতে পারে না।"},{"id":57,"category":"science","difficulty":3,"question":"কোন গ্রন্থিকে ‘মাস্টার গ্ল্যান্ড’ বলা হয়?","options":["থাইরয়েড","অ্যাড্রেনাল","পিটুইটারি","থাইমাস"],"answer":2,"explanation":"পিটুইটারি অন্য অনেক গ্রন্থিকে নিয়ন্ত্রণ করে।"},{"id":58,"category":"science","difficulty":3,"question":"সোডিয়াম ক্লোরাইড (খাবার লবণ)-এ কোন ধরনের রাসায়নিক বন্ধন থাকে?","options":["সমযোজী","আয়নিক","ধাতব","হাইড্রোজেন বন্ধন"],"answer":1,"explanation":"Na⁺ ও Cl⁻ আয়নের আকর্ষণেই লবণের কেলাস গঠিত।"},{"id":59,"category":"science","difficulty":3,"question":"ভরের হিসাবে পুরো পৃথিবীতে সবচেয়ে বেশি মৌল কোনটি?","options":["অক্সিজেন","সিলিকন","লোহা","অ্যালুমিনিয়াম"],"answer":2,"explanation":"ভূত্বকে অক্সিজেন বেশি, কিন্তু কেন্দ্রসহ পুরো পৃথিবীতে লোহাই বেশি।"},{"id":60,"category":"math","difficulty":1,"question":"২৪০-এর ১৭.৫% কত?","options":["৩৬","৪২","৪৮","৫২"],"answer":1,"explanation":"২৪০ × ০.১৭৫ = ৪২।"},{"id":61,"category":"math","difficulty":1,"question":"x² − ৫x + ৬ = ০ সমীকরণের সমাধান কোনটি?","options":["x = ১, ৬","x = ২, ৩","x = −২, −৩","x = ৫, ৬"],"answer":1,"explanation":"(x−২)(x−৩) = ০, তাই x = ২ অথবা ৩।"},{"id":62,"category":"math","difficulty":1,"question":"ত্রিভুজের দুটি কোণ ৫০° ও ৬০° হলে তৃতীয় কোণ কত?","options":["৬০°","৭০°","৮০°","৯০°"],"answer":1,"explanation":"ত্রিভুজের কোণসমষ্টি ১৮০°, তাই ১৮০−১১০ = ৭০°।"},{"id":63,"category":"math","difficulty":1,"question":"ধারাটির পরের সংখ্যা কত? ৩, ৬, ১২, ২৪, ?","options":["৩৬","৪০","৪৮","৫২"],"answer":2,"explanation":"প্রতিবার দ্বিগুণ হচ্ছে — ২৪×২ = ৪৮।"},{"id":64,"category":"math","difficulty":1,"question":"একটি সংখ্যার ৪০% হলো ৮০। সংখ্যাটি কত?","options":["১৬০","২০০","২৪০","৩২০"],"answer":1,"explanation":"৮০ ÷ ০.৪০ = ২০০।"},{"id":65,"category":"math","difficulty":1,"question":"২¹⁰-এর মান কত?","options":["৫১২","১০০০","১০২৪","২০৪৮"],"answer":2,"explanation":"২¹⁰ = ১০২৪ — কম্পিউটিংয়ে বিখ্যাত সংখ্যা।"},{"id":66,"category":"math","difficulty":1,"question":"৫টি সংখ্যার গড় ১২। চারটির যোগফল ৪০ হলে পঞ্চম সংখ্যাটি কত?","options":["১২","১৬","২০","২৪"],"answer":2,"explanation":"মোট যোগফল ৬০, তাই পঞ্চম = ৬০−৪০ = ২০।"},{"id":67,"category":"math","difficulty":1,"question":"ব্যাসার্ধ ৭ সেমি হলে বৃত্তের পরিধি কত? (π = ২২/৭)","options":["২২ সেমি","৪৪ সেমি","১৫৪ সেমি","৮৮ সেমি"],"answer":1,"explanation":"পরিধি = ২πr = ২×(২২/৭)×৭ = ৪৪ সেমি।"},{"id":68,"category":"math","difficulty":1,"question":"৯৯²-এর মান কত?","options":["৯৮০১","৯৯০১","৯৭০১","৯৯৯৯"],"answer":0,"explanation":"(১০০−১)² = ১০০০০−২০০+১ = ৯৮০১।"},{"id":69,"category":"math","difficulty":1,"question":"দুটি মুদ্রা একসঙ্গে ছুড়লে দুটিতেই হেড পড়ার সম্ভাবনা কত?","options":["১/২","১/৩","১/৪","৩/৪"],"answer":2,"explanation":"সম্ভাব্য ফল ৪টি, অনুকূল ১টি — সম্ভাবনা ১/৪।"},{"id":70,"category":"math","difficulty":2,"question":"log₂ ৩২-এর মান কত?","options":["৪","৫","৬","৮"],"answer":1,"explanation":"২⁵ = ৩২, তাই log₂ ৩২ = ৫।"},{"id":71,"category":"math","difficulty":2,"question":"১ + ২ + ৩ + … + ১০০-এর যোগফল কত?","options":["৫০০০","৫০৫০","৫১০০","৪৯৫০"],"answer":1,"explanation":"১০০×১০১÷২ = ৫০৫০ — গাউসের বিখ্যাত হিসাব।"},{"id":72,"category":"math","difficulty":2,"question":"সমকোণী ত্রিভুজের অতিভুজ ১৩, এক বাহু ৫ হলে অন্য বাহু কত?","options":["৮","১০","১২","১১"],"answer":2,"explanation":"১৩²−৫² = ১৪৪, বর্গমূল ১২ (৫-১২-১৩ ত্রয়ী)।"},{"id":73,"category":"math","difficulty":2,"question":"দাম প্রথমে ২০% বাড়ল, পরে ২০% কমল। নিট পরিবর্তন কী?","options":["একই থাকল","৪% কমল","৪% বাড়ল","২% কমল"],"answer":1,"explanation":"১০০ → ১২০ → ৯৬, অর্থাৎ ৪% কম।"},{"id":74,"category":"math","difficulty":2,"question":"৭! ÷ ৫!-এর মান কত?","options":["৩৫","৪২","৪৯","১২"],"answer":1,"explanation":"৭!÷৫! = ৭×৬ = ৪২।"},{"id":75,"category":"math","difficulty":2,"question":"ধারাটির পরের সংখ্যা কত? ২, ৩, ৫, ৮, ১৩, ?","options":["১৮","২০","২১","২৬"],"answer":2,"explanation":"প্রতিটি সংখ্যা আগের দুটির যোগফল (ফিবোনাচ্চি ধারা)।"},{"id":76,"category":"math","difficulty":2,"question":"x + y = ১০ এবং xy = ২১ হলে x² + y² কত?","options":["৫০","৫৮","৬৪","৭৯"],"answer":1,"explanation":"(x+y)² − ২xy = ১০০ − ৪২ = ৫৮।"},{"id":77,"category":"math","difficulty":2,"question":"০.৯৯৯… (অসীম পর্যন্ত) এর মান আসলে কত?","options":["১-এর চেয়ে সামান্য কম","ঠিক ১","০.৯","নির্ণয় করা যায় না"],"answer":1,"explanation":"০.৯৯৯… আর ১-এর মধ্যে কোনো সংখ্যা নেই — ওরা সমান।"},{"id":78,"category":"math","difficulty":2,"question":"৫ জন থেকে ২ জনের কমিটি কতভাবে গঠন করা যায়?","options":["১০ভাবে","২০ভাবে","২৫ভাবে","৫ভাবে"],"answer":0,"explanation":"C(৫,২) = ৫×৪÷২ = ১০।"},{"id":79,"category":"math","difficulty":2,"question":"sin²θ + cos²θ-এর মান সবসময় কত?","options":["০","১","২","θ-এর ওপর নির্ভর করে"],"answer":1,"explanation":"এটি ত্রিকোণমিতির মৌলিক অভেদ — সবসময় ১।"},{"id":80,"category":"math","difficulty":3,"question":"২¹⁰⁰-এর একক স্থানীয় অঙ্ক কোনটি?","options":["২","৪","৬","৮"],"answer":2,"explanation":"একক অঙ্কের চক্র ২,৪,৮,৬ — ১০০÷৪ ভাগশেষ ০, তাই ৬।"},{"id":81,"category":"math","difficulty":3,"question":"নিচের কোনটি মৌলিক সংখ্যা?","options":["৯১","৯৩","৮৯","৯৫"],"answer":2,"explanation":"৯১=৭×১৩, ৯৩=৩×৩১, ৯৫=৫×১৯; ৮৯ মৌলিক।"},{"id":82,"category":"math","difficulty":3,"question":"x³-এর অন্তরজ (derivative) কোনটি?","options":["x²","৩x²","৩x","x⁴/৪"],"answer":1,"explanation":"d/dx (xⁿ) = n·xⁿ⁻¹, তাই ৩x²।"},{"id":83,"category":"math","difficulty":3,"question":"i¹⁰⁰-এর মান কত? (i = √−১)","options":["i","−i","১","−১"],"answer":2,"explanation":"i⁴ = ১, আর ১০০ চারের গুণিতক — তাই ১।"},{"id":84,"category":"math","difficulty":3,"question":"১/৩ + ১/৯ + ১/২৭ + … অসীম ধারার যোগফল কত?","options":["১","১/২","২/৩","১/৩"],"answer":1,"explanation":"গুণোত্তর ধারা: a/(১−r) = (১/৩)/(২/৩) = ১/২।"},{"id":85,"category":"math","difficulty":3,"question":"বর্গক্ষেত্রের কর্ণ ১০√২ হলে ক্ষেত্রফল কত?","options":["৫০","১০০","২০০","১৪১"],"answer":1,"explanation":"বাহু ১০, ক্ষেত্রফল ১০×১০ = ১০০।"},{"id":86,"category":"math","difficulty":3,"question":"P(A)=০.৬, P(B)=০.৫ এবং ঘটনা দুটি স্বাধীন হলে দুটিই ঘটার সম্ভাবনা কত?","options":["১.১","০.৫৫","০.৩","০.১"],"answer":2,"explanation":"স্বাধীন হলে গুণ: ০.৬×০.৫ = ০.৩।"},{"id":87,"category":"math","difficulty":3,"question":"১০০! (১০০ ফ্যাক্টরিয়াল)-এর শেষে কয়টি শূন্য আছে?","options":["২০টি","২৪টি","২৫টি","১০টি"],"answer":1,"explanation":"৫-এর গুণিতক গুনলে ২০+৪ = ২৪টি শূন্য।"},{"id":88,"category":"math","difficulty":3,"question":"log₂ ৮ + log₃ ৯-এর মান কত?","options":["৪","৫","৬","১৭"],"answer":1,"explanation":"log₂৮ = ৩, log₃৯ = ২, যোগফল ৫।"},{"id":89,"category":"math","difficulty":3,"question":"৪৮ ও ১৮০-এর ল.সা.গু. কত?","options":["৩৬০","৭২০","১৪৪০","২৪০"],"answer":1,"explanation":"৪৮=২⁴×৩, ১৮০=২²×৩²×৫, লসাগু = ২⁴×৩²×৫ = ৭২০।"},{"id":90,"category":"islam","difficulty":1,"question":"ইসলামের পাঁচ স্তম্ভের প্রথমটি কোনটি?","options":["নামাজ","শাহাদা (কালিমা)","রোজা","হজ"],"answer":1,"explanation":"শাহাদা — আল্লাহ ছাড়া কোনো ইলাহ নেই, মুহাম্মদ (সা.) তাঁর রাসূল।"},{"id":91,"category":"islam","difficulty":1,"question":"কুরআন নাজিল শুরু হয় কোন মাসে?","options":["মহররম","রমজান","শাওয়াল","জিলহজ"],"answer":1,"explanation":"রমজান মাসে লাইলাতুল কদরে প্রথম ওহি নাজিল হয়।"},{"id":92,"category":"islam","difficulty":1,"question":"প্রথম ওহি নাজিল হয়েছিল কোন গুহায়?","options":["সাওর গুহা","হেরা গুহা","কাহফ গুহা","তুর পাহাড়ে"],"answer":1,"explanation":"মক্কার জাবালে নূরের হেরা গুহায় প্রথম ওহি আসে।"},{"id":93,"category":"islam","difficulty":1,"question":"হজরত মুহাম্মদ (সা.)-এর জন্মস্থান কোনটি?","options":["মদিনা","তায়েফ","মক্কা","জেরুজালেম"],"answer":2,"explanation":"তিনি মক্কায় কুরাইশ বংশে জন্মগ্রহণ করেন।"},{"id":94,"category":"islam","difficulty":1,"question":"কুরআনের সবচেয়ে বড় সূরা কোনটি?","options":["আলে ইমরান","আল-বাকারা","আন-নিসা","ইয়াসিন"],"answer":1,"explanation":"সূরা আল-বাকারায় ২৮৬টি আয়াত আছে।"},{"id":95,"category":"islam","difficulty":1,"question":"প্রতিদিন কয় ওয়াক্ত নামাজ ফরজ?","options":["৩ ওয়াক্ত","৪ ওয়াক্ত","৫ ওয়াক্ত","৭ ওয়াক্ত"],"answer":2,"explanation":"ফজর, যোহর, আসর, মাগরিব, এশা — মোট পাঁচ ওয়াক্ত।"},{"id":96,"category":"islam","difficulty":1,"question":"মুসলমানরা নামাজে কোন দিকে মুখ করে দাঁড়ান?","options":["জেরুজালেমের দিকে","মক্কার কাবার দিকে","মদিনার দিকে","পূর্ব দিকে"],"answer":1,"explanation":"কিবলা হলো মক্কার মসজিদুল হারামের কাবা।"},{"id":97,"category":"islam","difficulty":1,"question":"ইসলামের প্রথম খলিফা কে ছিলেন?","options":["উমর (রা.)","আবু বকর (রা.)","উসমান (রা.)","আলী (রা.)"],"answer":1,"explanation":"রাসূল (সা.)-এর ইন্তেকালের পর আবু বকর (রা.) প্রথম খলিফা হন।"},{"id":98,"category":"islam","difficulty":1,"question":"পবিত্র কুরআনে মোট সূরা কয়টি?","options":["১০০টি","১১৪টি","১২০টি","৮৬টি"],"answer":1,"explanation":"কুরআনে ১১৪টি সূরা ও ৩০টি পারা আছে।"},{"id":99,"category":"islam","difficulty":1,"question":"ঈদুল ফিতর পালিত হয় কোন মাসের ১ তারিখে?","options":["রমজান","শাওয়াল","জিলকদ","মহররম"],"answer":1,"explanation":"রমজানের রোজা শেষে শাওয়ালের ১ তারিখ ঈদুল ফিতর।"},{"id":100,"category":"islam","difficulty":2,"question":"হিজরি সন গণনা শুরু হয় কোন ঘটনা থেকে?","options":["রাসূল (সা.)-এর জন্ম","মক্কা থেকে মদিনায় হিজরত","বদর যুদ্ধ","মক্কা বিজয়"],"answer":1,"explanation":"৬২২ খ্রিষ্টাব্দে হিজরত থেকেই হিজরি সনের শুরু।"},{"id":101,"category":"islam","difficulty":2,"question":"বদর যুদ্ধ সংঘটিত হয় কত হিজরিতে?","options":["১ম হিজরি","২য় হিজরি","৫ম হিজরি","৮ম হিজরি"],"answer":1,"explanation":"২য় হিজরির ১৭ রমজান বদর যুদ্ধ হয়।"},{"id":102,"category":"islam","difficulty":2,"question":"কোন সূরাকে ‘কুরআনের হৃদয়’ বলা হয়?","options":["আল-মুলক","ইয়াসিন","আর-রহমান","আল-কাহফ"],"answer":1,"explanation":"হাদিসে সূরা ইয়াসিনকে কুরআনের হৃদয় বলা হয়েছে।"},{"id":103,"category":"islam","difficulty":2,"question":"সহীহ বুখারীর সংকলক ইমাম বুখারীর পুরো নাম কোনটি?","options":["মুহাম্মদ ইবনে ইসমাইল আল-বুখারী","মুসলিম ইবনে হাজ্জাজ","আহমদ ইবনে হাম্বল","মালিক ইবনে আনাস"],"answer":0,"explanation":"ইমাম বুখারীর নাম মুহাম্মদ ইবনে ইসমাইল।"},{"id":104,"category":"islam","difficulty":2,"question":"পাঁচ ওয়াক্ত নামাজ ফরজ হয় কোন ঘটনার মাধ্যমে?","options":["হিজরত","মিরাজ","বিদায় হজ","হুদায়বিয়ার সন্ধি"],"answer":1,"explanation":"মিরাজের রাতে পাঁচ ওয়াক্ত নামাজ ফরজ হয়।"},{"id":105,"category":"islam","difficulty":2,"question":"কাবা ঘর নির্মাণে হজরত ইব্রাহিম (আ.)-এর সঙ্গে ছিলেন তাঁর কোন পুত্র?","options":["ইসহাক (আ.)","ইসমাইল (আ.)","ইউসুফ (আ.)","ইয়াকুব (আ.)"],"answer":1,"explanation":"ইব্রাহিম (আ.) ও ইসমাইল (আ.) মিলে কাবার ভিত্তি তোলেন।"},{"id":106,"category":"islam","difficulty":2,"question":"‘সাইফুল্লাহ’ (আল্লাহর তরবারি) উপাধি কার?","options":["হামজা (রা.)","খালিদ ইবনে ওয়ালিদ (রা.)","সাদ ইবনে আবি ওয়াক্কাস (রা.)","জায়েদ ইবনে হারিসা (রা.)"],"answer":1,"explanation":"মুতার যুদ্ধের পর রাসূল (সা.) খালিদ (রা.)-কে এ উপাধি দেন।"},{"id":107,"category":"islam","difficulty":2,"question":"ইসলামের ইতিহাসে নির্মিত প্রথম মসজিদ কোনটি?","options":["মসজিদে নববী","মসজিদুল হারাম","কুবা মসজিদ","মসজিদুল আকসা"],"answer":2,"explanation":"হিজরতের পথে মদিনার উপকণ্ঠে কুবা মসজিদ নির্মিত হয়।"},{"id":108,"category":"islam","difficulty":2,"question":"হুদায়বিয়ার সন্ধি হয় কত হিজরিতে?","options":["৪র্থ হিজরি","৬ষ্ঠ হিজরি","৮ম হিজরি","১০ম হিজরি"],"answer":1,"explanation":"৬ষ্ঠ হিজরিতে কুরাইশদের সঙ্গে হুদায়বিয়ার সন্ধি হয়।"},{"id":109,"category":"islam","difficulty":2,"question":"কুরআনে কোন নবীর নাম সবচেয়ে বেশিবার এসেছে?","options":["ইব্রাহিম (আ.)","মুসা (আ.)","ঈসা (আ.)","নূহ (আ.)"],"answer":1,"explanation":"মুসা (আ.)-এর নাম কুরআনে ১৩৬ বার এসেছে।"},{"id":110,"category":"islam","difficulty":3,"question":"কুরআনের সবচেয়ে ছোট সূরা কোনটি?","options":["আল-ইখলাস","আল-কাওসার","আন-নাসর","আল-আসর"],"answer":1,"explanation":"সূরা আল-কাওসারে মাত্র ৩টি আয়াত।"},{"id":111,"category":"islam","difficulty":3,"question":"কোন সূরার শুরুতে ‘বিসমিল্লাহ’ নেই?","options":["আল-আনফাল","আত-তাওবা","আল-হুজুরাত","আল-মুমিনুন"],"answer":1,"explanation":"সূরা আত-তাওবার শুরুতে বিসমিল্লাহ নেই।"},{"id":112,"category":"islam","difficulty":3,"question":"কোন সূরায় ‘বিসমিল্লাহ’ দুইবার এসেছে?","options":["আন-নামল","হুদ","ইউসুফ","মারইয়াম"],"answer":0,"explanation":"সূরা আন-নামলের শুরুতে ও ৩০ নম্বর আয়াতে বিসমিল্লাহ আছে।"},{"id":113,"category":"islam","difficulty":3,"question":"‘যুন-নূরাইন’ (দুই নূরের অধিকারী) উপাধি কার?","options":["আলী (রা.)","উসমান (রা.)","তালহা (রা.)","যুবায়ের (রা.)"],"answer":1,"explanation":"রাসূল (সা.)-এর দুই কন্যাকে বিয়ে করায় উসমান (রা.) এ উপাধি পান।"},{"id":114,"category":"islam","difficulty":3,"question":"ইসলামের প্রথম মুয়াজ্জিন কে ছিলেন?","options":["সালমান ফারসি (রা.)","বিলাল ইবনে রাবাহ (রা.)","আবদুল্লাহ ইবনে মাসউদ (রা.)","আম্মার ইবনে ইয়াসির (রা.)"],"answer":1,"explanation":"বিলাল (রা.) মসজিদে নববীর প্রথম মুয়াজ্জিন ছিলেন।"},{"id":115,"category":"islam","difficulty":3,"question":"ইমাম আবু হানিফা (রহ.)-এর জন্মস্থান কোনটি?","options":["বাগদাদ","কুফা","মদিনা","দামেস্ক"],"answer":1,"explanation":"তিনি ইরাকের কুফা নগরীতে জন্মগ্রহণ করেন।"},{"id":116,"category":"islam","difficulty":3,"question":"বিখ্যাত চিকিৎসা গ্রন্থ ‘আল-কানুন ফিত-তিব্ব’-এর লেখক কে?","options":["আল-খোয়ারিজমি","ইবনে সিনা","ইবনে খালদুন","আল-বিরুনি"],"answer":1,"explanation":"ইবনে সিনার এই গ্রন্থ শতাব্দীর পর শতাব্দী ইউরোপে পাঠ্য ছিল।"},{"id":117,"category":"islam","difficulty":3,"question":"বাগদাদের ‘বাইতুল হিকমা’ কোন খলিফার আমলে সবচেয়ে সমৃদ্ধ হয়?","options":["হারুনুর রশিদ","আল-মামুন","উমর ইবনে আবদুল আজিজ","মুয়াবিয়া (রা.)"],"answer":1,"explanation":"আল-মামুনের আমলে বাইতুল হিকমা জ্ঞানচর্চার কেন্দ্রে পরিণত হয়।"},{"id":118,"category":"islam","difficulty":3,"question":"কুরআনের মানসম্মত মুসহাফ প্রস্তুত করে বিভিন্ন অঞ্চলে পাঠান কোন খলিফা?","options":["আবু বকর (রা.)","উমর (রা.)","উসমান (রা.)","আলী (রা.)"],"answer":2,"explanation":"উসমান (রা.)-এর উদ্যোগে একই পাঠের মুসহাফ সর্বত্র পাঠানো হয়।"},{"id":119,"category":"islam","difficulty":3,"question":"হাদিসের ‘সিহাহ সিত্তাহ’ বলতে কয়টি গ্রন্থ বোঝায়?","options":["৪টি","৬টি","৮টি","১০টি"],"answer":1,"explanation":"বুখারী, মুসলিম, আবু দাউদ, তিরমিজি, নাসায়ি ও ইবনে মাজাহ — মোট ছয়টি।"},{"id":120,"category":"bdworld","difficulty":1,"question":"বাংলাদেশের জাতীয় কবি কে?","options":["রবীন্দ্রনাথ ঠাকুর","কাজী নজরুল ইসলাম","জসীমউদ্দীন","সুকান্ত ভট্টাচার্য"],"answer":1,"explanation":"কাজী নজরুল ইসলাম বাংলাদেশের জাতীয় কবি।"},{"id":121,"category":"bdworld","difficulty":1,"question":"বাংলাদেশের বিজয় দিবস কোন তারিখে?","options":["২৬ মার্চ","১৬ ডিসেম্বর","২১ ফেব্রুয়ারি","১৪ ডিসেম্বর"],"answer":1,"explanation":"১৯৭১ সালের ১৬ ডিসেম্বর বাংলাদেশ বিজয় অর্জন করে।"},{"id":122,"category":"bdworld","difficulty":1,"question":"সাধারণত বিশ্বের দীর্ঘতম নদী হিসেবে কোনটিকে ধরা হয়?","options":["আমাজন","নীলনদ","ইয়াংসি","মিসিসিপি"],"answer":1,"explanation":"নীলনদকে সাধারণত দীর্ঘতম নদী ধরা হয়; আমাজন পানির প্রবাহে সবচেয়ে বড়।"},{"id":123,"category":"bdworld","difficulty":1,"question":"বাংলাদেশের সংবিধান কার্যকর হয় কবে?","options":["২৬ মার্চ ১৯৭১","১৬ ডিসেম্বর ১৯৭২","১০ জানুয়ারি ১৯৭২","৪ নভেম্বর ১৯৭২"],"answer":1,"explanation":"১৯৭২ সালের ১৬ ডিসেম্বর সংবিধান কার্যকর হয়।"},{"id":124,"category":"bdworld","difficulty":1,"question":"‘সোনার তরী’ কাব্যগ্রন্থের রচয়িতা কে?","options":["কাজী নজরুল ইসলাম","রবীন্দ্রনাথ ঠাকুর","জীবনানন্দ দাশ","আহসান হাবীব"],"answer":1,"explanation":"‘সোনার তরী’ রবীন্দ্রনাথের বিখ্যাত কাব্যগ্রন্থ।"},{"id":125,"category":"bdworld","difficulty":1,"question":"বিশ্বের সবচেয়ে বড় মহাদেশ কোনটি?","options":["আফ্রিকা","উত্তর আমেরিকা","এশিয়া","ইউরোপ"],"answer":2,"explanation":"আয়তন ও জনসংখ্যা দুটোতেই এশিয়া সবচেয়ে বড়।"},{"id":126,"category":"bdworld","difficulty":1,"question":"ঢাকা বিশ্ববিদ্যালয় প্রতিষ্ঠিত হয় কোন সালে?","options":["১৯০৫","১৯২১","১৯৪৭","১৯৫২"],"answer":1,"explanation":"১৯২১ সালে ঢাকা বিশ্ববিদ্যালয় প্রতিষ্ঠিত হয়।"},{"id":127,"category":"bdworld","difficulty":1,"question":"জাতিসংঘের সদর দপ্তর কোথায়?","options":["জেনেভা","লন্ডন","নিউইয়র্ক","প্যারিস"],"answer":2,"explanation":"জাতিসংঘের সদর দপ্তর যুক্তরাষ্ট্রের নিউইয়র্কে।"},{"id":128,"category":"bdworld","difficulty":1,"question":"বাংলাদেশের জাতীয় সংসদ ভবনের স্থপতি কে?","options":["মাজহারুল ইসলাম","লুই কান","ফজলুর রহমান খান","নভেরা আহমেদ"],"answer":1,"explanation":"মার্কিন স্থপতি লুই কান সংসদ ভবনের নকশা করেন।"},{"id":129,"category":"bdworld","difficulty":1,"question":"বর্তমানে বিশ্বের সবচেয়ে জনবহুল দেশ কোনটি?","options":["চীন","ভারত","যুক্তরাষ্ট্র","ইন্দোনেশিয়া"],"answer":1,"explanation":"২০২৩ সাল থেকে ভারত জনসংখ্যায় চীনকে ছাড়িয়ে গেছে।"},{"id":130,"category":"bdworld","difficulty":2,"question":"২১ ফেব্রুয়ারিকে আন্তর্জাতিক মাতৃভাষা দিবস হিসেবে ইউনেস্কো স্বীকৃতি দেয় কোন সালে?","options":["১৯৫২","১৯৭১","১৯৯৯","২০০০"],"answer":2,"explanation":"১৯৯৯ সালে ইউনেস্কো স্বীকৃতি দেয়, ২০০০ সাল থেকে পালিত হচ্ছে।"},{"id":131,"category":"bdworld","difficulty":2,"question":"ঐতিহাসিক ছয় দফা ঘোষণা করা হয় কোন সালে?","options":["১৯৫৪","১৯৬৬","১৯৬৯","১৯৭০"],"answer":1,"explanation":"১৯৬৬ সালে শেখ মুজিবুর রহমান ছয় দফা ঘোষণা করেন।"},{"id":132,"category":"bdworld","difficulty":2,"question":"‘আমার সোনার বাংলা’ গানটি রবীন্দ্রনাথ রচনা করেন কোন প্রেক্ষাপটে?","options":["মুক্তিযুদ্ধ","বঙ্গভঙ্গ আন্দোলন (১৯০৫)","ভাষা আন্দোলন","সিপাহি বিদ্রোহ"],"answer":1,"explanation":"১৯০৫ সালের বঙ্গভঙ্গের প্রতিবাদে গানটি রচিত হয়।"},{"id":133,"category":"bdworld","difficulty":2,"question":"সুন্দরবন ইউনেস্কো বিশ্ব ঐতিহ্যের তালিকায় অন্তর্ভুক্ত হয় কোন সালে?","options":["১৯৮৭","১৯৯৭","২০০৭","১৯৭১"],"answer":1,"explanation":"১৯৯৭ সালে সুন্দরবন বিশ্ব ঐতিহ্য হিসেবে স্বীকৃতি পায়।"},{"id":134,"category":"bdworld","difficulty":2,"question":"স্বাধীন বাংলাদেশের প্রথম রাষ্ট্রপতি কে ছিলেন?","options":["সৈয়দ নজরুল ইসলাম","শেখ মুজিবুর রহমান","তাজউদ্দীন আহমদ","আবু সাঈদ চৌধুরী"],"answer":1,"explanation":"শেখ মুজিবুর রহমান প্রথম রাষ্ট্রপতি; মুক্তিযুদ্ধকালে সৈয়দ নজরুল ভারপ্রাপ্ত ছিলেন।"},{"id":135,"category":"bdworld","difficulty":2,"question":"‘মোনালিসা’ ছবির শিল্পী কে?","options":["মাইকেলেঞ্জেলো","লিওনার্দো দা ভিঞ্চি","পাবলো পিকাসো","ভিনসেন্ট ভ্যান গগ"],"answer":1,"explanation":"ইতালীয় শিল্পী লিওনার্দো দা ভিঞ্চির আঁকা মোনালিসা।"},{"id":136,"category":"bdworld","difficulty":2,"question":"দ্বিতীয় বিশ্বযুদ্ধ শেষ হয় কোন সালে?","options":["১৯৪৩","১৯৪৫","১৯৪৭","১৯৩৯"],"answer":1,"explanation":"১৯৪৫ সালে দ্বিতীয় বিশ্বযুদ্ধের সমাপ্তি ঘটে।"},{"id":137,"category":"bdworld","difficulty":2,"question":"চাঁদে প্রথম পা রাখা মানুষ কে এবং কোন সালে?","options":["ইউরি গাগারিন, ১৯৬১","নীল আর্মস্ট্রং, ১৯৬৯","বাজ অলড্রিন, ১৯৭১","মাইকেল কলিন্স, ১৯৬৯"],"answer":1,"explanation":"১৯৬৯ সালের ২০ জুলাই নীল আর্মস্ট্রং চাঁদে নামেন।"},{"id":138,"category":"bdworld","difficulty":2,"question":"আয়তনে বাংলাদেশের সবচেয়ে বড় জেলা কোনটি?","options":["চট্টগ্রাম","রাঙ্গামাটি","খুলনা","সিলেট"],"answer":1,"explanation":"রাঙ্গামাটি আয়তনে দেশের সবচেয়ে বড় জেলা।"},{"id":139,"category":"bdworld","difficulty":2,"question":"পদ্মা সেতু উদ্বোধন করা হয় কোন সালে?","options":["২০২০","২০২১","২০২২","২০২৩"],"answer":2,"explanation":"২০২২ সালের ২৫ জুন পদ্মা সেতু উদ্বোধন হয়।"},{"id":140,"category":"bdworld","difficulty":3,"question":"বঙ্গভঙ্গ রদ করা হয় কোন সালে?","options":["১৯০৫","১৯১১","১৯১৯","১৯৪৭"],"answer":1,"explanation":"১৯১১ সালে ব্রিটিশ সরকার বঙ্গভঙ্গ রদ করে।"},{"id":141,"category":"bdworld","difficulty":3,"question":"ঢাকা প্রথম বাংলার রাজধানী হয় কোন আমলে?","options":["সুলতানি আমলে","মুঘল আমলে (১৬১০)","ব্রিটিশ আমলে","পাল আমলে"],"answer":1,"explanation":"১৬১০ সালে মুঘল সুবাদার ইসলাম খান ঢাকাকে রাজধানী করেন।"},{"id":142,"category":"bdworld","difficulty":3,"question":"‘হাজার বছর ধরে’ উপন্যাসের লেখক কে?","options":["শওকত ওসমান","জহির রায়হান","মানিক বন্দ্যোপাধ্যায়","সৈয়দ ওয়ালীউল্লাহ"],"answer":1,"explanation":"জহির রায়হানের কালজয়ী উপন্যাস ‘হাজার বছর ধরে’।"},{"id":143,"category":"bdworld","difficulty":3,"question":"সাহিত্যে নোবেল পাওয়া প্রথম বাঙালি কে, কোন সালে?","options":["রবীন্দ্রনাথ ঠাকুর, ১৯১৩","কাজী নজরুল ইসলাম, ১৯৪৫","অমর্ত্য সেন, ১৯৯৮","মুহাম্মদ ইউনূস, ২০০৬"],"answer":0,"explanation":"১৯১৩ সালে রবীন্দ্রনাথ সাহিত্যে নোবেল পান।"},{"id":144,"category":"bdworld","difficulty":3,"question":"বাংলাদেশ ব্যাংক প্রতিষ্ঠিত হয় কোন সালে?","options":["১৯৭০","১৯৭১","১৯৭২","১৯৭৫"],"answer":1,"explanation":"১৯৭১ সালের ১৬ ডিসেম্বর বাংলাদেশ ব্যাংক প্রতিষ্ঠিত হয়।"},{"id":145,"category":"bdworld","difficulty":3,"question":"বিশ্বের গভীরতম হ্রদ কোনটি?","options":["কাস্পিয়ান সাগর","বৈকাল হ্রদ","ভিক্টোরিয়া হ্রদ","সুপিরিয়র হ্রদ"],"answer":1,"explanation":"রাশিয়ার বৈকাল হ্রদ বিশ্বের গভীরতম ও প্রাচীনতম হ্রদ।"},{"id":146,"category":"bdworld","difficulty":3,"question":"বিশ্বের সবচেয়ে বড় উষ্ণ মরুভূমি কোনটি?","options":["গোবি","সাহারা","আরব মরুভূমি","কালাহারি"],"answer":1,"explanation":"আফ্রিকার সাহারা সবচেয়ে বড় উষ্ণ মরুভূমি।"},{"id":147,"category":"bdworld","difficulty":3,"question":"রবীন্দ্রনাথের ‘গীতাঞ্জলি’-র ইংরেজি অনুবাদের নাম কী?","options":["Song Offerings","Gitanjali Songs","The Golden Boat","Fruit Gathering"],"answer":0,"explanation":"ইংরেজি অনুবাদের নাম Song Offerings।"},{"id":148,"category":"bdworld","difficulty":3,"question":"মুক্তিযুদ্ধে ‘বীরশ্রেষ্ঠ’ খেতাব পেয়েছেন কয়জন?","options":["৫ জন","৭ জন","৯ জন","১১ জন"],"answer":1,"explanation":"সাতজন বীরশ্রেষ্ঠ বাংলাদেশের সর্বোচ্চ সামরিক খেতাব পেয়েছেন।"},{"id":149,"category":"bdworld","difficulty":3,"question":"প্রাচীন বাংলার পাল সাম্রাজ্যের প্রতিষ্ঠাতা কে?","options":["ধর্মপাল","দেবপাল","গোপাল","মহীপাল"],"answer":2,"explanation":"গোপাল পাল সাম্রাজ্যের প্রতিষ্ঠাতা ছিলেন।"},{"id":150,"category":"iq","difficulty":1,"question":"ধারাটির পরের সংখ্যা কত? ২, ৬, ১২, ২০, ৩০, ?","options":["৩৬","৪০","৪২","৪৪"],"answer":2,"explanation":"ব্যবধান বাড়ছে ৪,৬,৮,১০ — পরের ব্যবধান ১২, তাই ৪২।"},{"id":151,"category":"iq","difficulty":1,"question":"বই : পড়া :: কলম : ?","options":["কালি","লেখা","কাগজ","হাত"],"answer":1,"explanation":"বই দিয়ে পড়া হয়, কলম দিয়ে লেখা হয়।"},{"id":152,"category":"iq","difficulty":1,"question":"ঘড়িতে ঠিক ৩টা বাজলে ঘণ্টা ও মিনিটের কাঁটার মধ্যবর্তী কোণ কত?","options":["৬০°","৯০°","১২০°","১৮০°"],"answer":1,"explanation":"৩টায় কাঁটা দুটি পরস্পরের ওপর লম্ব — ৯০°।"},{"id":153,"category":"iq","difficulty":1,"question":"A=১, B=২, C=৩ হলে CAT শব্দের অক্ষরগুলোর যোগফল কত?","options":["২০","২৪","২৬","২২"],"answer":1,"explanation":"C=৩, A=১, T=২০ — যোগফল ২৪।"},{"id":154,"category":"iq","difficulty":1,"question":"ধারাটির পরের সংখ্যা কত? ১, ৪, ৯, ১৬, ২৫, ?","options":["৩০","৩৬","৪৯","৩২"],"answer":1,"explanation":"এগুলো বর্গসংখ্যা: ১²,২²,৩²,৪²,৫² — পরের ৬² = ৩৬।"},{"id":155,"category":"iq","difficulty":1,"question":"কোন সংখ্যাটি বাকিদের থেকে আলাদা? ১২১, ১৪৪, ১৬৯, ২০০","options":["১২১","১৪৪","১৬৯","২০০"],"answer":3,"explanation":"বাকি তিনটি পূর্ণবর্গ (১১², ১২², ১৩²), ২০০ নয়।"},{"id":156,"category":"iq","difficulty":1,"question":"রহিম করিমের চেয়ে বড়, করিম সেলিমের চেয়ে বড়। সবচেয়ে ছোট কে?","options":["রহিম","করিম","সেলিম","বলা যায় না"],"answer":2,"explanation":"ক্রম: রহিম > করিম > সেলিম — সবচেয়ে ছোট সেলিম।"},{"id":157,"category":"iq","difficulty":1,"question":"অক্ষর ধারার পরের অক্ষর কোনটি? A, C, F, J, O, ?","options":["S","T","U","V"],"answer":2,"explanation":"ব্যবধান বাড়ছে ২,৩,৪,৫ — পরের ব্যবধান ৬, O+৬ = U।"},{"id":158,"category":"iq","difficulty":1,"question":"মৌলিক সংখ্যার ধারায় পরেরটি কত? ৩, ৫, ৭, ১১, ১৩, ?","options":["১৫","১৭","১৯","২১"],"answer":1,"explanation":"১৩-এর পরের মৌলিক সংখ্যা ১৭।"},{"id":159,"category":"iq","difficulty":1,"question":"সব গোলাপ ফুল, কিছু ফুল লাল। তাহলে নিশ্চিতভাবে বলা যায়—","options":["কিছু গোলাপ লাল","সব গোলাপ লাল","কোনো গোলাপ লাল নয়","কোনোটিই নিশ্চিত নয়"],"answer":3,"explanation":"লাল ফুলগুলো গোলাপ নাও হতে পারে — নিশ্চিত সিদ্ধান্ত নেই।"},{"id":160,"category":"iq","difficulty":2,"question":"ধারাটির পরের সংখ্যা কত? ১, ২, ৪, ৭, ১১, ১৬, ?","options":["২০","২১","২২","২৪"],"answer":2,"explanation":"ব্যবধান ১,২,৩,৪,৫ — পরের ব্যবধান ৬, তাই ২২।"},{"id":161,"category":"iq","difficulty":2,"question":"CAT-এর কোড DBU হলে DOG-এর কোড কী হবে?","options":["EPH","EQH","CPH","EOH"],"answer":0,"explanation":"প্রতিটি অক্ষর এক ধাপ এগিয়ে: D→E, O→P, G→H।"},{"id":162,"category":"iq","difficulty":2,"question":"ঘড়িতে ৪:৩০ বাজলে কাঁটা দুটির মধ্যবর্তী কোণ কত?","options":["৩০°","৪৫°","৬০°","৯০°"],"answer":1,"explanation":"৪:৩০-এ ঘণ্টার কাঁটা ৪ ও ৫-এর মাঝে — কোণ ৪৫°।"},{"id":163,"category":"iq","difficulty":2,"question":"সব A হয় B, সব B হয় C। তাহলে—","options":["সব C হয় A","সব A হয় C","কিছু A হয় C নাও হতে পারে","কোনো A-ই C নয়"],"answer":1,"explanation":"A পুরোপুরি B-এর ভেতরে, B পুরোপুরি C-এর ভেতরে — তাই সব A-ই C।"},{"id":164,"category":"iq","difficulty":2,"question":"ধারাটির পরের সংখ্যা কত? ২, ৩, ৫, ৯, ১৭, ?","options":["২৫","৩১","৩৩","৩৪"],"answer":2,"explanation":"প্রতিবার দ্বিগুণ করে ১ বিয়োগ: ১৭×২−১ = ৩৩।"},{"id":165,"category":"iq","difficulty":2,"question":"কোন সংখ্যাটি বাকিদের থেকে আলাদা? ৮, ২৭, ৬৪, ১০০","options":["৮","২৭","৬৪","১০০"],"answer":3,"explanation":"বাকি তিনটি ঘনসংখ্যা (২³, ৩³, ৪³), ১০০ নয়।"},{"id":166,"category":"iq","difficulty":2,"question":"A হলো B-এর বোন, B হলো C-এর মা। A, C-এর কে হন?","options":["ফুফু","খালা","দাদি","বোন"],"answer":1,"explanation":"মায়ের বোন হলেন খালা।"},{"id":167,"category":"iq","difficulty":2,"question":"একটি কাজ ৬ জনে ১২ দিনে শেষ করে। ৪ জনে কত দিন লাগবে?","options":["৮ দিন","১৬ দিন","১৮ দিন","২৪ দিন"],"answer":2,"explanation":"মোট কাজ ৭২ জন-দিন, ৪ জনে ৭২÷৪ = ১৮ দিন।"},{"id":168,"category":"iq","difficulty":2,"question":"আগামীকালের পরের দিন শনিবার হলে আজ কী বার?","options":["বুধবার","বৃহস্পতিবার","শুক্রবার","রবিবার"],"answer":1,"explanation":"আজ + ২ দিন = শনিবার, তাই আজ বৃহস্পতিবার।"},{"id":169,"category":"iq","difficulty":2,"question":"ধারাটির পরের সংখ্যা কত? ১, ১, ২, ৩, ৫, ৮, ১৩, ?","options":["১৮","২০","২১","২৬"],"answer":2,"explanation":"ফিবোনাচ্চি ধারা — ৮+১৩ = ২১।"},{"id":170,"category":"iq","difficulty":3,"question":"ধারাটির পরের সংখ্যা কত? ৩, ৭, ১৬, ৩৫, ৭৪, ?","options":["১৪৮","১৫৩","১৪৯","১৫৫"],"answer":1,"explanation":"নিয়ম: ×২+১, ×২+২, ×২+৩… তাই ৭৪×২+৫ = ১৫৩।"},{"id":171,"category":"iq","difficulty":3,"question":"একটি দুই অঙ্কের সংখ্যা তার অঙ্কদ্বয়ের যোগফলের ৪ গুণ। সংখ্যাটি কোনটি?","options":["২৪","৩৬","৪৮","৩২"],"answer":1,"explanation":"৩+৬=৯, ৯×৪=৩৬।"},{"id":172,"category":"iq","difficulty":3,"question":"তিনটি বাক্সে লেখা ‘আপেল’, ‘কমলা’, ‘মিশ্র’ — সব লেবেলই ভুল। একটা ফল তুলে নিশ্চিত হতে কোন বাক্স থেকে তুলবেন?","options":["আপেল লেখা বাক্স","কমলা লেখা বাক্স","মিশ্র লেখা বাক্স","যেকোনো বাক্স"],"answer":2,"explanation":"‘মিশ্র’ লেখা বাক্সটা মিশ্র নয়, এক ধরনের ফলই আছে — একটা তুললেই সব জানা যায়।"},{"id":173,"category":"iq","difficulty":3,"question":"কোনটি বড়: ২³ নাকি ৩²?","options":["২³","৩²","সমান","বলা যায় না"],"answer":1,"explanation":"২³=৮, ৩²=৯ — ৩² বড়।"},{"id":174,"category":"iq","difficulty":3,"question":"একটি ঘনকের সব পৃষ্ঠ রং করে ২৭টি সমান ছোট ঘনকে কাটা হলো। কয়টি ছোট ঘনকের ঠিক ২টি পৃষ্ঠ রঙিন?","options":["৮টি","১২টি","৬টি","১৮টি"],"answer":1,"explanation":"প্রতিটি ধারের মাঝের ঘনক — ১২টি ধারে ১২টি।"},{"id":175,"category":"iq","difficulty":3,"question":"দুজনের একজন সবসময় সত্য বলে, অন্যজন সবসময় মিথ্যা। সঠিক পথ জানতে একটিমাত্র প্রশ্নে কী জিজ্ঞেস করবেন?","options":["“তুমি কি সত্যবাদী?”","“অন্যজনকে জিজ্ঞেস করলে সে কোন পথ দেখাবে?” — তার উল্টোটা নেব","“সঠিক পথ কোনটা?”","সম্ভব নয়"],"answer":1,"explanation":"দুজনের উত্তরই ভুল পথ দেখাবে, তাই উল্টো পথটাই সঠিক।"},{"id":176,"category":"iq","difficulty":3,"question":"১ থেকে ১০০ পর্যন্ত সংখ্যাগুলো লিখলে ‘৭’ অঙ্কটি মোট কতবার আসে?","options":["১০ বার","১৯ বার","২০ বার","২১ বার"],"answer":2,"explanation":"এককের ঘরে ১০ বার, দশকের ঘরে (৭০–৭৯) ১০ বার — মোট ২০।"},{"id":177,"category":"iq","difficulty":3,"question":"ধারাটির পরের সংখ্যা কত? ১, ৩, ৬, ১০, ১৫, ?","options":["১৮","২০","২১","২৫"],"answer":2,"explanation":"ত্রিভুজ সংখ্যা — ব্যবধান ২,৩,৪,৫, পরের ব্যবধান ৬, তাই ২১।"},{"id":178,"category":"iq","difficulty":3,"question":"x-এর ২০% = y-এর ৩০% হলে x : y কত?","options":["২ : ৩","৩ : ২","১ : ১","৫ : ৩"],"answer":1,"explanation":"০.২x = ০.৩y, তাই x/y = ৩/২।"},{"id":179,"category":"iq","difficulty":3,"question":"কোন সংখ্যাটি বাকিদের থেকে আলাদা? ১২, ১৮, ২৪, ৩৫","options":["১২","১৮","২৪","৩৫"],"answer":3,"explanation":"বাকি তিনটি ৬-এর গুণিতক, ৩৫ নয়।"}],"QUIZ_CATEGORIES":[{"id":"mixed","label":"Mixed","tagline":"Random questions from every topic"},{"id":"riddle","label":"Riddles","tagline":"Brain teasers with a twist"},{"id":"science","label":"General Science","tagline":"Physics, chemistry, biology, space"},{"id":"math","label":"Mathematics","tagline":"Algebra, geometry, probability"},{"id":"islam","label":"Islamic Knowledge","tagline":"Quran, Hadith, Seerah, history"},{"id":"bdworld","label":"Bangladesh & the World","tagline":"History, geography, literature"},{"id":"iq","label":"IQ & Logic","tagline":"Patterns and reasoning games"}],"QUIZ_DIFFICULTIES":[{"id":"medium","label":"Medium","tagline":"Class 10-12 level"},{"id":"hard","label":"Hard","tagline":"College level"},{"id":"expert","label":"Expert","tagline":"Degree level, a real brain-burner"}],"THIS_OR_THAT_PAIRS":[["Your own business","Job security"],["A flat in Dhaka","Your own house in the village"],["Trekking in the hills","A holiday by the sea"],["Working early in the morning","Working late at night"],["Reading books","Listening to podcasts"],["Cooking at home","Eating out"],["Saving money","Spending on travel"],["Android","iPhone"],["A long train journey","Reaching fast by plane"],["Living on your own","Living with family"]],"WORD_CHAIN_SEEDS":["literature","economy","journey","memory","future","dream","experience","culture"],"GAME_META":[{"id":"quiz","label":"Brain Battle","tagline":"Riddles, science, maths, Islamic knowledge — same question for both, 20 seconds to answer"},{"id":"thisOrThat","label":"This or That","tagline":"Both of you choose, revealed together — a point when you match"},{"id":"wordChain","label":"Word Chain","tagline":"A new word from the last letter, turn by turn"},{"id":"numberGuess","label":"Number Guess","tagline":"Guess the secret number between 1 and 100"},{"id":"twoTruths","label":"Two Truths, One Lie","tagline":"Three statements, one is false — can you spot it?"}],"HUMAN_PUZZLES":[{"question":"Which one is the odd one out?","options":["Dhaka","Chattogram","Khulna","Padma"],"answer":"Padma"},{"question":"Which one is not a metal?","options":["Gold","Silver","Copper","Wood"],"answer":"Wood"},{"question":"Which one does not belong with the others?","options":["January","March","June","Monday"],"answer":"Monday"},{"question":"Which one is not a planet?","options":["Jupiter","Saturn","Mars","Moon"],"answer":"Moon"},{"question":"Which of these words is a palindrome?","options":["Level","Window","Garden","School"],"answer":"Level"},{"question":"What comes next: 2, 6, 12, 20, ?","options":["28","30","32","36"],"answer":"30"},{"question":"A is taller than B. B is taller than C. Who is the shortest?","options":["A","B","C","Cannot say"],"answer":"C"},{"question":"Which months have 28 days?","options":["Only February","All of them","None of them","Only in leap years"],"answer":"All of them"},{"question":"Which instrument does not belong?","options":["Guitar","Violin","Cello","Drum"],"answer":"Drum"},{"question":"Which word means the opposite of 'scarce'?","options":["Rare","Plentiful","Empty","Narrow"],"answer":"Plentiful"},{"question":"What is 15% of 200?","options":["20","25","30","35"],"answer":"30"},{"question":"Which is heavier?","options":["1 kg of iron","1 kg of cotton","1 kg of rice","They weigh the same"],"answer":"They weigh the same"},{"question":"Which one is not a fruit?","options":["Apple","Mango","Banana","Potato"],"answer":"Potato"},{"question":"If yesterday was Friday, what day is tomorrow?","options":["Saturday","Sunday","Monday","Thursday"],"answer":"Sunday"},{"question":"Which letter comes next: A, C, F, J, O, ?","options":["S","T","U","V"],"answer":"U"},{"question":"A clock shows 3:15. The minute hand points at…","options":["3","12","6","9"],"answer":"3"},{"question":"Which sentence is correct?","options":["Their going home","They're going home","There going home","Theyre going home"],"answer":"They're going home"},{"question":"Which one does not belong?","options":["River","Lake","Sea","Mountain"],"answer":"Mountain"},{"question":"Half of a quarter is…","options":["One eighth","One half","One sixth","Two quarters"],"answer":"One eighth"},{"question":"Which word does not belong?","options":["Happy","Joyful","Cheerful","Gloomy"],"answer":"Gloomy"},{"question":"A train travels 60 km in 1 hour. How far does it go in 2.5 hours?","options":["120 km","140 km","150 km","180 km"],"answer":"150 km"},{"question":"Which of these is a prime number?","options":["21","29","33","39"],"answer":"29"},{"question":"Which one is not a profession?","options":["Doctor","Nurse","Teacher","Hospital"],"answer":"Hospital"},{"question":"What comes next: Monday, Wednesday, Friday, ?","options":["Saturday","Sunday","Tuesday","Thursday"],"answer":"Sunday"},{"question":"Which word can follow 'rain' to make a compound word?","options":["bow","chair","table","book"],"answer":"bow"},{"question":"If you have 3 dozen eggs, how many eggs is that?","options":["30","36","40","48"],"answer":"36"},{"question":"Which shape has no corners?","options":["Square","Circle","Triangle","Rectangle"],"answer":"Circle"},{"question":"Which spelling is correct?","options":["Occured","Occurred","Ocured","Occurrd"],"answer":"Occurred"},{"question":"A father has 4 daughters, and each daughter has one brother. How many children does he have?","options":["5","8","9","4"],"answer":"5"},{"question":"What number is missing: 5, 10, 20, 40, ?","options":["60","70","80","90"],"answer":"80"}],"MOODS":[{"id":"sad","label":"Feeling Low","tagline":"Someone to listen, no judgement"},{"id":"adda","label":"Just Chat","tagline":"Light talk, laughs and stories"},{"id":"english","label":"English Practice","tagline":"Mistakes are fine, keep speaking"},{"id":"probashi","label":"Expat Chat","tagline":"Far from home, close at heart"},{"id":"culture","label":"Music / Film","tagline":"Favourite songs and movies"}],"CARDS":{"sad":[{"main":"Is there a decision in your life you still think about — how would things be if it had gone the other way?"},{"main":"In hard times, whose face comes to mind first? Why?"},{"main":"As you grow older, what feels more valuable than it used to?"},{"main":"Was there a failure that later turned out to be a blessing?"},{"main":"When you feel low, do you go quiet or look for someone to talk to?"},{"main":"When did you last take a real day off just for yourself?"},{"main":"What could someone say today that would make your heart feel lighter?"},{"main":"Which chapter of your life would you live again, and which one never?"},{"main":"What is the difference, for you, between being alone and being lonely?"},{"main":"Was there one small good moment in your day today?"}],"adda":[{"main":"If money were no obstacle, how would you spend the next five years?"},{"main":"What does a successful life really mean to you — money, peace, or freedom?"},{"main":"A book or film that completely changed how you think?"},{"main":"Which place in Bangladesh have you not seen yet, but really want to?"},{"main":"Job versus business — in your experience, which is harder?"},{"main":"Has social media brought people closer, or pushed them apart? What do you think?"},{"main":"If you suddenly got a month off, where would you go and what would you do?"},{"main":"A food from your area that you would insist an outsider must try?"},{"main":"What matters most for keeping a friendship alive?"},{"main":"If you could give one piece of advice to yourself ten years ago, what would it be?"}],"english":[{"main":"What do you do for a living? Do you enjoy it?"},{"main":"What is one goal you want to achieve this year?"},{"main":"Tell me about a place you want to visit one day."},{"main":"What kind of work would you do if money was not a problem?"},{"main":"Describe a good friend. What makes them special?"},{"main":"What is the hardest part of adult life, in your opinion?"},{"main":"Do you prefer living in a city or in a village? Why?"},{"main":"What is one skill you want to learn in the next five years?"},{"main":"Tell me about a book or movie that changed your thinking."},{"main":"What does a perfect weekend look like for you?"}],"probashi":[{"main":"What is the biggest lesson about life that living abroad has taught you?"},{"main":"Do you plan to return home for good one day, or stay abroad?"},{"main":"After sending money home, can you keep anything for yourself?"},{"main":"In which moments abroad do you miss home the most?"},{"main":"What wrong idea do people back home have about expat life?"},{"main":"How hard is it to make friends abroad? What has your experience been?"},{"main":"How different is Eid abroad from Eid back home?"},{"main":"What is the first thing you want to do when you go home?"},{"main":"Do you get a chance to look after your body and mind in expat life?"},{"main":"One honest piece of advice for someone about to move abroad?"}],"culture":[{"main":"A song that takes you straight back to a specific time in your life — which one, and why?"},{"main":"Are Bangla films getting better or worse than before? What is your view?"},{"main":"Kumar Sanu or Udit Narayan — whose voice pulls you more in nineties songs?"},{"main":"A film that left you silent for a long time after it ended?"},{"main":"Do you read books? What was the last one you finished?"},{"main":"What is the biggest difference between today's songs and songs of the past?"},{"main":"An artist you would love to sit and chat with over a cup of tea?"},{"main":"Which songs would you play on a long drive on a rainy night?"},{"main":"In your view, what is the greatest Bangla film of all time? Why?"},{"main":"Do you read poetry? Who is your favourite poet?"}]},"REVEAL_LEVELS":["District","Profession","Hobby"],"REPORT_REASONS":["Bad language / abuse","Harassment / indecent talk","Asking for personal information","Seems to be under 18","Scam / asking for money","Other"],"SAFETY_TIPS":["Never share your real name, phone number, address, or school/workplace name.","Do not go to meet a stranger, and do not send your location.","If someone asks for money or gives a bKash/Nagad number, report and leave at once.","Do not send photos or videos — once sent, they never come back.","If you feel uncomfortable, end the chat. You owe no explanation.","If someone seems to be under 18, report them."],"EMERGENCY":[{"label":"National Emergency Service","number":"999","display":"999"},{"label":"Kaan Pete Roi (mental-health support)","number":"+8809612119911","display":"+880 9612-119911"}],"DEMO_OPENERS":{"sad":["Assalamu alaikum. I am the demo partner — not a real person, here for practice.","Talking can make a heavy heart feel lighter. How did your day go today?"],"adda":["Hello! I am the demo partner — not a real person, just for practice.","So, let the adda begin. How has your day been so far?"],"english":["Hello! I am the demo partner — not a real person, just for practice.","Let's speak simple English. How was your day today? No real names needed."],"probashi":["Assalamu alaikum, bhai. I am the demo partner — not a real person, here for practice.","Living far from home makes you want to talk about home. What do you miss most about home?"],"culture":["Hello! I am the demo partner — not a real person, here for practice.","Let's talk music and film. Which song have you been playing on repeat lately?"]},"DEMO_REPLIES":{"sad":["I understand. Days like this come to everyone. Tell me a little more, I am listening.","You are not alone. Have a glass of water, then take your time and tell me.","I am glad you said it out loud. Does your heart feel a little lighter now?","I am a demo partner, so I do not understand everything like a real person — but the practice is real!"],"adda":["Haha, brilliant! Then what happened?","I have had an experience like that too — well, as a demo, anyway!","That is fun. Tell me another story.","The adda is warming up nicely. Have you seen today's topic at the top? We can talk about that too."],"english":["Good! Your English is clear. Please tell me more.","Nice sentence. One small tip: say it slowly, word by word. You are doing well!","Great practice! Now try to answer today's topic at the top, in English.","Very good. Remember: mistakes are okay. Speaking is the main thing."],"probashi":["I understand, bhai, expat life is like that. Who is waiting for you back home?","When you remember home food, your heart aches a little, doesn't it?","Trust in Allah. Your hard work will pay off one day, inshaAllah.","Even though I am a demo partner, this adda is real practice!"],"culture":["That song is a favourite of mine too — speaking as a demo!","Good taste. Which other artists do you listen to?","Tell me a bit more about that film, I want to hear.","There is today's topic at the top — we can chat about that too, if you like."]},"DEMO_HINTS":["Dhaka (demo)","Demo partner","Listening to music (demo)"]};
 
 /* ---------- utils ---------- */
 const $ = (s) => document.querySelector(s);
@@ -713,7 +712,7 @@ function shieldCheck(text){
 
 /* ---------- state ---------- */
 const S = {
-  mood: "chat", cardIdx: 0, msgCount: 0, partnerMsgCount: 0,
+  mood: "adda", cardIdx: 0, msgCount: 0, partnerMsgCount: 0,
   meter: 4, gamesPlayed: 0, replyIdx: 0, lastPuzzleQ: null,
   reveal: [null, null, null], ended: false, rating: 0,
   usedCards: new Set(), spamStamps: [],
@@ -724,64 +723,64 @@ const S = {
   intent: null, intentIdx: 0, reciprocityShown: false,
 };
 
-/* ---------- simulated personas: every "new stranger" is a different labelled simulation ---------- */
+/* ---------- demo personas: every "new stranger" is a different labelled simulation ---------- */
 const PERSONAS = [
   { trait:"Cheerful chatterbox", mark:"C", bg:"radial-gradient(circle at 32% 28%,#fde68a,#f59e0b 55%,#b45309)",
-    hello:"Hello hello! I am Stranger {n} — not a real person, just a simulation. But I take laughter and good conversation seriously!",
-    helloEn:"Hello hello! I am Stranger {n} — not a real person, just a simulation. But I take fun seriously!",
-    flavor:["Haha, that made me laugh! Tell me one more funny story.","Good chat means a light heart. What was the funniest moment of your day?","You tell stories with such energy. Are you the life of your friends' chat?"],
+    hello:"Hello hello! I am demo partner {n} — not a real person, just a simulation. But I take laughter and adda seriously!",
+    helloEn:"Hello hello! I am demo partner {n} — not a real person, just a simulation. But I take fun seriously!",
+    flavor:["Haha, that made me laugh! Tell me one more funny story.","Adda means a light heart. What was the funniest moment of your day?","You tell stories with such energy. Are you the life of your friends' adda?"],
     flavorEn:["Haha, that made me smile! Tell me one more funny thing.","You sound cheerful. What was the best moment of your day?"],
-    bye:"Saying goodbye for today — keep smiling! May your chat with the next stranger be a great one.",
-    hints:["Dhaka (simulated)","Simulated partner","Chatting with friends (simulated)"] },
+    bye:"Saying goodbye for today — keep smiling! May your adda with the next stranger be a great one.",
+    hints:["Dhaka (demo)","Demo partner","Chatting with friends (demo)"] },
   { trait:"Calm listener", mark:"L", bg:"radial-gradient(circle at 32% 28%,#a5f3fc,#0ea5e9 55%,#075985)",
-    hello:"Assalamu alaikum. I am Stranger {n} — not a real person, just a simulation. No rush, let's talk slowly.",
-    helloEn:"Hello, take your time. I am Stranger {n} — not a real person, just a simulation.",
+    hello:"Assalamu alaikum. I am demo partner {n} — not a real person, just a simulation. No rush, let's talk slowly.",
+    helloEn:"Hello, take your time. I am demo partner {n} — not a real person, just a simulation.",
     flavor:["I understand. Tell me a little more, I am listening carefully.","That is worth thinking about. How did that thought come to you?","Sometimes quiet thinking is needed too. How is your heart right now?"],
     flavorEn:["I understand. Please tell me more, I am listening.","That is thoughtful. How did you feel about it?"],
     bye:"Saying a calm goodbye. Take care of yourself, and open your heart to someone again.",
-    hints:["Khulna (simulated)","Simulated partner","Gardening (simulated)"] },
+    hints:["Khulna (demo)","Demo partner","Gardening (demo)"] },
   { trait:"Book lover", mark:"B", bg:"radial-gradient(circle at 32% 28%,#ddd6fe,#8b5cf6 55%,#5b21b6)",
-    hello:"Hello! I am Stranger {n} — not a real person, just a simulation. I live inside book stories — in imagination, of course!",
-    helloEn:"Hello! I am Stranger {n} — not a real person, just a simulation. I love books, in imagination at least!",
+    hello:"Hello! I am demo partner {n} — not a real person, just a simulation. I live inside book stories — in imagination, of course!",
+    helloEn:"Hello! I am demo partner {n} — not a real person, just a simulation. I love books, in imagination at least!",
     flavor:["That sounded like a line from a novel! Do you read books?","Has a book or a piece of writing touched your heart recently?","Humayun Ahmed or Bibhutibhushan — whose writing pulls you more?"],
     flavorEn:["That sounds like a line from a novel! Do you read books?","Which book did you enjoy recently?"],
-    bye:"Closing this chat like turning the last page of a book. Stay well!",
-    hints:["Rajshahi (simulated)","Simulated partner","Reading books (simulated)"] },
+    bye:"Closing this adda like turning the last page of a book. Stay well!",
+    hints:["Rajshahi (demo)","Demo partner","Reading books (demo)"] },
   { trait:"Music lover", mark:"M", bg:"radial-gradient(circle at 32% 28%,#fecdd3,#f43f5e 55%,#9f1239)",
-    hello:"Hello! I am Stranger {n} — not a real person, just a simulation. I came to this chat listening to music, in imagination!",
-    helloEn:"Hello! I am Stranger {n} — not a real person, just a simulation. Music brought me here, in imagination!",
-    flavor:["There is music in your words! Which favourite song do you play again and again?","Nineties songs or today's songs — which pulls you more?","Recommend me a song, I will listen tonight — in imagination, as a simulation!"],
+    hello:"Hello! I am demo partner {n} — not a real person, just a simulation. I came to this adda listening to music, in imagination!",
+    helloEn:"Hello! I am demo partner {n} — not a real person, just a simulation. Music brought me here, in imagination!",
+    flavor:["There is music in your words! Which favourite song do you play again and again?","Nineties songs or today's songs — which pulls you more?","Recommend me a song, I will listen tonight — in imagination, as a demo!"],
     flavorEn:["Your words have rhythm! What is your favourite song?","Old songs or new songs — which do you like more?"],
     bye:"Saying goodbye like the last line of a song. Stay well, in tune!",
-    hints:["Chattogram (simulated)","Simulated partner","Listening to music (simulated)"] },
+    hints:["Chattogram (demo)","Demo partner","Listening to music (demo)"] },
   { trait:"Logical thinker", mark:"T", bg:"radial-gradient(circle at 32% 28%,#bfdbfe,#3b82f6 55%,#1e3a8a)",
-    hello:"Hello. I am Stranger {n} — not a real person, just a simulation. I enjoy conversations built on logic and questions.",
-    helloEn:"Hello. I am Stranger {n} — not a real person, just a simulation. I enjoy logic and good questions.",
+    hello:"Hello. I am demo partner {n} — not a real person, just a simulation. I enjoy adda built on logic and questions.",
+    helloEn:"Hello. I am demo partner {n} — not a real person, just a simulation. I enjoy logic and good questions.",
     flavor:["Interesting point. What do you think is the reason behind it?","Let me ask you something — what does success really mean to you?","Looked at logically, the matter stands differently, doesn't it?"],
     flavorEn:["Interesting point. What do you think is the reason behind it?","Let me ask: what does success mean to you?"],
     bye:"Logically, it is time to say goodbye. Keep thinking, keep asking questions!",
-    hints:["Sylhet (simulated)","Simulated partner","Playing chess (simulated)"] },
+    hints:["Sylhet (demo)","Demo partner","Playing chess (demo)"] },
   { trait:"Travel dreamer", mark:"V", bg:"radial-gradient(circle at 32% 28%,#bbf7d0,#22c55e 55%,#14532d)",
-    hello:"Hello! I am Stranger {n} — not a real person, just a simulation. My mind always wants to travel somewhere!",
-    helloEn:"Hello! I am Stranger {n} — not a real person, just a simulation. My mind always wants to travel!",
+    hello:"Hello! I am demo partner {n} — not a real person, just a simulation. My mind always wants to travel somewhere!",
+    helloEn:"Hello! I am demo partner {n} — not a real person, just a simulation. My mind always wants to travel!",
     flavor:["Travel talk makes my mind run! What is your most favourite place?","Hills or sea — given the chance, where would you go first?","Which place in Bangladesh should everyone see at least once, in your view?"],
     flavorEn:["Travel talk excites me! What is your favourite place?","Mountains or sea — where would you go first?"],
     bye:"Setting off for the next destination — meaning, goodbye! May your journey be a good one.",
-    hints:["Barishal (simulated)","Simulated partner","Travelling (simulated)"] },
+    hints:["Barishal (demo)","Demo partner","Travelling (demo)"] },
   { trait:"Food lover", mark:"F", bg:"radial-gradient(circle at 32% 28%,#fed7aa,#f97316 55%,#9a3412)",
-    hello:"Hello! I am Stranger {n} — not a real person, just a simulation. Kitchen stories always lift my mood!",
-    helloEn:"Hello! I am Stranger {n} — not a real person, just a simulation. Kitchen stories make me happy!",
+    hello:"Hello! I am demo partner {n} — not a real person, just a simulation. Kitchen stories always lift my mood!",
+    helloEn:"Hello! I am demo partner {n} — not a real person, just a simulation. Kitchen stories make me happy!",
     flavor:["Food talk makes me hungry! What is your favourite dish?","Home cooking or eating out — which pulls you more?","Share an easy recipe, I will cook it in imagination!"],
     flavorEn:["Food talk makes me hungry! What is your favourite dish?","Home food or restaurant food — which do you prefer?"],
     bye:"Turning off the stove and saying goodbye for today. Stay well, full stomach and full heart!",
-    hints:["Rangpur (simulated)","Simulated partner","Cooking (simulated)"] },
+    hints:["Rangpur (demo)","Demo partner","Cooking (demo)"] },
   { trait:"Tech curious", mark:"K", bg:"radial-gradient(circle at 32% 28%,#a5f3fc,#06b6d4 55%,#155e75)",
-    hello:"Hello! I am Stranger {n} — not a real person, just a simulation. News of new technology always pricks up my ears!",
-    helloEn:"Hello! I am Stranger {n} — not a real person, just a simulation. New technology always excites me!",
+    hello:"Hello! I am demo partner {n} — not a real person, just a simulation. News of new technology always pricks up my ears!",
+    helloEn:"Hello! I am demo partner {n} — not a real person, just a simulation. New technology always excites me!",
     flavor:["What do you think about technology? How much has AI changed your life?","Which app do you use most on your phone?","Which technology will change everything in the next ten years, do you think?"],
     flavorEn:["What do you think about AI in daily life?","Which app do you use most on your phone?"],
     bye:"Disconnecting for today — goodbye! Move forward like new technology.",
-    hints:["Mymensingh (simulated)","Simulated partner","Technology (simulated)"] },
+    hints:["Mymensingh (demo)","Demo partner","Technology (demo)"] },
 ];
 function currentPersona(){ return PERSONAS[Math.max(0, S.personaIdx)]; }
 function pickPersona(){
@@ -800,7 +799,7 @@ function bumpMeter(n){
   S.meter = Math.max(0, Math.min(100, S.meter + n));
 }
 
-/* ---------- home: today's one question + the 9 PM Strangerly ---------- */
+/* ---------- home: today's one question + the 9 PM Bangladesh Adda ---------- */
 const DAILY_QUESTIONS = [
   "Is there a decision in your life you still think about — how would things be if it had gone the other way?",
   "If money were no obstacle, how would you spend the next five years?",
@@ -838,14 +837,14 @@ function updateCountdown(){
   if (nowSec >= start && nowSec < end){
     banner.classList.add("live");
     const leftMin = Math.ceil((end - nowSec) / 60);
-    el.textContent = "9 PM Strangerly live · " + bn(leftMin) + "m left";
+    el.textContent = "9 PM Bangladesh Adda live · " + bn(leftMin) + "m left";
     return;
   }
   banner.classList.remove("live");
   let diff = start - nowSec;
   if (diff < 0) diff += 86400;
   const h = Math.floor(diff / 3600), m = Math.ceil((diff % 3600) / 60);
-  el.textContent = "9 PM Strangerly starts in " + (h > 0 ? bn(h) + "h " : "") + bn(m) + "m";
+  el.textContent = "9 PM Bangladesh Adda starts in " + (h > 0 ? bn(h) + "h " : "") + bn(m) + "m";
 }
 function updatePrefsSummary(){
   const el = $("#prefs-summary"); if (!el) return;
@@ -853,7 +852,7 @@ function updatePrefsSummary(){
   const moodLabels = { sad:"Feeling low", english:"English", probashi:"Expat", culture:"Music & film" };
   if (moodLabels[S.mood]) bits.push(moodLabels[S.mood]);
   if (S.interests && S.interests.length) bits.push(S.interests.join(", "));
-  if (S.campus) bits.push("Campus");
+  if (S.campus) bits.push("District");
   el.textContent = bits.join(" · ");
 }
 function renderHomeMoods(){
@@ -861,7 +860,7 @@ function renderHomeMoods(){
   DATA.MOODS.forEach((mood) => {
     const b = document.createElement("button");
     b.className = "mood-chip";
-    b.textContent = { sad:"Feeling low", chat:"Just chat", english:"English", probashi:"Expat", culture:"Music & film" }[mood.id] || mood.label;
+    b.textContent = { sad:"Feeling low", adda:"Just chat", english:"English", probashi:"Expat", culture:"Music & film" }[mood.id] || mood.label;
     b.setAttribute("aria-label", mood.label);
     b.setAttribute("aria-pressed", String(S.mood === mood.id));
     b.addEventListener("click", () => {
@@ -876,7 +875,7 @@ function renderHomeMoods(){
 /* ---------- intent: what the visitor needs right now (optional) ----------
    Core idea: many people come wanting to be heard without judgment or
    obligation, while keeping anonymity and control. The chosen intent
-   shapes how the simulated partner opens and replies. */
+   shapes how the demo partner opens and replies. */
 const INTENTS = [
   { id:"listen", label:"Just listen",
     opener:"You asked for just listening — so I will mostly listen. No advice, no judgment, and no questions about who you are. Say as much or as little as you like.",
@@ -896,11 +895,11 @@ const INTENTS = [
       "I hear how tiring this has been. How long have you been carrying it alone?",
       "Say the unfiltered version — no judgment in this corner. What is really bothering you?",
     ] },
-  { id:"chat", label:"Light chat",
-    opener:"Light chat it is — easy talk and a few laughs, nothing heavy unless you bring it up. What was one small good moment in your day?",
+  { id:"adda", label:"Light adda",
+    opener:"Light adda it is — easy talk and a few laughs, nothing heavy unless you bring it up. What was one small good moment in your day?",
     replies:[
       "Haha, nice! Tell me one more small thing from your day.",
-      "Easy chat is the best chat. Tea or coffee — which one wins for you?",
+      "Easy adda is the best adda. Tea or coffee — which one wins for you?",
       "That made me smile. What do you usually do to unwind in the evening?",
       "Alright, light question: which song never gets old for you?",
       "Good energy! If today had a title, what would you call it?",
@@ -944,7 +943,7 @@ $("#age-check").addEventListener("change", (e) => {
 $("#gate-start").addEventListener("click", () => {
   if (!$("#age-check").checked){
     $("#age-row").classList.add("need");
-    toast("Please confirm you are 18+ first — this chat is for adults only");
+    toast("Please confirm you are 18+ first — this adda is for adults only");
     return;
   }
   show("screen-human"); newPuzzle();
@@ -992,7 +991,7 @@ function setMatchPhase(title, subHtml, opts){
   });
   const count = $("#partner-count");
   if (S.partnerNo > 0){
-    count.textContent = "You have chatted with " + bn(S.partnerNo) + " simulated strangers so far";
+    count.textContent = "You have chatted with " + bn(S.partnerNo) + " demo strangers so far";
     count.classList.remove("hidden");
   } else count.classList.add("hidden");
   $("#match-actions").classList.toggle("hidden", !opts.actions);
@@ -1000,7 +999,7 @@ function setMatchPhase(title, subHtml, opts){
 }
 function foundPhase(nextNo){
   setMatchPhase("Matched!",
-    "Stranger " + bn(nextNo) + " is ready <span class='sim-tag'>Simulation</span><br/>Remember, this is not a real person — it is for practice.",
+    "Demo partner " + bn(nextNo) + " is ready <span class='demo-tag'>Simulation</span><br/>Remember, this is not a real person — it is for practice.",
     { celebrate: true });
   const colors = ["#f6b73c","#3ecf9a","#2dd4bf","#ff7a59","#c4b5fd"];
   const zone = $("#confetti-zone");
@@ -1017,7 +1016,7 @@ function foundPhase(nextNo){
 function searchingPhase(){
   const mood = DATA.MOODS.find((m) => m.id === S.mood);
   setMatchPhase("Finding the next stranger…",
-    "Looking for a new simulated partner in \u201c" + esc(mood.label) + "\u201d mood" +
+    "Looking for a new demo partner in \u201c" + esc(mood.label) + "\u201d mood" +
     (currentIntent() ? " · " + esc(currentIntent().label) : "") +
     (S.autoConnect ? " — auto-connect is on, you do not need to tap anything." : ".") +
     "<br/>In the real version, you will match with a real person in the same mood.",
@@ -1027,7 +1026,7 @@ function searchingPhase(){
     if (!S.autoConnect && !S.explicitNext){
       S.awaitingManual = true;
       setMatchPhase("Auto-connect is off",
-        "Tap the button below to connect with the next simulated stranger.",
+        "Tap the button below to connect with the next demo stranger.",
         { actions: true, manual: true });
       return;
     }
@@ -1047,19 +1046,19 @@ function disconnectFlow(reason, detail){
   let title, sub;
   if (reason === "left"){
     title = "The stranger has left";
-    sub = "Stranger " + bn(leftNo) + " <span class='sim-tag'>Simulation</span> has left the chat. This happens in real chat too — do not feel bad!" + gameNote;
+    sub = "Demo partner " + bn(leftNo) + " <span class='demo-tag'>Simulation</span> has left the chat. This happens in real adda too — do not feel bad!" + gameNote;
   } else if (reason === "kindbye"){
     title = "A kind goodbye";
-    sub = "You thanked simulated partner " + bn(leftNo) + " <span class='sim-tag'>Simulation</span> before leaving. Leaving kindly is always allowed here — and so is leaving instantly." + gameNote;
+    sub = "You thanked demo partner " + bn(leftNo) + " <span class='demo-tag'>Simulation</span> before leaving. Leaving kindly is always allowed here — and so is leaving instantly." + gameNote;
   } else if (reason === "next"){
     title = "Moving to the next stranger";
-    sub = "Leaving simulated partner " + bn(leftNo) + " <span class='sim-tag'>Simulation</span> and moving to a new stranger." + gameNote;
+    sub = "Leaving demo partner " + bn(leftNo) + " <span class='demo-tag'>Simulation</span> and moving to a new stranger." + gameNote;
   } else if (reason === "report"){
     title = "Reported";
-    sub = "Stranger " + bn(leftNo) + " was reported for \u201c" + esc(detail || "") + "\u201d and the chat was ended. In the real version, reports are reviewed, action is taken, and the partner's trust score drops." + gameNote;
+    sub = "Demo partner " + bn(leftNo) + " was reported for \u201c" + esc(detail || "") + "\u201d and the chat was ended. In the real version, reports are reviewed, action is taken, and the partner's trust score drops." + gameNote;
   } else {
     title = "Blocked";
-    sub = "Stranger " + bn(leftNo) + " was blocked and the chat was ended. Leaving the moment you feel uncomfortable is always the best decision — no explanation needed." + gameNote;
+    sub = "Demo partner " + bn(leftNo) + " was blocked and the chat was ended. Leaving the moment you feel uncomfortable is always the best decision — no explanation needed." + gameNote;
   }
   setMatchPhase(title, sub, { left: true, actions: false });
   later(() => {
@@ -1109,7 +1108,7 @@ function startMatching(mood){
   S.usedCards = new Set();
   show("screen-matching");
   setMatchPhase("Finding a partner…",
-    "Looking for a simulated partner in \u201c" + esc(mood.label) + "\u201d mood" +
+    "Looking for a demo partner in \u201c" + esc(mood.label) + "\u201d mood" +
     (currentIntent() ? " · " + esc(currentIntent().label) : "") +
     ". In the real version, you will match with a real person in the same mood.",
     { actions: false });
@@ -1137,7 +1136,7 @@ function snippet(t, n){
   const max = n || 90;
   return clean.length > max ? clean.slice(0, max - 1) + "…" : clean;
 }
-function whoLabel(who){ return who === "me" ? "You" : "Stranger " + bn(S.partnerNo); }
+function whoLabel(who){ return who === "me" ? "You" : "Demo Partner " + bn(S.partnerNo); }
 function renderBadge(msg, pop){
   const old = msg.bubble.querySelector(".reaction-badge");
   if (old) old.remove();
@@ -1167,7 +1166,7 @@ function setReaction(msg, emoji, by){
   if (by === "me" && msg[key]) maybePartnerReactBack(msg);
 }
 function maybePartnerReactBack(msg){
-  /* simulated partner sometimes reacts back to a message you reacted to */
+  /* demo partner sometimes reacts back to a message you reacted to */
   if (msg.who !== "partner" || Math.random() >= 0.45) return;
   const session = chatSession;
   later(() => {
@@ -1359,7 +1358,7 @@ function showTyping(){
   hideTyping();
   const row = document.createElement("div");
   row.className = "msg-row"; row.id = "typing-row";
-  row.innerHTML = '<div class="bubble partner typing" aria-label="Simulated partner is typing"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>';
+  row.innerHTML = '<div class="bubble partner typing" aria-label="Demo partner is typing"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>';
   $("#messages-inner").appendChild(row); typingEl = row; scrollMsgs();
 }
 function hideTyping(){ if (typingEl){ typingEl.remove(); typingEl = null; } }
@@ -1399,7 +1398,7 @@ function enterChat(){
   input.value = ""; input.style.height = "auto";
   input.placeholder = "Type a message…";
   const mood = DATA.MOODS.find((m) => m.id === S.mood);
-  $("#partner-name").textContent = "Stranger " + bn(S.partnerNo);
+  $("#partner-name").textContent = "Demo Partner " + bn(S.partnerNo);
   const av = $("#partner-avatar");
   av.textContent = persona.mark;
   av.style.background = persona.bg;
@@ -1409,9 +1408,9 @@ function enterChat(){
   show("screen-chat");
   showWhisper();
   if (S.partnerNo > 1){
-    sysMsg("New stranger — <strong>Stranger " + bn(S.partnerNo) + "</strong> (" + esc(persona.trait) + "), a simulation. The previous chat is gone.");
+    sysMsg("New stranger — <strong>Demo Partner " + bn(S.partnerNo) + "</strong> (" + esc(persona.trait) + "), a simulation. The previous chat is gone.");
   }
-  const openers = DATA.SIM_OPENERS[S.mood] || DATA.SIM_OPENERS.chat;
+  const openers = DATA.DEMO_OPENERS[S.mood] || DATA.DEMO_OPENERS.adda;
   const hello = (S.mood === "english" ? persona.helloEn : persona.hello).replace("{n}", bn(S.partnerNo));
   partnerSay(hello, 500);
   const intent = currentIntent();
@@ -1431,28 +1430,28 @@ $("#whisper-x").addEventListener("click", fadeWhisper);
 
 /* ---------- partner brain ---------- */
 const EXTRA_REPLIES = {
-  sad: ["Keep talking, there is no rush. What feels heaviest today?","Sometimes just being heard makes the heart lighter. I am listening — as a simulation, but with full attention.","Be a little gentle with yourself today. Do one small good thing just for you?","This feeling will not last forever. You have crossed hard times before, haven't you?"],
-  chat: ["Alright, a question — if money were no obstacle, what would you do for the next five years?","The chat is warming up! Want to do something together? In the ⋯ menu above there is Story Chain — let's write a story together!","You sound like a thoughtful person. Do you read books?","Hmm, interesting point. As a simulation I have no story of my own, but I love hearing yours."],
+  sad: ["Keep talking, there is no rush. What feels heaviest today?","Sometimes just being heard makes the heart lighter. I am listening — as a demo, but with full attention.","Be a little gentle with yourself today. Do one small good thing just for you?","This feeling will not last forever. You have crossed hard times before, haven't you?"],
+  adda: ["Alright, a question — if money were no obstacle, what would you do for the next five years?","The adda is warming up! Want to do something together? In the ⋯ menu above there is Story Chain — let's write a story together!","You sound like a thoughtful person. Do you read books?","Hmm, interesting point. As a demo I have no story of my own, but I love hearing yours."],
   english: ["Good try! Let me ask you one more: what do you do every morning?","Nice! Now make one sentence with 'because'. Example: I learn English because I want a good job.","You are improving. Tell me about your hometown in two sentences.","Great! Remember, small sentences are perfect. What food do you like most?"],
   probashi: ["When home comes up, mother's cooking comes to mind, doesn't it?","The hardest part of expat life is loneliness. Do you have friends over there?","When did you last go home? Any plan to go again?","Hard work never goes to waste, bhai. But do take care of yourself too."],
-  culture: ["Nineties songs still change my mood completely. Who is your favourite artist?","Do you watch films? Which one did you see recently?","Recommend me a song to hear tonight — in imagination, as a simulation!","Books, music, film — which one can you not live without?"],
+  culture: ["Nineties songs still change my mood completely. Who is your favourite artist?","Do you watch films? Which one did you see recently?","Recommend me a song to hear tonight — in imagination, as a demo!","Books, music, film — which one can you not live without?"],
 };
 function partnerReply(userText){
   const t = userText.toLowerCase();
   const has = (...ws) => ws.some((w) => t.includes(w));
   if (has("আসসালামু","সালাম","assalamu","salam")) return "Wa alaikumus salam! How are you today?";
-  if (has("কেমন আছ","কেমন আছেন","how are you","kemon acho")) return "Alhamdulillah, as a simulation I am doing just fine! How are you?";
-  if (has("নাম কী","নাম কি","তোমার নাম","আপনার নাম","your name")) return "I have no real name — I am Stranger " + bn(S.partnerNo) + " (" + currentPersona().trait + "), a simulation. In the real version you will not know your partner's name either; that is the fun of Strangerly!";
-  if (has("আসল মানুষ","সত্যি মানুষ","রোবট","বট","real person","are you real","robot")) return "No, I am not a real person — to be clear, I am a simulation. When the real version launches, you will chat with real people.";
+  if (has("কেমন আছ","কেমন আছেন","how are you","kemon acho")) return "Alhamdulillah, as a demo I am doing just fine! How are you?";
+  if (has("নাম কী","নাম কি","তোমার নাম","আপনার নাম","your name")) return "I have no real name — I am demo partner " + bn(S.partnerNo) + " (" + currentPersona().trait + "), a simulation. In the real version you will not know your partner's name either; that is the fun of Strangerly BD!";
+  if (has("আসল মানুষ","সত্যি মানুষ","রোবট","বট","real person","are you real","robot")) return "No, I am not a real person — to be clear, I am a demo simulation. When the real version launches, you will chat with real people.";
   /* reciprocity: when the visitor asks back, the partner shares a little too */
-  if (has("how was your day, really")) return "Honestly? Quiet, in my simulated way — but being asked makes it warmer. Thank you for asking back. How was yours, really?";
-  if (has("what made you smile today")) return "This chat, honestly. A stranger choosing to talk kindly is a small good thing. What made you smile today?";
+  if (has("how was your day, really")) return "Honestly? Quiet, in my demo way — but being asked makes it warmer. Thank you for asking back. How was yours, really?";
+  if (has("what made you smile today")) return "This adda, honestly. A stranger choosing to talk kindly is a small good thing. What made you smile today?";
   if (has("what is on your mind tonight")) return "That everyone here is carrying something unseen, and a few kind words can lighten it. That is on my mind. What is on yours?";
   /* the partner models the norm: it never trades in identity */
   if (has("male or female","boy or girl","are you a boy","are you a girl","your gender","facebook","instagram","where do you live","your location","send your photo","your photo"))
     return "Let's keep it nameless here — no names, no gender, no Facebook, no location. That safety is exactly what lets strangers talk freely. Tell me instead: how is your heart today?";
-  if (has("ধন্যবাদ","thank","dhonnobad")) return "Thank you too! This chat is going nicely.";
-  if (has("হাহা","হি হি","lol","haha","😂")) return "Haha! Laughter makes an chat worthwhile. Tell me something else funny.";
+  if (has("ধন্যবাদ","thank","dhonnobad")) return "Thank you too! This adda is going nicely.";
+  if (has("হাহা","হি হি","lol","haha","😂")) return "Haha! Laughter makes an adda worthwhile. Tell me something else funny.";
   if (has("গেম","খেল","game","play")) return "If you want to do something together, open the ⋯ menu above — there is Story Chain, How Much Do We Match?, and Brain Battle.";
   if (has("বিদায়","যাই","আল্লাহ হাফেজ","bye","allah hafez")) return "Allah Hafez! Tap \u201cNext\u201d above for a new stranger, or finish from the ⋯ menu and leave your feedback.";
   /* chosen intent shapes the reply style before generic topic replies */
@@ -1463,15 +1462,15 @@ function partnerReply(userText){
     return reply;
   }
   if (has("খাবার","খেয়েছ","রান্না","বিরিয়ানি","খিচুড়ি","food","biryani","khichuri","cook")) return "Food talk makes me hungry! What is your favourite dish?";
-  if (has("গান","সিনেমা","মুভি","song","music","movie","film")) return "Music and film are my favourite topics — even as a simulation! Which one touched your heart recently?";
+  if (has("গান","সিনেমা","মুভি","song","music","movie","film")) return "Music and film are my favourite topics — even as a demo! Which one touched your heart recently?";
   if (has("কাজ","চাকরি","ব্যবসা","job","work","business")) return "I enjoy talking about work. What is the best part of your work?";
   if (has("ভালো লাগ","সুন্দর","দারুণ","মজা","nice","great","beautiful","fun")) return "Glad to hear it! Write exactly that on the feedback screen at the end and send it to a friend.";
   if (t.trim().endsWith("?") || t.includes("?") || has("কেন","কীভাবে","কিভাবে","why","how")) return rand([
-    "Good question! As a simulation my answers are limited, but I want to hear your view first.",
+    "Good question! As a demo my answers are limited, but I want to hear your view first.",
     "Hmm, a question worth thinking about. What do you think the answer is?",
     "Today's topic is just as thought-provoking. Tell me your thoughts."]);
   const persona = currentPersona();
-  const pool = (DATA.SIM_REPLIES[S.mood] || []).concat(EXTRA_REPLIES[S.mood] || [])
+  const pool = (DATA.DEMO_REPLIES[S.mood] || []).concat(EXTRA_REPLIES[S.mood] || [])
     .concat(S.mood === "english" ? persona.flavorEn : persona.flavor);
   const reply = pool[S.replyIdx % pool.length];
   S.replyIdx++;
@@ -1538,7 +1537,7 @@ function doSend(text, maskedNote){
         $("#reciprocity").classList.remove("hidden");
     }, 3400);
   }
-  /* simulated partner occasionally reacts to your message, Messenger-style */
+  /* demo partner occasionally reacts to your message, Messenger-style */
   const session = chatSession;
   const reactChance = S.msgCount === 1 ? 0.85 : 0.32;
   if (Math.random() < reactChance){
@@ -1553,12 +1552,12 @@ function doSend(text, maskedNote){
   if (maskedNote){
     partnerSay("I see the Safety Shield at work! Your personal information was masked — it will be just like this in the real chat, so nobody falls into danger.", 700);
   } else {
-    /* simulated partner sometimes quote-replies to your message so the feature shows */
+    /* demo partner sometimes quote-replies to your message so the feature shows */
     const quoteChance = quote ? 0.5 : S.msgCount === 2 ? 0.8 : S.msgCount > 2 ? 0.22 : 0;
     const quoteBack = Math.random() < quoteChance ? { quote: { who: "me", text } } : null;
     partnerSay(partnerReply(text), undefined, quoteBack);
   }
-  /* simulated partner may leave after some exchanges, like a real stranger */
+  /* demo partner may leave after some exchanges, like a real stranger */
   if (!S.leaveScheduled && S.msgCount >= S.leaveAfter){
     S.leaveScheduled = true;
     const sayBye = Math.random() < 0.55;
@@ -1650,7 +1649,7 @@ function openSafety(){
     '<span style="flex:1">' + esc(e.label) + '<br/><span class="num">' + esc(e.display) + "</span></span>" +
     '<span class="small dim">Call</span></a>').join("");
   openSheet("Safety tips",
-    '<p class="dim" style="margin:0 0 6px;line-height:1.6">Follow these rules when chatting with a stranger. In this copy the partner is a simulation, but the habit is real.</p>' +
+    '<p class="dim" style="margin:0 0 6px;line-height:1.6">Follow these rules when chatting with a stranger. In the demo the partner is a simulation, but the habit is real.</p>' +
     tips + "<h4 style='margin:18px 0 2px'>Emergency help</h4>" + emg);
 }
 
@@ -1659,7 +1658,7 @@ function openReport(){
   const reasons = DATA.REPORT_REASONS.map((r, i) =>
     '<button class="list-btn report-reason" data-i="' + i + '" aria-pressed="false">' + esc(r) + "</button>").join("");
   const body = openSheet("Report / Block",
-    '<p class="dim" style="margin:0;line-height:1.6">In this copy, reporting ends this chat and brings the next stranger — in the real version, a report lowers the partner\'s trust score, and repeated reports lead to a ban. Choose a reason:</p>' +
+    '<p class="dim" style="margin:0;line-height:1.6">In the demo, reporting ends this chat and brings the next stranger — in the real version, a report lowers the partner\'s trust score, and repeated reports lead to a ban. Choose a reason:</p>' +
     '<div class="row-btns">' + reasons + "</div>" +
     '<div class="row-btns"><button class="btn-primary" id="report-submit" disabled>Report and end chat</button>' +
     '<button class="btn-ghost" id="block-btn" style="padding:14px;color:var(--danger)">Just block</button></div>');
@@ -1688,9 +1687,9 @@ function renderReveal(){
     const state = S.reveal[i];
     let inner = "";
     if (state && state.done){
-      inner = '<p style="margin:8px 0 0;line-height:1.6">Simulated partner: <strong style="color:var(--mint)">' + esc(currentPersona().hints[i]) + "</strong><br/>You: <strong>" + esc(state.mine) + "</strong></p>";
+      inner = '<p style="margin:8px 0 0;line-height:1.6">Demo partner: <strong style="color:var(--mint)">' + esc(currentPersona().hints[i]) + "</strong><br/>You: <strong>" + esc(state.mine) + "</strong></p>";
     } else if (state && state.asking){
-      inner = '<p class="dim" style="margin:8px 0 0">Waiting for the simulated partner to agree…</p>';
+      inner = '<p class="dim" style="margin:8px 0 0">Waiting for the demo partner to agree…</p>';
     } else if (state && state.consented){
       inner = '<p class="dim" style="margin:8px 0 0;line-height:1.6">Your partner agreed! Now choose yours (nothing to type, and nothing is uploaded):</p>' +
         '<div class="chip-row">' + REVEAL_CHOICES[i].map((c) =>
@@ -1722,14 +1721,14 @@ function renderReveal(){
     S.reveal[i] = { done: true, mine: b.dataset.val };
     bumpMeter(5);
     renderReveal();
-    sysMsg("Identity step opened: <strong>" + esc(DATA.REVEAL_LEVELS[i]) + "</strong> — simulated partner: " + esc(currentPersona().hints[i]));
+    sysMsg("Identity step opened: <strong>" + esc(DATA.REVEAL_LEVELS[i]) + "</strong> — demo partner: " + esc(currentPersona().hints[i]));
   }));
 }
 
 /* end chat */
 function openEndConfirm(){
   const body = openSheet("Leave this chat?",
-    '<p class="dim" style="margin:0;line-height:1.65">Everything in this chat will be wiped — in this copy nothing is uploaded — only chats you saved yourself stay on this phone. You can move to the next stranger, or finish completely and give feedback.</p>' +
+    '<p class="dim" style="margin:0;line-height:1.65">Everything in this chat will be wiped — in the demo nothing is uploaded — only chats you saved yourself stay on this phone. You can move to the next stranger, or finish completely and give feedback.</p>' +
     '<div class="row-btns"><button class="btn-primary" id="end-next">Go to the next stranger</button>' +
     '<button class="btn-ghost" id="end-yes" style="padding:14px">End chat and give feedback</button>' +
     '<button class="btn-ghost" id="end-no" style="padding:14px">Keep chatting</button></div>');
@@ -1741,9 +1740,9 @@ function renderEndShare(){
   const box = $("#end-share");
   const share = S.lastShare || {
     kicker: "Invite a friend",
-    title: "Strangerly",
-    body: "Chat with a stranger with no name or identity, write a story together, and join 9 PM Strangerly. In this copy the partner is simulated; real matching is coming.",
-    copy: "Try Strangerly! Chat with a stranger with no name or identity, write a Story Chain together, and join every night at 9 PM Bangladesh time. In this copy the partner is simulated; real matching is coming. Made by Abdul Ahad.",
+    title: "Strangerly BD — Demo",
+    body: "Adda with a stranger with no name or identity, writing a story together, and the 9 PM Bangladesh Adda. Try the demo — the partner is a simulation for now; the real version is coming.",
+    copy: "Try the Strangerly BD demo! Adda with a stranger with no name or identity, Story Chain written together, and an adda session every night at 9 PM Bangladesh time. It is a demo for now (the partner is a simulation); the real one is coming.",
   };
   box.innerHTML = shareCardHtml(share) +
     '<div class="row-btns"><button class="btn-primary" id="end-share-copy">Copy this card and send it to a friend</button></div>';
@@ -1753,16 +1752,16 @@ function endChat(kind, reason){
   S.ended = true; S.connecting = false; S.awaitingManual = false;
   clearTimers(); hideTyping(); closeSheet(); closeMsgMenu(); clearReply(); chatSession++;
   $("#end-stats").textContent = bn(S.totalMsgs + S.totalPartnerMsgs) + " messages · " +
-    bn(Math.max(1, S.partnerNo)) + " simulated strangers · did something together " + bn(S.gamesPlayed) + " times";
+    bn(Math.max(1, S.partnerNo)) + " demo strangers · did something together " + bn(S.gamesPlayed) + " times";
   if (kind === "report"){
     $("#end-title").textContent = "Reported";
-    $("#end-sub").textContent = "The chat was ended for \u201c" + reason + "\u201d. In the real version, reports are reviewed and action is taken. Thank you for keeping yourself safe.";
+    $("#end-sub").textContent = "The demo chat was ended for \u201c" + reason + "\u201d. In the real version, reports are reviewed and action is taken. Thank you for keeping yourself safe.";
   } else if (kind === "block"){
     $("#end-title").textContent = "Blocked";
-    $("#end-sub").textContent = "The simulated partner was blocked and the chat was ended. Leaving the moment you feel uncomfortable is always the best decision — no explanation needed.";
+    $("#end-sub").textContent = "The demo partner was blocked and the chat was ended. Leaving the moment you feel uncomfortable is always the best decision — no explanation needed.";
   } else {
     $("#end-title").textContent = "Chat ended!";
-    $("#end-sub").textContent = "Remember, the partners were simulations — in the real version you will have this same chat with real people, and when one leaves, the next will arrive automatically.";
+    $("#end-sub").textContent = "Remember, the partners were simulations — in the real version you will have this same adda with real people, and when one leaves, the next will arrive automatically.";
   }
   renderEndShare();
   show("screen-end");
@@ -1770,7 +1769,7 @@ function endChat(kind, reason){
 /* ---------- games ---------- */
 function scoreBar(me, partner, meLabel, partnerLabel){
   return '<div class="scorebar"><div class="scorebox"><div class="who">' + (meLabel || "You") + '</div><div class="pts">' + bn(me) + '</div></div>' +
-    '<div class="scorebox"><div class="who">' + (partnerLabel || "Simulated partner") + '</div><div class="pts">' + bn(partner) + "</div></div></div>";
+    '<div class="scorebox"><div class="who">' + (partnerLabel || "Demo partner") + '</div><div class="pts">' + bn(partner) + "</div></div></div>";
 }
 function gameDone(sysText, partnerText){
   S.gamesPlayed++; bumpMeter(8);
@@ -1794,7 +1793,7 @@ function shareCardHtml(share){
   return '<div class="share-card"><div class="sc-kicker">' + esc(share.kicker) + "</div>" +
     '<div class="sc-title">' + esc(share.title) + "</div>" +
     '<div class="sc-body">' + esc(share.body) + "</div>" +
-    '<div class="sc-foot">Strangerly · Made by Abdul Ahad — in this copy the partner was simulated, not a real person</div></div>';
+    '<div class="sc-foot">Strangerly BD · Demo — the partner was a simulation, not a real person</div></div>';
 }
 
 /* ----- Do something together: three signature experiences ----- */
@@ -1809,7 +1808,7 @@ function renderGameMenu(){
     (g.tag ? '<span class="tag">' + esc(g.tag) + "</span>" : "") +
     "<h4>" + esc(g.label) + "</h4><p>" + esc(g.tagline) + "</p></button>").join("");
   const body = openSheet("Do something together",
-    '<p class="dim" style="margin:0;line-height:1.6">Pick one — the simulated partner will agree at once. In the real version, your partner\'s consent will be needed.</p>' +
+    '<p class="dim" style="margin:0;line-height:1.6">Pick one — the demo partner will agree at once. In the real version, your partner\'s consent will be needed.</p>' +
     '<div class="exp-list">' + cards + "</div>");
   body.querySelectorAll("[data-exp]").forEach((b) => b.addEventListener("click", () => {
     inviteGame(b.dataset.exp);
@@ -1819,7 +1818,7 @@ function inviteGame(id){
   const meta = EXPERIENCES.find((g) => g.id === id);
   openSheet(meta.label,
     '<div style="text-align:center;padding:26px 0"><div class="typing" style="display:inline-flex"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>' +
-    '<p class="dim" style="line-height:1.6">An invitation for \u201c' + esc(meta.label) + '\u201d was sent to the simulated partner…</p></div>');
+    '<p class="dim" style="line-height:1.6">An invitation for \u201c' + esc(meta.label) + '\u201d was sent to the demo partner…</p></div>');
   later(() => {
     if (!$("#sheet-back")) return;
     meta.start();
@@ -1874,7 +1873,7 @@ const STORIES = [
 function startStoryChain(){
   const story = rand(STORIES);
   const st = { story, lines: [{ who:"partner", text:story.opening }], partnerTurn:0, waiting:false, over:false };
-  storyRender(st, "The simulated partner started the story. Now your line — move the story forward in one sentence.");
+  storyRender(st, "The demo partner started the story. Now your line — move the story forward in one sentence.");
 }
 function storyRender(st, note){
   const total = 8;
@@ -1887,7 +1886,7 @@ function storyRender(st, note){
     (st.over ? '<div id="story-end"></div>' :
       '<p class="dim" style="margin:0;line-height:1.6">' + esc(note || "") + "</p>" +
       (st.waiting
-        ? '<div style="text-align:center;padding:14px 0"><div class="typing" style="display:inline-flex"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div><p class="small dim">The simulated partner is thinking of the next line…</p></div>'
+        ? '<div style="text-align:center;padding:14px 0"><div class="typing" style="display:inline-flex"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div><p class="small dim">The demo partner is thinking of the next line…</p></div>'
         : '<form class="inline-form" id="story-form"><input id="story-input" autocomplete="off" maxlength="220" placeholder="Your one line…" aria-label="Next line of the story" />' +
           '<button type="submit">Add it</button></form>' +
           '<p class="small" id="story-note" style="color:var(--coral);min-height:1.3em;margin:8px 0 0"></p>')));
@@ -1926,7 +1925,7 @@ function storyFinish(st){
     kicker: "Story Chain · A story by two strangers",
     title: "“" + st.story.title + "”",
     body: full,
-    copy: "“" + st.story.title + "”\n" + full + "\n— A story written by two strangers on Strangerly (in this copy the partner was simulated)",
+    copy: "“" + st.story.title + "”\n" + full + "\n— A story written by two strangers on Strangerly BD (demo; the partner was a simulation)",
   };
   S.lastShare = share;
   storyRender(st, "");
@@ -1962,7 +1961,7 @@ function quizRound(st){
     scoreBar(st.me, st.partner) +
     '<div class="small" style="color:var(--accent);font-weight:700">' + esc(catLabel) + " · " + esc(diffLabel) + "</div>" +
     '<div class="timerbar"><div class="timer-fill" id="quiz-timer" style="width:100%"></div></div>' +
-    '<div class="small dim" style="display:flex;justify-content:space-between"><span id="quiz-secs">20 seconds</span><span id="quiz-partner-state">Simulated partner is thinking…</span></div>' +
+    '<div class="small dim" style="display:flex;justify-content:space-between"><span id="quiz-secs">20 seconds</span><span id="quiz-partner-state">Demo partner is thinking…</span></div>' +
     '<div class="q-text">' + esc(q.question) + "</div>" +
     '<div class="opt-grid" id="quiz-opts">' + order.map((oi, di) =>
       '<button class="opt quiz-opt" data-di="' + di + '">' + esc(q.options[oi]) + "</button>").join("") + "</div>" +
@@ -1978,7 +1977,7 @@ function quizRound(st){
     else { const wrong = [0,1,2,3].filter((x) => x !== correctDi); pPick = rand(wrong); }
     pAt = Date.now();
     const ps = body.querySelector("#quiz-partner-state");
-    if (ps) ps.textContent = "Simulated partner has answered";
+    if (ps) ps.textContent = "Demo partner has answered";
     maybeReveal();
   }, pDelay);
   window.__gameTimer = setInterval(() => {
@@ -2024,8 +2023,8 @@ function quizRound(st){
     const verdict = myPick === null ? "Time up! No answer given."
       : myPick === correctDi ? "Correct! +" + bn(myPts) + " points" + (st.myStreak >= 2 ? " (" + bn(st.myStreak) + " correct in a row, bonus included)" : "")
       : "Wrong. The correct answer is shown in green.";
-    const pVerdict = pPick === null ? "The simulated partner could not answer in time."
-      : pPick === correctDi ? "The simulated partner was also correct (+" + bn(pPts) + ")." : "The simulated partner got it wrong.";
+    const pVerdict = pPick === null ? "The demo partner could not answer in time."
+      : pPick === correctDi ? "The demo partner was also correct (+" + bn(pPts) + ")." : "The demo partner got it wrong.";
     body.querySelector("#quiz-reveal").innerHTML =
       '<div class="explain"><strong>' + esc(verdict) + "</strong> " + esc(pVerdict) +
       "<br/><span class='dim'>" + esc(q.explanation) + "</span></div>" +
@@ -2038,14 +2037,14 @@ function quizRound(st){
 }
 function quizFinish(st){
   const won = st.me > st.partner, draw = st.me === st.partner;
-  const verdict = draw ? "It is a draw!" : won ? "You won!" : "The simulated partner won";
+  const verdict = draw ? "It is a draw!" : won ? "You won!" : "The demo partner won";
   const share = {
     kicker: "Brain Battle · Quick 5",
     title: verdict,
-    body: "Me: " + bn(st.me) + " points (correct " + bn(st.myCorrect) + "/" + bn(st.qs.length) + ") · Simulated partner: " +
+    body: "Me: " + bn(st.me) + " points (correct " + bn(st.myCorrect) + "/" + bn(st.qs.length) + ") · Demo partner: " +
       bn(st.partner) + " points (correct " + bn(st.pCorrect) + "/" + bn(st.qs.length) + ")",
     copy: "Brain Battle: " + verdict + " I scored " + bn(st.me) + " points (correct " + bn(st.myCorrect) + "/" + bn(st.qs.length) +
-      "), simulated partner " + bn(st.partner) + " points. Played on Strangerly — see how many you get!",
+      "), demo partner " + bn(st.partner) + " points. Played on the Strangerly BD demo — see how many you get!",
   };
   S.lastShare = share;
   const body = openSheet("Brain Battle · Result",
@@ -2056,7 +2055,7 @@ function quizFinish(st){
   body.querySelector("#quiz-copy").addEventListener("click", () => copyText(share.copy, "Result card copied"));
   body.querySelector("#quiz-again").addEventListener("click", () => inviteGame("quiz"));
   body.querySelector("#quiz-close").addEventListener("click", closeSheet);
-  gameDone("Brain Battle finished — you <strong>" + bn(st.me) + "</strong> : simulated partner <strong>" + bn(st.partner) + "</strong>",
+  gameDone("Brain Battle finished — you <strong>" + bn(st.me) + "</strong> : demo partner <strong>" + bn(st.partner) + "</strong>",
     won ? "I lost the Brain Battle! Your knowledge is truly good. Send the card to a friend and challenge them!"
         : draw ? "A draw! We are equally sharp. Shall we play once more to settle it?"
         : "I won this time, but it was a great fight! Another round?");
@@ -2071,13 +2070,13 @@ function startThisOrThat(){
 function totRound(st){
   if (st.round >= st.pairs.length){
     const pct = Math.round(st.matches / st.pairs.length * 100);
-    const line = pct >= 80 ? "A real meeting of minds!" : pct >= 40 ? "Some matches, some differences — perfect for a chat." : "Completely different tastes, yet the chat can still sparkle!";
+    const line = pct >= 80 ? "A real meeting of minds!" : pct >= 40 ? "Some matches, some differences — perfect for adda." : "Completely different tastes, yet the adda can still sparkle!";
     const detail = st.choices.map((c) => (c.mine === c.theirs ? "✓ " : "· ") + "Me: " + c.pair[c.mine] + " / Partner: " + c.pair[c.theirs]).join("\n");
     const share = {
       kicker: "How Much Do We Match? · Two strangers' tastes",
       title: "Our match: " + bn(pct) + "%",
       body: detail + "\n" + line,
-      copy: "Two strangers' tastes matched " + bn(pct) + "%!\n" + detail + "\n— Played on Strangerly (in this copy the partner was simulated). See how much you match!",
+      copy: "Two strangers' tastes matched " + bn(pct) + "%!\n" + detail + "\n— Played on the Strangerly BD demo (the partner was a simulation). See how much you match!",
     };
     S.lastShare = share;
     const body = openSheet("How Much Do We Match? · Result",
@@ -2089,12 +2088,12 @@ function totRound(st){
     body.querySelector("#tot-again").addEventListener("click", () => inviteGame("mil"));
     body.querySelector("#tot-close").addEventListener("click", closeSheet);
     gameDone("How Much Do We Match? finished — tastes matched <strong>" + bn(pct) + "%</strong>",
-      "Our tastes matched " + bn(pct) + "%! " + (pct >= 60 ? "Our tastes are quite alike, it seems." : "Different tastes mean fresh new topics for chat."));
+      "Our tastes matched " + bn(pct) + "%! " + (pct >= 60 ? "Our tastes are quite alike, it seems." : "Different tastes mean fresh new topics for adda."));
     return;
   }
   const pair = st.pairs[st.round];
   const body = openSheet("How Much Do We Match? · " + bn(st.round + 1) + "/" + bn(st.pairs.length),
-    '<p class="dim" style="margin:0;line-height:1.6">Pick one — the simulated partner\'s choice will be revealed at the same time. Matches so far: <strong style="color:var(--accent)">' + bn(st.matches) + "</strong></p>" +
+    '<p class="dim" style="margin:0;line-height:1.6">Pick one — the demo partner\'s choice will be revealed at the same time. Matches so far: <strong style="color:var(--accent)">' + bn(st.matches) + "</strong></p>" +
     '<div class="vs-row"><button class="vs-card" data-side="0">' + esc(pair[0]) + '</button><div class="vs-mid">or</div>' +
     '<button class="vs-card" data-side="1">' + esc(pair[1]) + "</button></div>" +
     '<p class="small dim" id="tot-status" style="text-align:center;min-height:1.3em"></p><div id="tot-next"></div>');
@@ -2112,7 +2111,7 @@ function totRound(st){
     if (matched) st.matches++;
     body.querySelector("#tot-status").innerHTML = matched
       ? '<strong style="color:var(--mint)">Matched!</strong> You both chose \u201c' + esc(pair[mine]) + '\u201d.'
-      : 'No match — you chose \u201c' + esc(pair[mine]) + '\u201d, the simulated partner chose \u201c' + esc(pair[partnerPick]) + '\u201d.';
+      : 'No match — you chose \u201c' + esc(pair[mine]) + '\u201d, the demo partner chose \u201c' + esc(pair[partnerPick]) + '\u201d.';
     body.querySelector("#tot-next").innerHTML =
       '<div class="row-btns"><button class="btn-primary" id="tot-go">' +
       (st.round + 1 >= st.pairs.length ? "See the result" : "Next one") + "</button></div>";
@@ -2142,9 +2141,9 @@ const FACES = [
 $("#btn-copy-feedback").addEventListener("click", async () => {
   const rating = S.rating ? FACES[S.rating - 1].e + " " + FACES[S.rating - 1].label + " (" + bn(S.rating) + "/5)" : "No rating given";
   const text = $("#feedback-text").value.trim();
-  const payload = "Strangerly — my feedback\nRating: " + rating +
+  const payload = "Strangerly BD (Demo) — my feedback\nRating: " + rating +
     (text ? "\nFeedback: " + text : "") +
-    "\nSimulated strangers chatted with: " + bn(Math.max(1, S.partnerNo)) + " · Fun meter: " + bn(Math.round(S.meter)) + "% · Did something together: " + bn(S.gamesPlayed) + " times";
+    "\nDemo strangers chatted with: " + bn(Math.max(1, S.partnerNo)) + " · Fun meter: " + bn(Math.round(S.meter)) + "% · Did something together: " + bn(S.gamesPlayed) + " times";
   try {
     await navigator.clipboard.writeText(payload);
     toast("Feedback copied — send it to a friend");
@@ -2169,8 +2168,8 @@ $("#btn-again").addEventListener("click", () => {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape"){ closeSheet(); closeMsgMenu(); } });
 
 /* =====================================================================
-   Safety, privacy & matching upgrade (Strangerly's own wording).
-   Simulation honesty: partners are simulated. Saved chats, friends, the
+   Safety, privacy & matching upgrade (Strangerly BD's own wording).
+   Demo honesty: partners are simulated. Saved chats, friends, the
    protect-my-details list and settings live only in this browser's
    localStorage on this device — nothing is uploaded anywhere.
    ===================================================================== */
@@ -2229,7 +2228,7 @@ const INTEREST_OPENERS = {
   const campus = $("#campus-input");
   campus.addEventListener("input", () => { S.campus = campus.value.trim(); updatePrefsSummary(); });
   $("#campus-clear").addEventListener("click", () => {
-    campus.value = ""; S.campus = ""; updatePrefsSummary(); toast("Campus cleared — it was never shown to anyone");
+    campus.value = ""; S.campus = ""; updatePrefsSummary(); toast("District cleared — it was never shown to anyone");
   });
 })();
 
@@ -2247,7 +2246,7 @@ function renderPills(){
   connEl.textContent = conn[1];
   const notes = [];
   if (S.sharedInterest) notes.push("Shared interest: " + S.sharedInterest);
-  if (S.sameCampus) notes.push("Same campus");
+  if (S.sameCampus) notes.push("Same district");
   notesEl.textContent = notes.length ? " · " + notes.join(" · ") : "";
 }
 function setConn(state){ S.connState = state; renderPills(); }
@@ -2284,7 +2283,7 @@ enterChat = function(){
   S.talkAgainConsent = false;
   S.painfulCardShown = false; S.laughNudgeShown = false; S.partnerPainfulShared = false;
   S.sharedInterest = S.interests.length ? S.interests[0] : null;
-  S.sameCampus = !!S.campus; /* note: the simulated partner matches your campus; only the words "Same campus" are ever shown */
+  S.sameCampus = !!S.campus; /* demo: the simulated partner matches your campus; only the words "Same district" are ever shown */
   setConn("connected"); /* offline state arrives via the browser offline event */
   renderPills();
   const session = chatSession;
@@ -2312,7 +2311,7 @@ function refreshTalkAgainButtons(){
   if (endBox){
     endBox.innerHTML = talkAgainEligible()
       ? '<div class="row-btns" style="margin-top:14px"><button class="btn-primary" id="end-talk-again-btn">Talk again with the same stranger</button>' +
-        '<p class="small dim" style="text-align:center;margin:0">Only if they agree too — in this copy the simulated partner answers for themselves.</p></div>'
+        '<p class="small dim" style="text-align:center;margin:0">Only if they agree too — in this demo the simulated partner answers for themselves.</p></div>'
       : "";
     const b = endBox.querySelector("#end-talk-again-btn");
     if (b) b.addEventListener("click", () => requestTalkAgain(S.lastPartner));
@@ -2324,7 +2323,7 @@ function requestTalkAgain(snap){
     return;
   }
   const body = openSheet("Talk again?",
-    '<p class="dim" style="margin:0;line-height:1.65">We will ask Stranger ' + bn(snap.partnerNo) +
+    '<p class="dim" style="margin:0;line-height:1.65">We will ask demo partner ' + bn(snap.partnerNo) +
     " (" + esc(snap.trait) + ", a simulation) if they want to talk again. The chat only comes back if <strong>both</strong> of you say yes. " +
     "If they say no, that is final and no hard feelings.</p>" +
     '<div style="text-align:center;padding:18px 0"><div class="typing" style="display:inline-flex"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>' +
@@ -2392,7 +2391,7 @@ endChat = function(kind, reason){
 };
 
 /* ---------- friends + backup code (local only, no account) ---------- */
-function getFriends(){ return LS.get("ochena_friends", []).map((f) => f && typeof f.label === "string" ? Object.assign({}, f, { label: f.label.replace(/^\w+ Partner(?= \d)/, "Stranger") }) : f); }
+function getFriends(){ return LS.get("ochena_friends", []); }
 function setFriends(list){ LS.set("ochena_friends", list); }
 function keepAsFriend(){
   if (!S.talkAgainConsent){
@@ -2406,7 +2405,7 @@ function keepAsFriend(){
   const friends = getFriends();
   const id = "p" + S.personaIdx + "-" + S.partnerNo;
   if (friends.some((f) => f.id === id)){ toast("Already in your friends on this phone"); openFriends(); return; }
-  friends.push({ id, label: "Stranger " + S.partnerNo + " · " + currentPersona().trait, personaIdx: S.personaIdx, added: Date.now() });
+  friends.push({ id, label: "Demo Partner " + S.partnerNo + " · " + currentPersona().trait, personaIdx: S.personaIdx, added: Date.now() });
   setFriends(friends);
   toast("Saved as a friend on this phone only");
   openFriends();
@@ -2415,11 +2414,11 @@ function backupCode(){
   const payload = JSON.stringify({ v: 1, friends: getFriends() });
   const b64 = btoa(unescape(encodeURIComponent(payload))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   let sum = 0; for (let i = 0; i < b64.length; i++) sum = (sum * 31 + b64.charCodeAt(i)) >>> 0;
-  return "ST1." + b64 + "." + sum.toString(36);
+  return "OA1." + b64 + "." + sum.toString(36);
 }
 function restoreBackup(code){
   const parts = String(code || "").trim().split(".");
-  if (parts.length !== 3 || (parts[0] !== "ST1" && parts[0] !== "OA1")) throw new Error("bad");
+  if (parts.length !== 3 || parts[0] !== "OA1") throw new Error("bad");
   let sum = 0; for (let i = 0; i < parts[1].length; i++) sum = (sum * 31 + parts[1].charCodeAt(i)) >>> 0;
   if (sum.toString(36) !== parts[2]) throw new Error("bad");
   const json = decodeURIComponent(escape(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/"))));
@@ -2444,7 +2443,7 @@ function openFriends(){
     '<div class="code-box" id="backup-out" style="margin-top:10px">' + esc(backupCode()) + "</div>" +
     '<div class="row-btns"><button class="btn-primary" id="backup-copy">Copy backup code</button></div>' +
     '<h4 style="margin-top:18px">Restore from a code</h4>' +
-    '<textarea class="code-box" id="backup-in" placeholder="Paste your backup code here" aria-label="Paste backup code"></textarea>' +
+    '<textarea class="code-box" id="backup-in" placeholder="Paste your OA1.… backup code here" aria-label="Paste backup code"></textarea>' +
     '<p class="small" id="backup-note" style="min-height:1.3em;margin:8px 0 0"></p>' +
     '<div class="row-btns"><button class="btn-ghost" id="backup-restore" style="padding:14px">Restore friends from code</button></div></div>');
   body.querySelectorAll(".friend-remove").forEach((b) => b.addEventListener("click", () => {
@@ -2458,7 +2457,7 @@ function openFriends(){
       note.innerHTML = '<span style="color:var(--mint);font-weight:700">Restored ' + bn(n) + " friend(s) from your code.</span>";
       later(openFriends, 900);
     } catch (e) {
-      note.innerHTML = '<span style="color:var(--danger);font-weight:700">That code does not look right — check you pasted the whole backup code and try again. Nothing was changed.</span>';
+      note.innerHTML = '<span style="color:var(--danger);font-weight:700">That code does not look right — check you pasted the whole OA1.… code and try again. Nothing was changed.</span>';
     }
   });
 }
@@ -2467,8 +2466,7 @@ function openFriends(){
 const SAVE_TTL = 24 * 60 * 60 * 1000;
 function getSaved(){
   const now = Date.now();
-  const list = LS.get("ochena_saved_chats", []).filter((c) => c && c.expires > now)
-    .map((c) => Object.assign({}, c, { partner: String(c.partner || "").replace(/^\w+ Partner(?= \d)/, "Stranger") }));
+  const list = LS.get("ochena_saved_chats", []).filter((c) => c && c.expires > now);
   LS.set("ochena_saved_chats", list); /* purge expired on every read, including load */
   return list;
 }
@@ -2477,7 +2475,7 @@ function saveCurrentChat(){
   const msgs = [...msgStore.values()].sort((a, b) => a.id - b.id).map((m) => ({ who: m.who, text: m.text }));
   if (!msgs.length){ toast("Nothing to save yet — say hello first"); return; }
   const list = getSaved();
-  list.unshift({ id: Date.now(), partner: "Stranger " + S.partnerNo + " · " + currentPersona().trait,
+  list.unshift({ id: Date.now(), partner: "Demo Partner " + S.partnerNo + " · " + currentPersona().trait,
     savedAt: Date.now(), expires: Date.now() + SAVE_TTL, msgs });
   LS.set("ochena_saved_chats", list.slice(0, 5));
   toast("Saved on this phone only — it deletes itself in 24 hours");
@@ -2562,20 +2560,20 @@ function startCooldown(seconds){
 function openAppeal(){
   const body = openSheet("Appeal this cooldown",
     '<p class="dim" style="margin:0;line-height:1.65">Think we got it wrong? Tell us what happened. ' +
-    'In this copy a simulated review answers you; in a real launch a person would read appeals, and a first small slip earns a warning — not a ban.</p>' +
+    'In this demo a simulated review answers you; in a real launch a person would read appeals, and a first small slip earns a warning — not a ban.</p>' +
     '<label class="small dim" for="appeal-text" style="font-weight:600;display:block;margin-top:14px">Your side of it</label>' +
     '<textarea id="appeal-text" class="code-box" placeholder="For example: I was talking about safety, not asking for anyone\'s number…"></textarea>' +
     '<div class="row-btns"><button class="btn-primary" id="appeal-submit">Submit appeal</button></div>');
   body.querySelector("#appeal-submit").addEventListener("click", () => {
     body.innerHTML = '<div style="text-align:center;padding:22px 0"><div class="typing" style="display:inline-flex"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>' +
-      '<p class="dim">Simulated review in progress…</p></div>';
+      '<p class="dim">Demo review in progress…</p></div>';
     later(() => {
       if (!$("#sheet-back")) return;
       const lifted = S.askWarnings <= 3;
       if (lifted && S.cooldownUntil){ S.cooldownUntil = Date.now(); }
       body.innerHTML = '<p style="line-height:1.65;margin:0">' + (lifted
-        ? '✅ <strong>Appeal accepted (simulated review).</strong> Your cooldown is lifted. A first small slip should be a warning, not a punishment — just keep identity out of the chat.'
-        : '🕊️ <strong>Simulated review:</strong> the cooldown stays this time because the asking was repeated. It ends on its own shortly, and you are welcome back after it.') +
+        ? '✅ <strong>Appeal accepted (demo review).</strong> Your cooldown is lifted. A first small slip should be a warning, not a punishment — just keep identity out of the chat.'
+        : '🕊️ <strong>Demo review:</strong> the cooldown stays this time because the asking was repeated. It ends on its own shortly, and you are welcome back after it.') +
         '</p><div class="row-btns"><button class="btn-primary" id="appeal-close">Back to chat</button></div>';
       body.querySelector("#appeal-close").addEventListener("click", closeSheet);
     }, 1600);
@@ -2630,13 +2628,13 @@ function showCareCard(){
 }
 
 /* ---------- rude-message blur ---------- */
-const RUDE_SAMPLE_RE = /\b(idiot|stupid|shut up|loser|dumb)\b/i;
+const RUDE_DEMO_RE = /\b(idiot|stupid|shut up|loser|dumb)\b/i;
 const _addMsg = addMsg;
 addMsg = function(who, text, opts){
   const bubble = _addMsg(who, text, opts);
   const msg = bubble._msg;
   if (who === "partner" && (PAINFUL_RE.test(text) || PAINFUL_SOFT_RE.test(text))) msg.painful = true;
-  const rude = who === "partner" && ((opts && opts.rude) || RUDE_SAMPLE_RE.test(text) ||
+  const rude = who === "partner" && ((opts && opts.rude) || RUDE_DEMO_RE.test(text) ||
     RUDE_WORDS.some((w) => text.toLowerCase().includes(w)));
   if (rude){
     msg.rude = true;
@@ -2726,7 +2724,7 @@ function openIdentityConsent(){
   card.className = "consent-card msg-pop";
   card.innerHTML = "<h4>Share a social handle?</h4>" +
     '<p style="margin:0;color:var(--dim)">You have exchanged ' + bn(n) + " messages. If <strong>both</strong> of you agree, " +
-    "you may share a social handle in this chat. Declining is completely fine — the chat continues nameless, no penalty. Phone numbers stay blocked always.</p>" +
+    "you may share a social handle in this chat. Declining is completely fine — the adda continues nameless, no penalty. Phone numbers stay blocked always.</p>" +
     '<div class="consent-btns"><button class="btn-primary" id="consent-yes" style="width:auto">I agree</button>' +
     '<button class="btn-ghost" id="consent-no">No thanks</button></div>' +
     '<p class="small dim" id="consent-status" style="margin:10px 0 0"></p>';
@@ -2745,10 +2743,10 @@ function openIdentityConsent(){
       if (Math.random() < 0.55){
         S.socialUnlocked = true;
         status.innerHTML = '<span style="color:var(--mint);font-weight:700">They agreed too.</span> A social handle may now be shared — open ⋯ → “Share a social handle”. Numbers stay blocked.';
-        partnerSay("Okay — since we both agreed, here is my simulated handle: @strangerly.simulated (simulation, not a real account). Yours only if you want to.", 500);
+        partnerSay("Okay — since we both agreed, here is my demo handle: @ochena.demo.partner (simulation, not a real account). Yours only if you want to.", 500);
       } else {
-        status.textContent = "They politely declined. No penalty, no awkwardness — the chat continues nameless. 💛";
-        partnerSay("I would rather stay nameless here, if that is okay. I am enjoying this chat just as it is.", 500);
+        status.textContent = "They politely declined. No penalty, no awkwardness — the adda continues nameless. 💛";
+        partnerSay("I would rather stay nameless here, if that is okay. I am enjoying this adda just as it is.", 500);
       }
     }, 1600);
   });
@@ -2824,7 +2822,7 @@ openReport = function(){
   ];
   const body = openSheet("Report / Block",
     '<p class="dim" style="margin:0;line-height:1.65">Reporting ends this chat, and <strong>you will never be matched with this partner again</strong>. ' +
-    'In this copy nothing leaves your phone; in a real launch, reports are reviewed and repeat harm leads to bans — with appeals, so mistakes can be fixed.</p>' +
+    'In this demo nothing leaves your phone; in a real launch, reports are reviewed and repeat harm leads to bans — with appeals, so mistakes can be fixed.</p>' +
     '<div class="row-btns">' + cats.map((c, i) =>
       '<button class="list-btn report-cat" data-i="' + i + '" aria-pressed="false">' + esc(c.label) + "</button>").join("") + "</div>" +
     '<div class="row-btns"><button class="btn-primary" id="report-submit2" disabled>Report and end chat</button>' +
@@ -2841,7 +2839,7 @@ openReport = function(){
       const inner = openSheet("Danger report — what happens next",
         '<div class="warn-box"><strong>Your safety first.</strong> This chat will end now and this partner will never be matched with you again.</div>' +
         '<p class="dim" style="line-height:1.65">In a real launch, a danger alert is the one kind of chat kept so <strong>a person can review it</strong> and act — ' +
-        'normal chats are deleted when both people leave. In this copy, this report is not sent or stored anywhere; this screen only shows you the policy honestly.</p>' +
+        'normal chats are deleted when both people leave. In this demo, this report is not sent or stored anywhere; this screen only shows you the policy honestly.</p>' +
         '<p class="dim" style="line-height:1.65">If you are in immediate danger, call <a href="tel:999"><strong>999</strong></a> now.</p>' +
         '<div class="row-btns"><button class="btn-primary" id="danger-confirm">End chat and report</button>' +
         '<button class="btn-ghost" id="danger-back" style="padding:14px">Back</button></div>');
@@ -2867,8 +2865,8 @@ openSafety = function(){
         '<button type="button" class="protect-remove" data-i="' + i + '" aria-label="Remove ' + esc(item) + '">✕</button></span>').join("")
     : '<p class="small dim" style="margin:6px 0 0">Nothing protected yet.</p>';
   const body = openSheet("Safety & transparency",
-    '<p class="dim" style="margin:0;line-height:1.65">How Strangerly protects you, in plain words. In this copy partners are simulated, ' +
-    'and everything you set here stays on this phone.</p>' +
+    '<p class="dim" style="margin:0;line-height:1.65">How Strangerly BD protects you, in plain words. This is a <strong style="color:var(--accent)">demo</strong> — ' +
+    'partners are simulations, and everything you set here stays on this phone.</p>' +
 
     '<div class="safety-sec"><h4>🕊️ No account, no identity</h4>' +
     '<p style="margin:0">No sign-up, no name, no phone number, no email. You arrive as a stranger and you leave as one. ' +
@@ -2890,9 +2888,9 @@ openSafety = function(){
     "</div>" +
 
     '<div class="safety-sec"><h4>📊 Transparency</h4>' +
-    '<p style="margin:0">We will not invent numbers. After a real launch, Strangerly will publish regular totals-only reports — ' +
+    '<p style="margin:0">We will not invent numbers. After a real launch, Strangerly BD will publish regular totals-only reports — ' +
     'how many reports came in, how fast they were decided, how many appeals were accepted — never anyone\'s chats or names. ' +
-    'Until then, this copy honestly has no such totals to show.</p></div>' +
+    'Until then, this demo honestly has no such totals to show.</p></div>' +
 
     '<div class="safety-sec"><h4>⚠️ Fake apps & links</h4>' +
     '<p style="margin:0">Only trust the official link the owner shares with you. If an app or page using this name asks for money, ' +
@@ -2900,7 +2898,7 @@ openSafety = function(){
 
     '<div class="safety-sec"><h4>🛡️ Protect my details</h4>' +
     '<p style="margin:0">Add your own name, number or username here and the Safety Shield will block those exact details if they are ever typed in a chat. ' +
-    'In this copy the list is stored <strong>only on this device</strong> and works in this browser; in a real launch it would also be enforced server-side so others cannot share them either.</p>' +
+    'In this demo the list is stored <strong>only on this device</strong> and works in this browser; in a real launch it would also be enforced server-side so others cannot share them either.</p>' +
     '<div class="inline-form"><input id="protect-input" autocomplete="off" maxlength="60" placeholder="Your name / number / username" aria-label="Detail to protect" />' +
     '<button type="button" id="protect-add">Protect it</button></div>' +
     '<div id="protect-list">' + protectChips + "</div></div>" +
@@ -2938,7 +2936,7 @@ openSafety = function(){
   });
   body.querySelector("#safety-feedback-copy").addEventListener("click", () => {
     const v = body.querySelector("#safety-feedback").value.trim();
-    copyText("Strangerly — safety feedback\n" + (v || "(no text written)"), "Feedback copied — send it to a friend");
+    copyText("Strangerly BD (Demo) — safety feedback\n" + (v || "(no text written)"), "Feedback copied — send it to a friend");
   });
 };
 
@@ -2947,7 +2945,7 @@ function openChatTips(){
   openSheet("Chat tips",
     '<p class="dim" style="margin:0;line-height:1.65"><strong style="color:var(--text)">Long-press</strong> a message to react or reply · <strong style="color:var(--text)">double-tap</strong> for ❤️ · <strong style="color:var(--text)">swipe right</strong> to reply.</p>' +
     '<p class="dim" style="line-height:1.65">No names, no judgment, leave anytime. Numbers and addresses are blocked by the Safety Shield — a social handle can be shared only after 10+ exchanged messages and only if both agree, from this menu.</p>' +
-    '<p class="dim" style="line-height:1.65;margin-bottom:0">In this copy the partner is simulated, not a real person, and nothing is uploaded.</p>');
+    '<p class="dim" style="line-height:1.65;margin-bottom:0">This is a <strong style="color:var(--accent)">demo</strong> — the partner is a simulation, not a real person, and nothing is uploaded.</p>');
 }
 openMenu = function(){
   const n = exchangedCount();
@@ -2968,7 +2966,7 @@ openMenu = function(){
     '<button class="menu-item" id="menu-friends"><span>Friends & backup code<span class="sub">Keep friends across phones — no account needed</span></span></button>' +
     '<button class="menu-item" id="menu-auto"><span>Auto-connect<span class="sub">When one partner leaves, the next arrives automatically</span></span><span class="state">' + (S.autoConnect ? "On" : "Off") + "</span></button>" +
     '<button class="menu-item" id="menu-blur"><span>Always blur rude messages<span class="sub">Tap to reveal only if you want to see them</span></span><span class="state">' + (SETTINGS.blurRude ? "On" : "Off") + "</span></button>" +
-    '<button class="menu-item" id="menu-rude-preview"><span>Preview: rude-message blur<span class="sub">See how a rude sample message arrives, safely blurred</span></span></button>' +
+    '<button class="menu-item" id="menu-rude-preview"><span>Preview: rude-message blur<span class="sub">See how a rude demo message arrives, safely blurred</span></span></button>' +
     (S.cooldownUntil && Date.now() < S.cooldownUntil
       ? '<button class="menu-item" id="menu-appeal"><span>Appeal my cooldown<span class="sub">Think our check got it wrong? Tell us</span></span></button>' : "") +
     '<button class="menu-item" id="menu-tips"><span>Chat tips<span class="sub">React, reply, and keep it safe</span></span></button>' +
@@ -2989,8 +2987,8 @@ openMenu = function(){
   body.querySelector("#menu-blur").addEventListener("click", () => { SETTINGS.blurRude = !SETTINGS.blurRude; saveSettings(); openMenu(); });
   body.querySelector("#menu-rude-preview").addEventListener("click", () => {
     closeSheet();
-    partnerSay("Ugh, shut up, idiot — this is a scripted sample line so you can see the blur.", 500, { rude: true });
-    toast("That rude sample line arrived blurred — tap it only if you want to see it");
+    partnerSay("Ugh, shut up, idiot — this is a scripted demo line so you can see the blur.", 500, { rude: true });
+    toast("That rude demo line arrived blurred — tap it only if you want to see it");
   });
   const appeal = body.querySelector("#menu-appeal");
   if (appeal) appeal.addEventListener("click", openAppeal);
