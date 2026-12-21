@@ -167,6 +167,8 @@
   .chat-head,.norm-line,.whisper,.composer{flex:none}
   .msg-row{display:flex;margin:8px 0;align-items:flex-end;gap:8px}
   .msg-row.me{justify-content:flex-end}
+  .msg-status{text-align:right;font-size:.72rem;opacity:.65;margin:-3px 4px 7px;line-height:1}
+  .msg-status.seen{color:#34d399;font-weight:700;opacity:1}
   .bubble{max-width:80%;padding:11px 15px;border-radius:20px;line-height:1.55;position:relative;word-break:break-word;white-space:pre-wrap}
   .bubble.partner{background:rgba(255,255,255,.07);border:1px solid var(--glass-border);border-bottom-left-radius:6px}
   .bubble.me{background:linear-gradient(135deg,#0d9488,#065f46);border-bottom-right-radius:6px}
@@ -1524,6 +1526,17 @@ function trySend(){
   }
   doSend(text, null);
 }
+/* Sent/Seen: one clean status label under the latest own message.
+   Demo: simulated partner "sees" it after a short delay. */
+let lastOwnMsg = null;
+function showMsgStatus(msg, state){
+  document.querySelectorAll(".msg-status").forEach((e) => e.remove());
+  if (!msg || msg !== lastOwnMsg || !msg.row.isConnected) return;
+  const d = document.createElement("div");
+  d.className = "msg-status" + (state === "seen" ? " seen" : "");
+  d.textContent = state === "seen" ? "Seen \u2713\u2713" : "Sent \u2713";
+  msg.row.after(d); scrollMsgs();
+}
 function doSend(text, maskedNote){
   composer.value = ""; composer.style.height = "auto";
   composer.placeholder = "Type a message…";
@@ -1535,6 +1548,8 @@ function doSend(text, maskedNote){
   if (maskedNote) sendOpts.maskedNote = maskedNote;
   if (quote) sendOpts.quote = quote;
   const myMsg = addMsg("me", text, sendOpts)._msg;
+  lastOwnMsg = myMsg; showMsgStatus(myMsg, "sent"); const seenSession = chatSession;
+  later(() => { if (chatSession === seenSession && !S.ended) showMsgStatus(myMsg, "seen"); }, 900 + Math.random() * 900);
   bumpMeter(3);
   if (S.msgCount >= 2) fadeWhisper();
   /* demo partner occasionally reacts to your message, Messenger-style */
