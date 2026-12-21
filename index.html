@@ -745,6 +745,15 @@ const S = {
   connecting: false, awaitingManual: false, explicitNext: false, lastShare: null,
   intent: null, intentIdx: 0,
 };
+S.interests = []; S.campus = "";
+function saveDemoPrefs(){ try { localStorage.setItem("strangerly-prefs", JSON.stringify({ intent:S.intent, interests:S.interests, district:"", districtName:S.campus, autoConnect:S.autoConnect, mood:S.mood })); } catch(e){} }
+(function restoreDemoPrefs(){ try { const p = JSON.parse(localStorage.getItem("strangerly-prefs") || "null"); if (!p) return;
+  if (["listen","vent","adda","deep"].includes(p.intent)) S.intent = p.intent;
+  if (Array.isArray(p.interests)) S.interests = p.interests.slice(0,6);
+  if (typeof p.districtName === "string") S.campus = p.districtName.slice(0,60);
+  if (typeof p.autoConnect === "boolean") S.autoConnect = p.autoConnect;
+  if (typeof p.mood === "string") S.mood = p.mood;
+} catch(e){} })();
 
 /* ---------- demo personas: every "new stranger" is a different labelled simulation ---------- */
 const PERSONAS = [
@@ -873,6 +882,8 @@ function updatePrefsSummary(){
   const el = $("#prefs-summary"); if (!el) return;
   const bits = [];
   const moodLabels = { sad:"Feeling low", english:"English", probashi:"Expat", culture:"Music & film" };
+  const intentLabels = { listen:"Just listen", vent:"I need to vent", adda:"Light adda", deep:"Deep talk" };
+  if (intentLabels[S.intent]) bits.push(intentLabels[S.intent]);
   if (moodLabels[S.mood]) bits.push(moodLabels[S.mood]);
   if (S.interests && S.interests.length) bits.push(S.interests.join(", "));
   if (S.campus) bits.push("District");
@@ -887,7 +898,7 @@ function renderHomeMoods(){
     b.setAttribute("aria-label", mood.label);
     b.setAttribute("aria-pressed", String(S.mood === mood.id));
     b.addEventListener("click", () => {
-      S.mood = mood.id;
+      S.mood = mood.id; saveDemoPrefs();
       [...box.children].forEach((c) => c.setAttribute("aria-pressed", "false"));
       b.setAttribute("aria-pressed", "true");
       updatePrefsSummary();
@@ -946,7 +957,7 @@ function renderHomeIntents(){
     b.textContent = intent.label;
     b.setAttribute("aria-pressed", String(S.intent === intent.id));
     b.addEventListener("click", () => {
-      S.intent = (S.intent === intent.id) ? null : intent.id; /* optional: tap again to clear */
+      S.intent = (S.intent === intent.id) ? null : intent.id; saveDemoPrefs(); updatePrefsSummary(); /* optional: tap again to clear */
       [...box.children].forEach((c) => c.setAttribute("aria-pressed", "false"));
       b.setAttribute("aria-pressed", String(S.intent === intent.id));
     });
@@ -1105,7 +1116,7 @@ function updateAutoUI(){
   });
 }
 function toggleAutoConnect(){
-  S.autoConnect = !S.autoConnect;
+  S.autoConnect = !S.autoConnect; saveDemoPrefs();
   updateAutoUI();
   toast(S.autoConnect ? "Auto-connect on — when one partner leaves, the next arrives automatically" : "Auto-connect off — you will choose the next partner yourself");
   if (S.autoConnect && S.awaitingManual && !S.ended){
@@ -1420,7 +1431,7 @@ function enterChat(){
   input.value = ""; input.style.height = "auto";
   input.placeholder = "Type a message…";
   const mood = DATA.MOODS.find((m) => m.id === S.mood);
-  $("#partner-name").textContent = "Demo Partner " + bn(S.partnerNo);
+  $("#partner-name").textContent = "🇧🇩 Demo Partner " + bn(S.partnerNo);
   const av = $("#partner-avatar");
   av.textContent = persona.mark;
   av.style.background = persona.bg;
@@ -2187,8 +2198,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape"){ closeShee
    protect-my-details list and settings live only in this browser's
    localStorage on this device — nothing is uploaded anywhere.
    ===================================================================== */
-S.interests = [];
-S.campus = "";
+/* interests/campus restored from saved prefs above */
 S.sharedInterest = null;
 S.sameCampus = false;
 S.socialUnlocked = false;
@@ -2229,20 +2239,22 @@ const INTEREST_OPENERS = {
     const b = document.createElement("button");
     b.className = "mood-chip interest-chip";
     b.textContent = name;
-    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-pressed", String(S.interests.includes(name)));
     b.addEventListener("click", () => {
       const i = S.interests.indexOf(name);
       if (i >= 0){ S.interests.splice(i, 1); b.setAttribute("aria-pressed", "false"); }
       else if (S.interests.length >= 6){ toast("Up to 6 interests — tap one off to change your picks"); }
       else { S.interests.push(name); b.setAttribute("aria-pressed", "true"); }
-      updatePrefsSummary();
+      saveDemoPrefs(); updatePrefsSummary();
     });
     box.appendChild(b);
   });
   const campus = $("#campus-input");
-  campus.addEventListener("input", () => { S.campus = campus.value.trim(); updatePrefsSummary(); });
+  campus.value = S.campus || "";
+  campus.addEventListener("input", () => { S.campus = campus.value.trim(); saveDemoPrefs(); updatePrefsSummary(); });
+  updatePrefsSummary();
   $("#campus-clear").addEventListener("click", () => {
-    campus.value = ""; S.campus = ""; updatePrefsSummary(); toast("District cleared — it was never shown to anyone");
+    campus.value = ""; S.campus = ""; saveDemoPrefs(); updatePrefsSummary(); toast("District cleared — it was never shown to anyone");
   });
 })();
 
