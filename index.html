@@ -3034,5 +3034,53 @@ function applyTheme(t){document.documentElement.dataset.theme=t;var b=document.g
 applyTheme(document.documentElement.dataset.theme==="light"?"light":"dark");
 document.addEventListener("click",function(e){if(e.target&&e.target.id==="theme-toggle")applyTheme(document.documentElement.dataset.theme==="light"?"dark":"light")});
 </script>
+<script>
+/* demo: confession wall (live API) + share card; partner remains simulated */
+(function(){
+ const API='https://strangerly-bd.onrender.com';
+ const cid=(()=>{try{let i=localStorage.getItem('strangerly-cid');if(!i){i='demo'+Date.now()+Math.random().toString(36).slice(2);localStorage.setItem('strangerly-cid',i)}return i}catch{return 'demo-anon'}})();
+ const foot=document.querySelector('.home-footer'); if(!foot)return;
+ const b=document.createElement('button'); b.type='button'; b.textContent='💌 Confession wall';
+ const dot=document.createElement('span'); dot.textContent='·';
+ foot.insertBefore(dot,foot.firstChild); foot.insertBefore(b,foot.firstChild);
+ const sc=document.createElement('button'); sc.type='button'; sc.textContent='🖼️ Share card';
+ foot.appendChild(document.createTextNode(' · ')); foot.appendChild(sc);
+ sc.onclick=()=>{ const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const c=cv.getContext('2d');
+  c.fillStyle='#052a20';c.fillRect(0,0,1080,1350);c.textAlign='center';
+  c.fillStyle='#f6b73c';c.font='800 92px sans-serif';c.fillText('Strangerly BD',540,300);
+  c.fillStyle='#ecf6f0';c.font='700 60px sans-serif';c.fillText('আজ এক অপরিচিত মানুষের',540,520);c.fillText('সঙ্গে আড্ডা হলো 🤍',540,610);
+  c.fillStyle='#3ecf9a';c.font='700 44px sans-serif';c.fillText('strangerly-bd.onrender.com',540,900);
+  c.fillStyle='#a7c4b5';c.font='500 34px sans-serif';c.fillText('Developed by Abdul Ahad · Founder: Maria Akter Diba',540,1050);
+  const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='strangerly-bd-card.png';a.click(); };
+ b.onclick=async()=>{
+  let ov=document.querySelector('#demo-conf'); if(ov){ov.remove();return;}
+  ov=document.createElement('div'); ov.id='demo-conf';
+  ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:99;display:flex;align-items:flex-end;justify-content:center';
+  ov.innerHTML=`<div style="background:#0a2f24;color:#ecf6f0;width:100%;max-width:640px;max-height:88dvh;overflow:auto;border-radius:24px 24px 0 0;padding:22px">
+   <h3 style="margin:0 0 10px">💌 Confession wall</h3>
+   <p style="color:#a7c4b5;line-height:1.6">নাম ছাড়া মনের কথা। নম্বর/লিংক/পরিচয় দেওয়া যাবে না। ৭ দিন থাকে।</p>
+   <textarea id="dc-text" maxlength="400" placeholder="মনের কথাটা লিখুন…" style="width:100%;min-height:74px;border-radius:14px;padding:13px;background:rgba(255,255,255,.06);color:#ecf6f0;border:1px solid rgba(126,231,195,.25)"></textarea>
+   <button id="dc-post" style="width:100%;padding:15px;border-radius:14px;background:linear-gradient(135deg,#f8c65c,#f59e0b);font-weight:800;margin:11px 0">Post করুন</button>
+   <div id="dc-list">লোড হচ্ছে…</div>
+   <button id="dc-close" style="width:100%;padding:14px;border-radius:14px;margin-top:10px">Close</button></div>`;
+  document.body.appendChild(ov);
+  ov.querySelector('#dc-close').onclick=()=>ov.remove();
+  const load=async()=>{ try{ const j=await (await fetch(API+'/api/confessions')).json();
+    const list=ov.querySelector('#dc-list'); list.innerHTML=j.items.length?'':'এখনো কোনো confession নেই 🤍';
+    j.items.forEach(it=>{ const d=document.createElement('div');
+      d.style.cssText='background:rgba(255,255,255,.05);border-radius:16px;padding:14px;margin-bottom:10px';
+      d.innerHTML='<p style="margin:0 0 8px;line-height:1.6"></p><button>🤍 <span>'+it.hearts+'</span></button>';
+      d.querySelector('p').textContent=it.text;
+      d.querySelector('button').onclick=async e=>{ const jj=await (await fetch(API+'/api/confessions/'+it.id+'/heart',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cid})})).json(); e.currentTarget.querySelector('span').textContent=jj.hearts; };
+      list.appendChild(d); });
+   }catch{ ov.querySelector('#dc-list').textContent='লোড করা গেল না।'; } };
+  load();
+  ov.querySelector('#dc-post').onclick=async()=>{ const text=ov.querySelector('#dc-text').value.trim(); if(!text)return;
+    const r=await fetch(API+'/api/confessions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cid,text})});
+    const j=await r.json().catch(()=>({})); if(!r.ok){alert(j.error||'Post করা গেল না');return;}
+    ov.querySelector('#dc-text').value=''; load(); };
+ };
+})();
+</script>
 </body>
 </html>
