@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="dark light" /><script>try{var __t=localStorage.getItem("strangerly-theme");if(__t==="light"||__t==="dark")document.documentElement.dataset.theme=__t}catch(e){}</script>
 <link rel="icon" href="data:," />
 <title>Strangerly BD — Demo</title>
 <meta name="description" content="A demo for safe adda with a stranger — today's one question, the 9 PM Bangladesh Adda, Story Chain and the Safety Shield. The partner is a simulation, not a real person." />
@@ -448,6 +448,19 @@
     .pulse-ring,.typing-dot,.msg-pop,.rise-in,.orb,.confetti-bit,.celebrate-pop,.live-dot,.meter-fill,.shake,.heart-burst,.reaction-badge.pop,.msg-menu{animation:none}
     button:active{transform:none}
   }
+
+  html[data-theme="light"]{color-scheme:light;--bg:#eef7f1;--surface:#fff;--surface2:#e7f4ec;--text:#0b2e23;--dim:#49665a;--border:#c4ddd0;--accent:#d97706;--mint:#047857;--glass:rgba(255,255,255,.78);--glass-border:rgba(4,90,64,.18)}
+  html[data-theme="light"] body{background:radial-gradient(800px 420px at 50% -10%,rgba(20,184,166,.18),transparent 60%),linear-gradient(170deg,#f4fbf6,#e7f4ec 55%,#eef7f1)}
+  html[data-theme="light"] .chip,html[data-theme="light"] .btn-ghost,html[data-theme="light"] .glass-soft,html[data-theme="light"] .feature,html[data-theme="light"] .age-row,html[data-theme="light"] .match-prefs,html[data-theme="light"] .exp-card,html[data-theme="light"] .opt,html[data-theme="light"] .menu-item,html[data-theme="light"] .list-btn,html[data-theme="light"] .tool-btn,html[data-theme="light"] .icon-btn,html[data-theme="light"] .menu-btn,html[data-theme="light"] .game-card,html[data-theme="light"] .care-card,html[data-theme="light"] .consent-card,html[data-theme="light"] .saved-item,html[data-theme="light"] .stat,html[data-theme="light"] .scorebox{background:rgba(255,255,255,.75)}
+  html[data-theme="light"] #demo-banner,html[data-theme="light"] .chat-head{background:rgba(244,251,246,.94)}
+  html[data-theme="light"] .composer{background:rgba(244,251,246,.9)}
+  html[data-theme="light"] .bubble.partner,html[data-theme="light"] #composer-input,html[data-theme="light"] .inline-form input,html[data-theme="light"] .reply-box,html[data-theme="light"] .preview-bubble{background:#fff}
+  html[data-theme="light"] .bubble.me{color:#fff}
+  html[data-theme="light"] .sheet{background:#f7fcf8}
+  html[data-theme="light"] .reaction-badge{background:#fff}
+  .theme-toggle{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);z-index:5}
+  html[data-theme="light"] .theme-toggle{background:rgba(255,255,255,.85)}
+  .home{position:relative}
 </style>
 </head>
 <body>
@@ -463,6 +476,7 @@
 <!-- ============ GATE / HOME ============ -->
 <section id="screen-gate" class="screen">
   <div class="home rise-in">
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme">☀️</button>
     <h1 class="brand"><span class="text-gradient">Strangerly BD</span></h1>
     <p class="tagline">Adda with a stranger — no name, no identity</p>
 
@@ -1124,7 +1138,7 @@ function sysMsg(html){
   return d;
 }
 /* ---------- reactions + quote reply (IG / Messenger style) ---------- */
-const REACTIONS = ["❤️","😂","😮","😢","😡","👍","🔥"];
+const REACTIONS = ["🤍","😂","😮","😢","😡","👍","🔥"];
 const ICON_REPLY = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>';
 const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 let msgSeq = 0;
@@ -1171,13 +1185,13 @@ function maybePartnerReactBack(msg){
   const session = chatSession;
   later(() => {
     if (session !== chatSession || S.ended || !msg.bubble.isConnected) return;
-    const pick = rand([msg.myReaction, "❤️", "👍", "😂"].filter(Boolean));
+    const pick = rand([msg.myReaction, "🤍", "👍", "😂"].filter(Boolean));
     if (pick && msg.partnerReaction !== pick) setReaction(msg, pick, "partner");
   }, 900 + Math.random() * 900);
 }
 function heartBurst(bubble){
   const h = document.createElement("span");
-  h.className = "heart-burst"; h.textContent = "❤️"; h.setAttribute("aria-hidden", "true");
+  h.className = "heart-burst"; h.textContent = "🤍"; h.setAttribute("aria-hidden", "true");
   bubble.appendChild(h);
   setTimeout(() => h.remove(), 750);
 }
@@ -1286,7 +1300,7 @@ function attachMsgGestures(msg){
       const now = Date.now();
       if (now - lastTap < 350){
         lastTap = 0;
-        if (msg.myReaction !== "❤️") setReaction(msg, "❤️", "me");
+        if (msg.myReaction !== "🤍") setReaction(msg, "🤍", "me");
         heartBurst(bubble);
       } else {
         lastTap = now;
@@ -1543,8 +1557,8 @@ function doSend(text, maskedNote){
   if (Math.random() < reactChance){
     const lower = text.toLowerCase();
     const emoji = /haha|lol|😂/.test(lower) ? "😂"
-      : /thank|love|nice|great|beautiful|ধন্যবাদ|সুন্দর|দারুণ/.test(lower) ? "❤️"
-      : rand(["❤️", "👍", "🔥", "😂"]);
+      : /thank|love|nice|great|beautiful|ধন্যবাদ|সুন্দর|দারুণ/.test(lower) ? "🤍"
+      : rand(["🤍", "👍", "🔥", "😂"]);
     later(() => {
       if (session === chatSession && !S.ended) setReaction(myMsg, emoji, "partner");
     }, 900 + Math.random() * 900);
@@ -2943,7 +2957,7 @@ openSafety = function(){
 /* ---------- ⋯ menu: everything secondary lives here ---------- */
 function openChatTips(){
   openSheet("Chat tips",
-    '<p class="dim" style="margin:0;line-height:1.65"><strong style="color:var(--text)">Long-press</strong> a message to react or reply · <strong style="color:var(--text)">double-tap</strong> for ❤️ · <strong style="color:var(--text)">swipe right</strong> to reply.</p>' +
+    '<p class="dim" style="margin:0;line-height:1.65"><strong style="color:var(--text)">Long-press</strong> a message to react or reply · <strong style="color:var(--text)">double-tap</strong> for 🤍 · <strong style="color:var(--text)">swipe right</strong> to reply.</p>' +
     '<p class="dim" style="line-height:1.65">No names, no judgment, leave anytime. Numbers and addresses are blocked by the Safety Shield — a social handle can be shared only after 10+ exchanged messages and only if both agree, from this menu.</p>' +
     '<p class="dim" style="line-height:1.65;margin-bottom:0">This is a <strong style="color:var(--accent)">demo</strong> — the partner is a simulation, not a real person, and nothing is uploaded.</p>');
 }
@@ -3002,6 +3016,11 @@ openMenu = function(){
 $("#home-safety").addEventListener("click", openSafety);
 refreshTalkAgainButtons();
 
+</script>
+<script>
+function applyTheme(t){document.documentElement.dataset.theme=t;var b=document.getElementById("theme-toggle");if(b){b.textContent=t==="light"?"🌙":"☀️";b.setAttribute("aria-label",t==="light"?"Switch to dark theme":"Switch to light theme")}try{localStorage.setItem("strangerly-theme",t)}catch(e){}}
+applyTheme(document.documentElement.dataset.theme==="light"?"light":"dark");
+document.addEventListener("click",function(e){if(e.target&&e.target.id==="theme-toggle")applyTheme(document.documentElement.dataset.theme==="light"?"dark":"light")});
 </script>
 </body>
 </html>
